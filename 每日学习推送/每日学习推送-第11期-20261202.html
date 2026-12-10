@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 11 期 · 2026-12-02</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #dbeafe; color: #1e40af; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 11 期 · 2026-12-02</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：最长递增子序列（DP 进阶）· 异常处理</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 高频题：最长递增子序列（LIS） <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：动态规划（线性 DP）｜ LeetCode 300 同款，OD 高频；也是 HJ24 合唱队形的核心子问题</div>
+
+    <h3>题目描述</h3>
+    <p>给定一个长度为 <code>n</code> 的整数数组 <code>nums</code>，找到其中<b>最长严格递增子序列</b>的长度。</p>
+    <p><b>子序列</b>：不要求连续，但要求保持元素在原数组中的相对顺序。例如 <code>[3, 5, 2, 8]</code> 中，<code>[3, 5, 8]</code> 是合法子序列（跳过了 2），<code>[5, 2, 8]</code> 不是（顺序乱了）。</p>
+    <p>数据范围：<code>1 ≤ n ≤ 2500</code>，<code>-10⁴ ≤ nums[i] ≤ 10⁴</code>。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      第一行一个整数 <code>n</code>，表示数组长度；第二行 <code>n</code> 个整数，空格分隔。<br><br>
+      <div class="lab">输出描述</div>
+      输出一个整数，即最长严格递增子序列的长度。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例 1</div>
+      输入：<code>6</code><br><code>1 3 2 4 5 3</code> ｜ 输出：<code>4</code>（子序列 <code>1 2 4 5</code>，或 <code>1 3 4 5</code>）<br>
+      <div class="lab">示例 2</div>
+      输入：<code>8</code><br><code>10 9 2 5 3 7 101 18</code> ｜ 输出：<code>4</code>（子序列 <code>2 3 7 18</code>）<br>
+      <div class="lab">示例 3</div>
+      输入：<code>1</code><br><code>7</code> ｜ 输出：<code>1</code>
+    </div>
+
+    <h3>解题思路分析</h3>
+    <p>上一期的兔子数列只有一个维度「月份」，状态转移只看前两项。今天难度升一级：<b>状态定义在数组的每个位置上</b>，这是线性 DP 最经典的套路。</p>
+
+    <h4>第一步：定义状态——「以 i 结尾」</h4>
+    <p>令 <code>dp[i]</code> = <b>以 nums[i] 作为最后一个元素</b>的最长递增子序列长度。注意不是「前 i 个元素的 LIS」——后者无法推导转移，<b>加上「以 i 结尾」这个约束，才能比较 nums[j] 与 nums[i] 的大小</b>。这一步是本题最核心的思维，面试时一定要讲出来。</p>
+
+    <h4>第二步：转移方程</h4>
+    <p>要计算 <code>dp[i]</code>，看 i 前面的每一个位置 j（j &lt; i）：</p>
+    <ul>
+      <li>如果 <code>nums[j] &lt; nums[i]</code>，说明可以把 nums[i] 接在「以 j 结尾」的子序列后面，长度变为 <code>dp[j] + 1</code>；</li>
+      <li>在所有满足条件的 j 中取最大值；若没有任何 j 满足，说明 nums[i] 自己就是长度为 1 的子序列。</li>
+    </ul>
+    <p>即 <code>dp[i] = max(dp[j]) + 1</code>，其中 <code>0 ≤ j &lt; i</code> 且 <code>nums[j] &lt; nums[i]</code>。</p>
+
+    <h4>第三步：用示例 1 手动模拟</h4>
+    <p><code>nums = [1, 3, 2, 4, 5, 3]</code></p>
+    <table>
+      <tr><th>i</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+      <tr><th>nums[i]</th><td>1</td><td>3</td><td>2</td><td>4</td><td>5</td><td>3</td></tr>
+      <tr><th>dp[i]</th><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>3</td></tr>
+      <tr><th>从哪转移</th><td>—</td><td>dp[0]</td><td>dp[0]</td><td>dp[1] / dp[2]</td><td>dp[3]</td><td>dp[0] / dp[2]</td></tr>
+    </table>
+    <p>以 i = 3（值 4）为例：前面比 4 小的有 1、3、2，对应 dp 值为 1、2、2，取最大 2 再加 1 → dp[3] = 3。</p>
+    <p><b>最后答案是 <code>max(dp)</code>，而不是 <code>dp[n-1]</code></b>——LIS 不一定以最后一个元素结尾（示例 1 中最大值 4 在 dp[4]）。</p>
+
+    <div class="tip"><b>DP 三要素复盘：</b>① 状态定义——<code>dp[i]</code> 以 nums[i] 结尾的 LIS 长度；② 转移方程——<code>dp[i] = max(dp[j] + 1)</code>（j &lt; i 且 nums[j] &lt; nums[i]）；③ 初始条件——每个位置至少为 1。</div>
+
+    <h4>第四步（进阶了解）：贪心 + 二分，O(n log n)</h4>
+    <p>OD 机考 n ≤ 2500，O(n²) 完全够用，<b>先把 DP 写熟</b>。但面试可能追问优化：维护一个数组 <code>tails</code>，<code>tails[k]</code> 表示「长度为 k+1 的递增子序列的最小结尾值」。对每个 num，用二分找到 tails 中第一个 ≥ num 的位置替换之；找不到就追加。tails 的长度即答案。注意 tails 本身不一定是合法子序列，只是长度正确。这个技巧记住结论即可，前期不要求手写。</p>
+
+    <h3>参考代码</h3>
+
+    <h4>JavaScript（Node.js，ACM 输入输出模式）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">let</span> n = <span class="c-key">null</span>;
+<span class="c-key">const</span> nums = [];
+
+<span class="c-com">// 输入可能全部在一行，也可能 n 和数组分行，统一按 token 读取最稳</span>
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) => {
+  <span class="c-key">const</span> tokens = line.<span class="c-fn">trim</span>().<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">filter</span>(<span class="c-key">Boolean</span>);
+  <span class="c-key">for</span> (<span class="c-key">const</span> t <span class="c-key">of</span> tokens) {
+    <span class="c-key">if</span> (n === <span class="c-key">null</span>) n = <span class="c-fn">parseInt</span>(t);
+    <span class="c-key">else</span> {
+      nums.<span class="c-fn">push</span>(<span class="c-fn">parseInt</span>(t));
+      <span class="c-key">if</span> (nums.length === n) rl.<span class="c-fn">close</span>();   <span class="c-com">// 读满 n 个立即计算，不等 EOF</span>
+    }
+  }
+});
+
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () => {
+  <span class="c-key">const</span> dp = <span class="c-key">new</span> <span class="c-fn">Array</span>(n).<span class="c-fn">fill</span>(<span class="c-num">1</span>);     <span class="c-com">// 初始条件：每个位置至少为 1</span>
+  <span class="c-key">let</span> ans = <span class="c-num">1</span>;
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">0</span>; i &lt; n; i++) {
+    <span class="c-key">for</span> (<span class="c-key">let</span> j = <span class="c-num">0</span>; j &lt; i; j++) {
+      <span class="c-key">if</span> (nums[j] &lt; nums[i] &amp;&amp; dp[j] + <span class="c-num">1</span> &gt; dp[i]) dp[i] = dp[j] + <span class="c-num">1</span>;
+    }
+    <span class="c-key">if</span> (dp[i] &gt; ans) ans = dp[i];
+  }
+  console.<span class="c-fn">log</span>(ans);
+});</code></pre>
+
+    <h4>Python（标准 O(n²) DP，推荐先掌握）</h4>
+<pre><code><span class="c-key">import</span> sys
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()          <span class="c-com"># 一次性读全部 token，不操心分行</span>
+n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>])
+nums = [<span class="c-fn">int</span>(x) <span class="c-key">for</span> x <span class="c-key">in</span> data[<span class="c-num">1</span>:<span class="c-num">1</span> + n]]
+
+dp = [<span class="c-num">1</span>] * n                         <span class="c-com"># 初始条件：每个位置至少为 1</span>
+<span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(n):
+    <span class="c-key">for</span> j <span class="c-key">in</span> <span class="c-fn">range</span>(i):
+        <span class="c-key">if</span> nums[j] &lt; nums[i]:
+            dp[i] = <span class="c-fn">max</span>(dp[i], dp[j] + <span class="c-num">1</span>)   <span class="c-com"># 转移方程</span>
+
+<span class="c-fn">print</span>(<span class="c-fn">max</span>(dp))                               <span class="c-com"># 答案是全局最大，不是 dp[-1]</span></code></pre>
+
+    <h4>Python（进阶：贪心 + 二分，O(n log n)，看懂即可）</h4>
+<pre><code><span class="c-key">import</span> sys
+<span class="c-key">from</span> bisect <span class="c-key">import</span> bisect_left       <span class="c-com"># 标准库二分，返回第一个 &gt;= x 的下标</span>
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>])
+nums = [<span class="c-fn">int</span>(x) <span class="c-key">for</span> x <span class="c-key">in</span> data[<span class="c-num">1</span>:<span class="c-num">1</span> + n]]
+
+tails = []                             <span class="c-com"># tails[k] = 长度为 k+1 的递增子序列的最小结尾</span>
+<span class="c-key">for</span> x <span class="c-key">in</span> nums:
+    pos = bisect_left(tails, x)        <span class="c-com"># 在 tails 中找第一个 &gt;= x 的位置</span>
+    <span class="c-key">if</span> pos == <span class="c-fn">len</span>(tails):
+        tails.<span class="c-fn">append</span>(x)            <span class="c-com"># x 比所有结尾都大，接在末尾，长度 +1</span>
+    <span class="c-key">else</span>:
+        tails[pos] = x               <span class="c-com"># 用更小的结尾替换，给后面留更多机会</span>
+
+<span class="c-fn">print</span>(<span class="c-fn">len</span>(tails))</code></pre>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>写法</th><th>时间复杂度</th><th>空间复杂度</th><th>评价</th></tr>
+      <tr><td>DP 双层循环</td><td>O(n²)</td><td>O(n)</td><td>n ≤ 2500 稳过，必须会 ✅</td></tr>
+      <tr><td>贪心 + 二分</td><td>O(n log n)</td><td>O(n)</td><td>面试加分项，理解即可 ⭐</td></tr>
+    </table>
+
+    <div class="tip"><b>前端视角：</b>JS 版用了 <code>new Array(n).fill(1)</code>，Python 对应 <code>[1] * n</code>——都是「一次性建好并填满」。注意 JS 的 <code>Array.fill</code> 对对象类型只填引用，<code>Array.from({length: n}, () =&gt; [])</code> 才能创建独立数组；Python 的 <code>[[]] * n</code> 也有同样的坑，要用 <code>[[] for _ in range(n)]</code>。</div>
+
+    <div class="warn"><b>易错点：</b>① 答案是 <code>max(dp)</code> 而非 <code>dp[n-1]</code>；② 「严格递增」判断是 <code>nums[j] &lt; nums[i]</code>，若题目改为「非递减」（允许相等）则改成 <code>&lt;=</code>，二分版对应把 <code>bisect_left</code> 换成 <code>bisect_right</code>。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：异常处理（try / except）</div>
+    <div class="sub">对照 JS try/catch ｜ 写脚本不崩的保险丝：读文件、调 API、解析数据都用得上</div>
+
+    <h3>概念说明（与 JS/TS 对照）</h3>
+    <p>JS 用 <code>try { } catch (e) { } finally { }</code>，Python 用 <code>try: ... except ... finally:</code>，思路一样，语法有四处关键差异：</p>
+    <table>
+      <tr><th>对比点</th><th>JavaScript</th><th>Python</th></tr>
+      <tr><td>捕获语法</td><td><code>catch (e)</code> 接收任意错误</td><td><code>except 错误类型 as e:</code>，<b>可以只捕获特定类型</b></td></tr>
+      <tr><td>抛出异常</td><td><code>throw new Error('msg')</code></td><td><code>raise ValueError('msg')</code>（注意是 raise 不是 throw）</td></tr>
+      <tr><td>错误对象属性</td><td><code>e.message</code> / <code>e.name</code></td><td><code>str(e)</code> 得到消息；类型用 <code>type(e).__name__</code></td></tr>
+      <tr><td>是否影响返回值</td><td>try 块里 return 后 finally 仍执行</td><td>同左；此外 Python 函数没写 return 时默认返回 <code>None</code></td></tr>
+    </table>
+
+    <h4>关键点 1：except 后面跟类型，是 Python 的精髓</h4>
+    <p>JS 的 <code>catch</code> 一网打尽，想区分类型得在块里判断 <code>e instanceof TypeError</code>。Python 直接在 <code>except</code> 后写类型，<b>只捕获你预料到的异常</b>，其他异常照常向上抛——这是更安全的习惯：<b>不要裸写 <code>except:</code></b>，那会把键盘中断（Ctrl+C）、代码写错的 <code>NameError</code> 全吞掉，调试时非常痛苦。实在要兜底，用 <code>except Exception as e:</code>，它不会吞掉 <code>KeyboardInterrupt</code>。</p>
+
+    <h4>关键点 2：常见内置异常类型（认得这几个就够日常用）</h4>
+    <table>
+      <tr><th>异常</th><th>什么时候触发</th><th>JS 里的对应物</th></tr>
+      <tr><td><code>ValueError</code></td><td>类型对但值不对：<code>int('abc')</code></td><td><code>NaN</code>（JS 不报错，静默返回 NaN，更坑）</td></tr>
+      <tr><td><code>TypeError</code></td><td>类型不对：<code>1 + 'a'</code></td><td><code>TypeError</code></td></tr>
+      <tr><td><code>KeyError</code></td><td>dict 取不存在的键：<code>d['x']</code></td><td>JS 返回 <code>undefined</code>，不报错</td></tr>
+      <tr><td><code>IndexError</code></td><td>list 下标越界</td><td>JS 返回 <code>undefined</code></td></tr>
+      <tr><td><code>FileNotFoundError</code></td><td>打开不存在的文件</td><td>fs 回调里的 <code>ENOENT</code> 错误</td></tr>
+      <tr><td><code>ZeroDivisionError</code></td><td>除以零</td><td>JS 返回 <code>Infinity</code></td></tr>
+      <tr><td><code>json.JSONDecodeError</code></td><td><code>json.loads</code> 遇到非法 JSON</td><td><code>JSON.parse</code> 抛 <code>SyntaxError</code></td></tr>
+    </table>
+    <div class="tip"><b>对比感悟：</b>JS 在很多地方「静默失败」（NaN / undefined / Infinity），Python 选择「大声报错」。写 Python 脚本时要习惯：<b>可能失败的地方就 try 一下</b>，这比事后排查 NaN 从哪来要省心得多。</div>
+
+    <h4>关键点 3：完整结构 try – except – else – finally</h4>
+<pre><code><span class="c-key">try</span>:
+    f = <span class="c-fn">open</span>(<span class="c-str">'a.txt'</span>, encoding=<span class="c-str">'utf-8'</span>)
+    text = f.<span class="c-fn">read</span>()
+<span class="c-key">except</span> FileNotFoundError <span class="c-key">as</span> e:
+    <span class="c-fn">print</span>(<span class="c-str">'文件不存在'</span>, e)
+<span class="c-key">else</span>:                              <span class="c-com"># 只在 try 没抛异常时执行（JS 没有这个）</span>
+    <span class="c-fn">print</span>(<span class="c-str">'读取成功，长度'</span>, <span class="c-fn">len</span>(text))
+<span class="c-key">finally</span>:                            <span class="c-com"># 无论成败都执行，常用于清理资源</span>
+    <span class="c-fn">print</span>(<span class="c-str">'处理结束'</span>)</code></pre>
+    <p><code>else</code> 是 Python 独有的：把「正常路径」的代码从 try 里挪出来，避免 try 块越写越臃肿。日常写脚本 <code>try/except</code> 占 90%，<code>finally</code> 多数场景已被 <code>with</code> 替代（上一期的 <code>with open</code> 本质就是 try/finally 的语法糖）。</p>
+
+    <h4>关键点 4：一个 try 接多个 except、捕获多种类型</h4>
+<pre><code><span class="c-key">try</span>:
+    n = <span class="c-fn">int</span>(<span class="c-fn">input</span>())
+    <span class="c-fn">print</span>(<span class="c-num">100</span> / n)
+<span class="c-key">except</span> ValueError:                <span class="c-com"># 自上而下匹配，命中一个就跳出</span>
+    <span class="c-fn">print</span>(<span class="c-str">'不是数字'</span>)
+<span class="c-key">except</span> ZeroDivisionError:
+    <span class="c-fn">print</span>(<span class="c-str">'不能为 0'</span>)
+<span class="c-key">except</span> (TypeError, OverflowError) <span class="c-key">as</span> e:   <span class="c-com"># 多种类型用元组包起来</span>
+    <span class="c-fn">print</span>(<span class="c-str">'其他错误'</span>, e)</code></pre>
+
+    <h4>关键点 5：主动抛出 raise 与自定义异常</h4>
+<pre><code><span class="c-key">def</span> <span class="c-fn">set_age</span>(age):
+    <span class="c-key">if</span> <span class="c-key">not</span> <span class="c-fn">isinstance</span>(age, <span class="c-fn">int</span>) <span class="c-key">or</span> age &lt; <span class="c-num">0</span>:
+        <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">f'age 必须是非负整数，收到 {age!r}'</span>)   <span class="c-com"># 相当于 throw new Error()</span>
+    <span class="c-key">return</span> age
+
+<span class="c-key">class</span> <span class="c-fn">BizError</span>(Exception):              <span class="c-com"># 自定义异常：继承 Exception 即可，TS 里是 extends Error</span>
+    <span class="c-key">pass</span></code></pre>
+
+    <h3>可运行示例：读 JSON 文件并求平均分</h3>
+    <p>这是平时写脚本最常见的场景：读配置/数据文件 → 解析 → 计算，每一步都可能失败，要求<b>某个文件出错不影响其他文件</b>。</p>
+<pre><code><span class="c-key">import</span> json
+
+<span class="c-key">def</span> <span class="c-fn">read_scores</span>(path):
+    <span class="c-key">try</span>:
+        <span class="c-key">with</span> <span class="c-fn">open</span>(path, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+            <span class="c-key">return</span> json.<span class="c-fn">load</span>(f)
+    <span class="c-key">except</span> FileNotFoundError:                       <span class="c-com"># 文件不存在</span>
+        <span class="c-fn">print</span>(<span class="c-str">f'[跳过] 文件不存在: {path}'</span>)
+    <span class="c-key">except</span> json.JSONDecodeError <span class="c-key">as</span> e:             <span class="c-com"># 文件在但内容不是合法 JSON</span>
+        <span class="c-fn">print</span>(<span class="c-str">f'[跳过] JSON 格式有误: {e}'</span>)
+    <span class="c-key">return</span> []                                           <span class="c-com"># 出错时给一个安全的默认值</span>
+
+<span class="c-key">def</span> <span class="c-fn">average</span>(scores):
+    <span class="c-key">if</span> <span class="c-key">not</span> scores:                                   <span class="c-com"># 空列表在 Python 里是 False</span>
+        <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">'成绩列表为空，无法求平均'</span>)  <span class="c-com"># 主动抛出，让调用方决定怎么处理</span>
+    <span class="c-key">return</span> <span class="c-fn">sum</span>(scores) / <span class="c-fn">len</span>(scores)
+
+<span class="c-key">for</span> name <span class="c-key">in</span> [<span class="c-str">'scores.json'</span>, <span class="c-str">'missing.json'</span>, <span class="c-str">'broken.json'</span>]:
+    <span class="c-key">try</span>:
+        scores = <span class="c-fn">read_scores</span>(name)
+        <span class="c-fn">print</span>(name, <span class="c-str">'-&gt;'</span>, scores, <span class="c-str">'平均分'</span>, <span class="c-fn">round</span>(<span class="c-fn">average</span>(scores), <span class="c-num">2</span>))
+    <span class="c-key">except</span> ValueError <span class="c-key">as</span> e:                               <span class="c-com"># 接住 average 抛出的错误，循环继续</span>
+        <span class="c-fn">print</span>(name, <span class="c-str">'-&gt;'</span>, e)
+
+<span class="c-fn">print</span>(<span class="c-str">'程序继续运行，没有被异常打断'</span>)</code></pre>
+    <p>运行结果（scores.json 内容为 <code>[90, 85, 77]</code>，broken.json 内容为 <code>{bad json</code>）：</p>
+<pre><code>scores.json -&gt; [90, 85, 77] 平均分 84.0
+[跳过] 文件不存在: missing.json
+missing.json -&gt; 成绩列表为空，无法求平均
+[跳过] JSON 格式有误: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+broken.json -&gt; 成绩列表为空，无法求平均
+程序继续运行，没有被异常打断</code></pre>
+    <p>三个层次各司其职：<code>read_scores</code> 内部消化「文件级」错误并返回默认值；<code>average</code> 遇到非法输入<b>不自己处理、直接 raise</b>，把决定权交给调用方；外层循环用 try/except 接住，保证一个文件失败不影响后续。这就是 Python 里「谁有能力处理谁捕获」的分层思想。</p>
+
+    <h3>动手小练习</h3>
+    <p>写一个脚本 <code>parse_nums.py</code>，包含三个函数：</p>
+    <ol>
+      <li><code>safe_div(a, b)</code>：返回 <code>a / b</code>，若 b 为 0 则返回 <code>None</code>（不抛异常）；</li>
+      <li><code>read_lines(path)</code>：返回文件的行列表（去掉换行符），文件不存在时返回空列表；</li>
+      <li><code>parse_ints(lines)</code>：把能转成整数的行转成 int，不能转的（如 <code>'abc'</code>、空行）跳过，<b>要求用 try/except 实现</b>而不是字符串判断。</li>
+    </ol>
+    <p>然后在 <code>if __name__ == '__main__':</code> 里测试：先写一个 <code>nums.txt</code>（内容含数字、乱码、空行），再读取解析并求和。</p>
+    <p>提示：<code>int('abc')</code> 抛的是 <code>ValueError</code>；空行 <code>''</code> 转 int 同样抛 <code>ValueError</code>，可以一并捕获。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看）</b>
+<pre><code><span class="c-key">def</span> <span class="c-fn">safe_div</span>(a, b):
+    <span class="c-key">try</span>:
+        <span class="c-key">return</span> a / b
+    <span class="c-key">except</span> ZeroDivisionError:
+        <span class="c-key">return</span> <span class="c-key">None</span>                         <span class="c-com"># JS 会得到 Infinity，Python 必须自己兜底</span>
+
+<span class="c-key">def</span> <span class="c-fn">read_lines</span>(path):
+    <span class="c-key">try</span>:
+        <span class="c-key">with</span> <span class="c-fn">open</span>(path, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+            <span class="c-key">return</span> f.<span class="c-fn">read</span>().<span class="c-fn">splitlines</span>()    <span class="c-com"># splitlines：按行切且自动去掉 \n</span>
+    <span class="c-key">except</span> FileNotFoundError:
+        <span class="c-key">return</span> []
+
+<span class="c-key">def</span> <span class="c-fn">parse_ints</span>(lines):
+    result = []
+    <span class="c-key">for</span> line <span class="c-key">in</span> lines:
+        <span class="c-key">try</span>:
+            result.<span class="c-fn">append</span>(<span class="c-fn">int</span>(line))          <span class="c-com"># 转不动的会抛 ValueError，直接跳过</span>
+        <span class="c-key">except</span> ValueError:
+            <span class="c-key">continue</span>
+    <span class="c-key">return</span> result
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    <span class="c-fn">print</span>(<span class="c-fn">safe_div</span>(<span class="c-num">10</span>, <span class="c-num">4</span>))               <span class="c-com"># 2.5</span>
+    <span class="c-fn">print</span>(<span class="c-fn">safe_div</span>(<span class="c-num">10</span>, <span class="c-num">0</span>))               <span class="c-com"># None</span>
+
+    <span class="c-fn">print</span>(<span class="c-fn">read_lines</span>(<span class="c-str">'nums.txt'</span>))            <span class="c-com"># 文件还不存在 -&gt; []</span>
+
+    <span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'nums.txt'</span>, <span class="c-str">'w'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+        f.<span class="c-fn">write</span>(<span class="c-str">'1\nabc\n-3\n42\n\n'</span>)       <span class="c-com"># 故意混入乱码和空行</span>
+
+    lines = <span class="c-fn">read_lines</span>(<span class="c-str">'nums.txt'</span>)
+    <span class="c-fn">print</span>(lines)                          <span class="c-com"># ['1', 'abc', '-3', '42', '']</span>
+    <span class="c-fn">print</span>(<span class="c-fn">parse_ints</span>(lines))              <span class="c-com"># [1, -3, 42]</span>
+    <span class="c-fn">print</span>(<span class="c-fn">sum</span>(<span class="c-fn">parse_ints</span>(lines)))         <span class="c-com"># 40</span></code></pre>
+      <p>三个细节：① <code>except</code> 里 <code>return None</code> 是 Python 常见的「失败返回空值」写法，调用方用 <code>if result is None</code> 判断；② <code>splitlines()</code> 比 <code>readlines()</code> 省去 <code>rstrip()</code> 一步；③ <code>parse_ints</code> 用「先转、失败就跳过」的 try/except 风格，Python 社区称之为 <b>EAFP</b>（先做再说，出错再处理），比先用 <code>isdigit()</code> 判断更简洁，也天然覆盖负数。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 11 期 · 每天 15 分钟，积水成渊 ｜ 上一期：HJ37 兔子总数（DP 入门）· 文件读写</div>
+</div>
+</body>
+</html>
