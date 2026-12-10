@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 13 期 · 2026-12-04</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #dbeafe; color: #1e40af; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 13 期 · 2026-12-04</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：合唱队形（LIS 正反两遍）· json 模块（JSON 读写与对照）</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 高频题：合唱队形 <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：动态规划 / LIS 应用 ｜ 牛客 HJ24 原题，OD 高频；承接第 11 期 LIS——同一套模板，正着反着各跑一遍</div>
+
+    <h3>题目描述</h3>
+    <p>N 位同学站成一排，音乐老师要请其中的 <code>(N - K)</code> 位同学出列，使得剩下的 K 位同学排成<b>合唱队形</b>。</p>
+    <p>合唱队形的定义：设 K 位同学从左到右依次编号为 1, 2, …, K，他们的身高分别为 <code>T1, T2, …, TK</code>，则满足：</p>
+    <ul>
+      <li><code>T1 &lt; T2 &lt; … &lt; Ti</code>（严格递增，Ti 是最高的同学）</li>
+      <li><code>Ti &gt; Ti+1 &gt; … &gt; TK</code>（严格递减）</li>
+    </ul>
+    <p>换句话说，剩下的 K 位同学构成一个「中间最高、向两边严格递减」的<b>山峰形状</b>。你的任务是：已知所有 N 位同学的身高，计算最少需要几位同学出列，才能让剩下的同学排成合唱队形。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      第一行一个整数 <code>N</code>（2 ≤ N ≤ 1000），表示同学总数；第二行 <code>N</code> 个整数，空格分隔，表示从左到右每位同学的身高（单位：厘米，范围 120～220）。<br><br>
+      <div class="lab">输出描述</div>
+      输出一个整数，即最少出列的同学数。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例</div>
+      输入：<code>8</code><br><code>186 186 150 200 160 130 197 200</code> ｜ 输出：<code>4</code><br><br>
+      说明：最多能保留 4 位同学排成合唱队形，例如 <code>186 200 160 130</code>（下标 0 → 3 → 4 → 5：186 &lt; 200 且 200 &gt; 160 &gt; 130），所以最少出列 8 − 4 = 4 人。
+    </div>
+
+    <div class="tip"><b>注意「严格」二字：</b>身高相等不算递增也不算递减，所以 <code>186 186</code> 不能同时出现在上升段里——这就是为什么示例里两个 186 只能留一个。</div>
+
+    <h3>解题思路分析</h3>
+    <p>把「山峰」从最高点 <code>i</code> 切开：<b>左边（含 i）是一个严格上升段，右边（含 i）是一个严格下降段</b>。出列的同学不能改变剩下人的相对顺序，所以这是个「选出一个子序列」的问题。定义两个数组：</p>
+    <ul>
+      <li><code>left[i]</code> = 以 i 结尾的<b>最长严格递增子序列</b>长度（从左往右看）——就是第 11 期的 LIS，直接复用；</li>
+      <li><code>right[i]</code> = 以 i 为起点、向右看的最长严格递减子序列长度——递推方向从右往左。</li>
+    </ul>
+    <p>以 i 为峰时，合唱队人数 = <code>left[i] + right[i] - 1</code>（i 被算了两次，减 1）。答案是 <code>N - max(left[i] + right[i] - 1)</code>。</p>
+
+    <h4>第一步：left 数组——正向 LIS（O(n²) 版本）</h4>
+    <p>和第 11 期完全一样的模板：<code>left[i] = max(left[j]) + 1</code>，其中 <code>j &lt; i</code> 且 <code>h[j] &lt; h[i]</code>。注意是<b>严格小于</b>，等于不行。</p>
+
+    <h4>第二步：right 数组——反向 LIS</h4>
+    <p>从右往左扫描，<code>right[i] = max(right[j]) + 1</code>，其中 <code>j &gt; i</code> 且 <code>h[j] &lt; h[i]</code>——含义是「i 右边比 i 矮的同学能组成的最长严格递减链」。</p>
+
+    <h4>第三步：枚举峰顶</h4>
+    <p>对每个 i 计算 <code>left[i] + right[i] - 1</code>，取最大值 <code>best</code>，输出 <code>N - best</code>。</p>
+
+    <h4>用示例手动模拟</h4>
+    <p><code>h = [186, 186, 150, 200, 160, 130, 197, 200]</code>，N = 8</p>
+    <table>
+      <tr><th>下标 i</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+      <tr><th>h[i]</th><td>186</td><td>186</td><td>150</td><td>200</td><td>160</td><td>130</td><td>197</td><td>200</td></tr>
+      <tr><th>left[i]</th><td>1</td><td>1</td><td>1</td><td>2</td><td>2</td><td>1</td><td>3</td><td>4</td></tr>
+      <tr><th>right[i]</th><td>3</td><td>3</td><td>2</td><td>3</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><th>left+right-1</th><td>3</td><td>3</td><td>2</td><td>4</td><td>3</td><td>1</td><td>3</td><td>4</td></tr>
+    </table>
+    <p>逐列验证几个关键值（right 从右往左算）：</p>
+    <ul>
+      <li><code>right[7] = 1</code>：最右边没有人的，只能是自己；</li>
+      <li><code>right[6] = 1</code>：右边只有 200，200 &gt; 197 不满足「比 197 矮」，接不上；</li>
+      <li><code>right[4] = 2</code>：右边 j=5 的 130 &lt; 160，接上 → right[5] + 1 = 2；j=6 的 197、j=7 的 200 都比 160 高，跳过；</li>
+      <li><code>right[3] = 3</code>：j=4 的 160 &lt; 200 → right[4] + 1 = 3（链 200 → 160 → 130，下标 3→4→5）；j=6 的 197 → right[6] + 1 = 2，取大者 3；</li>
+      <li><code>left[7] = 4</code>：序列 <code>150 → 160 → 197 → 200</code>（下标 2,4,6,7）严格递增，长度 4；但 right[7] = 1，所以 i=7 作为峰只能保留 4 人。</li>
+    </ul>
+    <p><code>left + right - 1</code> 的最大值是 4，在 i=3 和 i=7 处取得。i=3 对应方案 <code>186 → 200 → 160 → 130</code>（上升段 186 &lt; 200，下降段 200 &gt; 160 &gt; 130）；i=7 对应 <code>150 → 160 → 197 → 200</code>（纯上升、右侧为空）。两者都是 4 人，所以答案 8 − 4 = <b>4</b>。</p>
+    <div class="tip"><b>为什么 i=7「右边没人」也算？</b>题目定义是「存在 i 使 T1 &lt; … &lt; Ti &gt; … &gt; TK」，当 i = K 时右半段为空，定义依然成立。牛客 HJ24 的 AC 代码普遍不限制峰顶位置，直接对所有 i 取 max——不用想太多。如果换成洛谷「合唱队形」那道题，公式完全相同。</div>
+    <div class="tip"><b>一个易混点：</b>i=0 和 i=1 的 right 都是 3（186 → 160 → 130），left 都是 1，合并后只有 3 人——因为两个 186 相等，<b>谁也不能接到谁后面</b>，所以 left[1] 不会从 left[0] 转移过来。这就是「严格」的体现。</div>
+
+    <h3>参考代码</h3>
+
+    <h4>JavaScript（Node.js，ACM 输入输出模式）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">const</span> lines = [];
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) =&gt; {
+  lines.<span class="c-fn">push</span>(line);
+  <span class="c-key">if</span> (lines.length === <span class="c-num">2</span>) rl.<span class="c-fn">close</span>();
+});
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () =&gt; {
+  <span class="c-key">const</span> n = <span class="c-fn">parseInt</span>(lines[<span class="c-num">0</span>]);
+  <span class="c-key">const</span> h = lines[<span class="c-num">1</span>].<span class="c-fn">trim</span>().<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">map</span>(Number);
+
+  <span class="c-com">// left[i]：以 i 结尾的最长严格递增子序列长度（第 11 期 LIS 模板）</span>
+  <span class="c-key">const</span> left = <span class="c-key">new</span> <span class="c-fn">Array</span>(n).<span class="c-fn">fill</span>(<span class="c-num">1</span>);
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">0</span>; i &lt; n; i++) {
+    <span class="c-key">for</span> (<span class="c-key">let</span> j = <span class="c-num">0</span>; j &lt; i; j++) {
+      <span class="c-key">if</span> (h[j] &lt; h[i]) left[i] = Math.<span class="c-fn">max</span>(left[i], left[j] + <span class="c-num">1</span>);
+    }
+  }
+
+  <span class="c-com">// right[i]：以 i 为起点向右的最长严格递减子序列长度</span>
+  <span class="c-key">const</span> right = <span class="c-key">new</span> <span class="c-fn">Array</span>(n).<span class="c-fn">fill</span>(<span class="c-num">1</span>);
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = n - <span class="c-num">1</span>; i &gt;= <span class="c-num">0</span>; i--) {
+    <span class="c-key">for</span> (<span class="c-key">let</span> j = i + <span class="c-num">1</span>; j &lt; n; j++) {
+      <span class="c-key">if</span> (h[j] &lt; h[i]) right[i] = Math.<span class="c-fn">max</span>(right[i], right[j] + <span class="c-num">1</span>);
+    }
+  }
+
+  <span class="c-key">let</span> best = <span class="c-num">0</span>;
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">0</span>; i &lt; n; i++) {
+    best = Math.<span class="c-fn">max</span>(best, left[i] + right[i] - <span class="c-num">1</span>);   <span class="c-com">// i 为峰，被算两次，减 1</span>
+  }
+  console.<span class="c-fn">log</span>(n - best);
+});</code></pre>
+
+    <h4>Python（O(n²) DP，N ≤ 1000 稳过）</h4>
+<pre><code><span class="c-key">import</span> sys
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>])
+h = [<span class="c-fn">int</span>(x) <span class="c-key">for</span> x <span class="c-key">in</span> data[<span class="c-num">1</span>:<span class="c-num">1</span> + n]]
+
+<span class="c-com"># left[i]：以 i 结尾的最长严格递增子序列长度</span>
+left = [<span class="c-num">1</span>] * n
+<span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(n):
+    <span class="c-key">for</span> j <span class="c-key">in</span> <span class="c-fn">range</span>(i):
+        <span class="c-key">if</span> h[j] &lt; h[i]:
+            left[i] = <span class="c-fn">max</span>(left[i], left[j] + <span class="c-num">1</span>)
+
+<span class="c-com"># right[i]：以 i 为起点向右的最长严格递减子序列长度（从右往左递推）</span>
+right = [<span class="c-num">1</span>] * n
+<span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(n - <span class="c-num">2</span>, -<span class="c-num">1</span>, -<span class="c-num">1</span>):      <span class="c-com"># 从 n-2 倒序到 0，步长 -1</span>
+    <span class="c-key">for</span> j <span class="c-key">in</span> <span class="c-fn">range</span>(i + <span class="c-num">1</span>, n):
+        <span class="c-key">if</span> h[j] &lt; h[i]:
+            right[i] = <span class="c-fn">max</span>(right[i], right[j] + <span class="c-num">1</span>)
+
+best = <span class="c-fn">max</span>(left[i] + right[i] - <span class="c-num">1</span> <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(n))   <span class="c-com"># 生成器表达式，第 6 期讲过</span>
+<span class="c-fn">print</span>(n - best)</code></pre>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>写法</th><th>时间复杂度</th><th>空间复杂度</th><th>评价</th></tr>
+      <tr><td>正向 LIS + 反向 LIS（O(n²)）</td><td>O(n²)</td><td>O(n)</td><td>N ≤ 1000 时约 10⁶ 次运算，稳过 ✅ 机考首选</td></tr>
+      <tr><td>二分优化 LIS × 2</td><td>O(n log n)</td><td>O(n)</td><td>第 11 期讲过的贪心+二分，N 大于 10⁴ 时才需要</td></tr>
+      <tr><td>暴力枚举子集</td><td>O(2ⁿ)</td><td>O(n)</td><td>不可行 ❌</td></tr>
+    </table>
+
+    <div class="tip"><b>承接第 11 期：</b>LIS 是「一个方向的最长严格递增」；合唱队形是「正向 LIS + 反向 LIS，枚举峰顶拼接」。这个「正反两遍 DP 再合并」的套路还能解决：最长山脉子数组（LeetCode 845）等问题——学会一道，会一类。</div>
+
+    <div class="warn"><b>易错点：</b>① 「严格」——条件必须是 <code>h[j] &lt; h[i]</code>，写成 <code>&lt;=</code> 会把相等身高算进递增段；② right 数组的递推方向是<b>从右往左</b>，且 j 从 i+1 开始；③ 峰顶 i 被 left 和 right 各算一次，合并时要 <code>-1</code>；④ 读题时注意 N 的范围决定是否需要二分优化。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：json 模块——JSON 的读、写与「坑」</div>
+    <div class="sub">常用标准库第 2 弹 ｜ 对照 JS 的 JSON.parse / JSON.stringify ｜ 调 API、存配置、读写数据文件，Python 脚本里出镜率最高的模块</div>
+
+    <h3>概念说明（与 JS/TS 对照）</h3>
+    <p>JS 里 <code>JSON.parse(str)</code> 把字符串变对象、<code>JSON.stringify(obj)</code> 把对象变字符串。Python 的 <code>json</code> 模块就是这两件事，只是函数名换了、参数顺序换了：</p>
+    <table>
+      <tr><th>对比点</th><th>JavaScript</th><th>Python</th></tr>
+      <tr><td>字符串 → 对象</td><td><code>JSON.parse(s)</code></td><td><code>json.loads(s)</code>（loads = load string）</td></tr>
+      <tr><td>对象 → 字符串</td><td><code>JSON.stringify(obj)</code></td><td><code>json.dumps(obj)</code>（dumps = dump string）</td></tr>
+      <tr><td>读文件 → 对象</td><td><code>JSON.parse(fs.readFileSync(p, 'utf8'))</code> 两步</td><td><code>json.load(f)</code> 一步（直接吃文件对象）</td></tr>
+      <tr><td>对象 → 写文件</td><td><code>fs.writeFileSync(p, JSON.stringify(obj))</code> 两步</td><td><code>json.dump(obj, f)</code> 一步</td></tr>
+      <tr><td>格式化缩进</td><td><code>JSON.stringify(obj, null, 2)</code></td><td><code>json.dumps(obj, indent=2)</code></td></tr>
+      <tr><td>解析失败</td><td>抛 <code>SyntaxError</code></td><td>抛 <code>json.JSONDecodeError</code></td></tr>
+    </table>
+    <div class="tip"><b>记忆口诀：</b>带 <b>s</b> 的操作字符串（load<b>s</b> / dump<b>s</b>），不带 s 的操作文件对象（load / dump）。和 JS 不同，Python 把「文件」和「字符串」拆成了两组函数，不用像 Node 那样先 readFileSync 再 parse。</div>
+
+    <h4>关键点 1：类型映射表——不是一一对应</h4>
+    <table>
+      <tr><th>JSON</th><th>Python</th><th>JS</th><th>备注</th></tr>
+      <tr><td>object</td><td><code>dict</code></td><td>Object</td><td>键只能是字符串，Python 的 int 键会被转成字符串</td></tr>
+      <tr><td>array</td><td><code>list</code></td><td>Array</td><td>元组 dump 时也会变 array</td></tr>
+      <tr><td>string</td><td><code>str</code></td><td>string</td><td>—</td></tr>
+      <tr><td>number</td><td><code>int</code> / <code>float</code></td><td>Number</td><td>JS 只有一种 number；Python 读回来会保留 int/float 区分</td></tr>
+      <tr><td>true / false</td><td><code>True</code> / <code>False</code></td><td><code>true</code> / <code>false</code></td><td>注意 Python 首字母大写，JSON 里必须小写</td></tr>
+      <tr><td>null</td><td><code>None</code></td><td><code>null</code></td><td>—</td></tr>
+      <tr><td>❌ 不支持</td><td><code>set</code>、<code>datetime</code>、<code>Path</code>、自定义类</td><td>—</td><td>dump 时报 <code>TypeError: Object of type xxx is not JSON serializable</code></td></tr>
+    </table>
+    <p>JS 的 <code>JSON.stringify</code> 遇到 <code>undefined</code>、函数、<code>Symbol</code> 会<b>静默忽略</b>（对象属性里消失、数组里变 null）；Python 的 <code>json.dumps</code> 遇到不支持的类型是<b>直接抛异常</b>——这是两门语言最大的行为差异，写脚本时经常踩。</p>
+
+    <h4>关键点 2：ensure_ascii——中文变 \uXXXX 的坑</h4>
+<pre><code><span class="c-key">import</span> json
+
+user = {<span class="c-str">'name'</span>: <span class="c-str">'小明'</span>, <span class="c-str">'tags'</span>: [<span class="c-str">'前端'</span>, <span class="c-str">'Python'</span>], <span class="c-str">'vip'</span>: <span class="c-key">True</span>, <span class="c-str">'score'</span>: <span class="c-num">97.5</span>, <span class="c-str">'boss'</span>: <span class="c-key">None</span>}
+
+<span class="c-fn">print</span>(json.<span class="c-fn">dumps</span>(user))
+<span class="c-com"># {"name": "\u5c0f\u660e", "tags": ["\u524d\u7aef", "Python"], "vip": true, "score": 97.5, "boss": null}</span>
+<span class="c-com">#                                                       ↑ 小明 被转义了！</span>
+
+<span class="c-fn">print</span>(json.<span class="c-fn">dumps</span>(user, ensure_ascii=<span class="c-key">False</span>))
+<span class="c-com"># {"name": "小明", "tags": ["前端", "Python"], "vip": true, "score": 97.5, "boss": null}</span></code></pre>
+    <p>JS 的 <code>JSON.stringify</code> 默认就保留中文，Python 默认却转成 <code>\uXXXX</code>（为了兼容 ASCII-only 的老通道）。<b>只要数据里有中文，就养成手写 <code>ensure_ascii=False</code> 的习惯</b>。另外注意 Python 的分隔符默认是 <code>", "</code> 和 <code>": "</code>（带空格），JS 默认没有空格——想和 JS 输出一致就加 <code>separators=(',', ':')</code>。</p>
+
+    <h4>关键点 3：loads 的「类型漂移」——键永远变字符串</h4>
+<pre><code><span class="c-key">import</span> json
+
+data = {<span class="c-num">1</span>: <span class="c-str">'一'</span>, <span class="c-num">2</span>: <span class="c-str">'二'</span>}          <span class="c-com"># Python 允许 int 当 dict 的键</span>
+s = json.<span class="c-fn">dumps</span>(data)
+<span class="c-fn">print</span>(s)                          <span class="c-com"># {"1": "\u4e00", "2": "\u4e8c"}   键被悄悄转成了字符串（中文也转义了，见关键点 2）</span>
+
+back = json.<span class="c-fn">loads</span>(s)
+<span class="c-fn">print</span>(<span class="c-fn">list</span>(back.<span class="c-fn">keys</span>()))       <span class="c-com"># ['1', '2']</span>
+<span class="c-fn">print</span>(<span class="c-num">1</span> <span class="c-key">in</span> back)                 <span class="c-com"># False ！要 back['1'] 才能取到</span>
+
+<span class="c-com"># 元组 → list，单元素丢失</span>
+<span class="c-fn">print</span>(json.<span class="c-fn">loads</span>(json.<span class="c-fn">dumps</span>((<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">3</span>))))   <span class="c-com"># [1, 2, 3]  类型从 tuple 变成了 list</span></code></pre>
+    <p>这和 JS 里 <code>Object.keys</code> 永远返回字符串是一个道理——JSON 规范只允许字符串键。写 Python 脚本时如果用 <code>{1: ..., 2: ...}</code> 存了映射再落盘，读回来就要按字符串取，很容易 <code>KeyError</code>。</p>
+
+    <h4>关键点 4：读写文件——with open 一行搞定</h4>
+<pre><code><span class="c-key">import</span> json
+<span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+
+cfg = {<span class="c-str">'host'</span>: <span class="c-str">'127.0.0.1'</span>, <span class="c-str">'port'</span>: <span class="c-num">23721</span>, <span class="c-str">'debug'</span>: <span class="c-key">True</span>}
+
+<span class="c-com"># 写：indent 让文件可读，ensure_ascii 保中文</span>
+<span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'config.json'</span>, <span class="c-str">'w'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+    json.<span class="c-fn">dump</span>(cfg, f, indent=<span class="c-num">2</span>, ensure_ascii=<span class="c-key">False</span>)
+
+<span class="c-com"># 读：文件不存在 / 内容不是 JSON 是两种异常</span>
+<span class="c-key">try</span>:
+    <span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'config.json'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+        loaded = json.<span class="c-fn">load</span>(f)
+<span class="c-key">except</span> FileNotFoundError:                 <span class="c-com"># 上期 os/pathlib 讲过的异常</span>
+    loaded = {}
+<span class="c-key">except</span> json.JSONDecodeError <span class="c-key">as</span> e:          <span class="c-com"># 文件存在但内容写坏了</span>
+    <span class="c-fn">print</span>(<span class="c-str">f'配置文件格式错误：第 {e.lineno} 行第 {e.colno} 列'</span>)
+    loaded = {}
+
+<span class="c-fn">print</span>(loaded[<span class="c-str">'port'</span>], <span class="c-fn">type</span>(loaded[<span class="c-str">'port'</span>]))     <span class="c-com"># 23721 &lt;class 'int'&gt;  数字类型保留</span></code></pre>
+    <div class="warn"><b>Windows 陷阱（第三次强调）：</b><code>open</code> 不写 <code>encoding='utf-8'</code>，Windows 下默认 GBK。如果 JSON 文件里有中文（用了 ensure_ascii=False 写的），读回来会 <code>UnicodeDecodeError</code>。</div>
+
+    <h4>关键点 5：不支持的类型怎么办——default 参数</h4>
+<pre><code><span class="c-key">import</span> json
+<span class="c-key">from</span> datetime <span class="c-key">import</span> datetime
+<span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+
+log = {<span class="c-str">'time'</span>: datetime.<span class="c-fn">now</span>(), <span class="c-str">'file'</span>: Path(<span class="c-str">'a.txt'</span>), <span class="c-str">'tags'</span>: {<span class="c-str">'x'</span>, <span class="c-str">'y'</span>}}
+
+<span class="c-com"># json.dumps(log)   # TypeError: Object of type datetime is not JSON serializable</span>
+
+<span class="c-key">def</span> <span class="c-fn">to_jsonable</span>(obj):                       <span class="c-com"># 遇到不认识的类型时被调用，相当于 JS 的 toJSON</span>
+    <span class="c-key">if</span> <span class="c-fn">isinstance</span>(obj, datetime):
+        <span class="c-key">return</span> obj.<span class="c-fn">strftime</span>(<span class="c-str">'%Y-%m-%d %H:%M:%S'</span>)
+    <span class="c-key">if</span> <span class="c-fn">isinstance</span>(obj, Path):
+        <span class="c-key">return</span> <span class="c-fn">str</span>(obj)
+    <span class="c-key">if</span> <span class="c-fn">isinstance</span>(obj, set):
+        <span class="c-key">return</span> <span class="c-fn">sorted</span>(obj)                       <span class="c-com"># set 无序，排序后转 list 保证输出稳定</span>
+    <span class="c-key">raise</span> TypeError(<span class="c-str">f'不支持的类型 {type(obj)}'</span>)   <span class="c-com"># 兜底：其他类型继续报错</span>
+
+<span class="c-fn">print</span>(json.<span class="c-fn">dumps</span>(log, default=to_jsonable, ensure_ascii=<span class="c-key">False</span>))
+<span class="c-com"># {"time": "2026-12-04 09:30:00", "file": "a.txt", "tags": ["x", "y"]}</span></code></pre>
+    <p><code>default</code> 的角色和 JS 的 <code>replacer</code> / <code>toJSON</code> 类似：遇到无法序列化的对象就交给它处理。区别是 Python 只在「不认识」时才调用（能认识的类型不会经过 default），而且 default 必须<b>返回一个可序列化的东西</b>或抛异常。</p>
+
+    <h4>关键点 6：object_hook——解析时顺便改造数据</h4>
+<pre><code><span class="c-key">import</span> json
+<span class="c-key">from</span> collections <span class="c-key">import</span> defaultdict          <span class="c-com"># 下下期主角，先混个脸熟</span>
+
+raw = <span class="c-str">'[{"city": "深圳", "pop": 1756}, {"city": "广州", "pop": 1868}, {"city": "深圳", "pop": 1756}]'</span>
+
+<span class="c-key">def</span> <span class="c-fn">as_int_keys</span>(d):                        <span class="c-com"># 每解析完一个 JSON object 就调用一次</span>
+    <span class="c-key">if</span> <span class="c-str">'pop'</span> <span class="c-key">in</span> d:
+        d[<span class="c-str">'pop'</span>] = <span class="c-fn">int</span>(d[<span class="c-str">'pop'</span>])       <span class="c-com"># 例如后端返回 "1756" 字符串，这里统一转 int</span>
+    <span class="c-key">return</span> d
+
+rows = json.<span class="c-fn">loads</span>(raw, object_hook=as_int_keys)
+<span class="c-fn">print</span>(rows[<span class="c-num">0</span>][<span class="c-str">'pop'</span>], <span class="c-fn">type</span>(rows[<span class="c-num">0</span>][<span class="c-str">'pop'</span>]))   <span class="c-com"># 1756 &lt;class 'int'&gt;</span></code></pre>
+    <p>相当于 JS 里 <code>JSON.parse(str, (k, v) => ...)</code> 的 reviver，但 Python 版是「每个对象解析完整体调用一次」，拿到的是整个 dict 而不是逐个键值。</p>
+
+    <h3>可运行示例：把一份 API 响应存成文件再读回来做统计</h3>
+<pre><code><span class="c-key">import</span> json
+<span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+
+<span class="c-com"># 模拟一个接口返回的 JSON 字符串（真实场景来自 requests.get(...).text）</span>
+api_text = <span class="c-str">'''
+[
+  {"id": 1, "name": "K线图表", "lang": "TypeScript", "stars": 128, "tags": ["chart", "finance"]},
+  {"id": 2, "name": "用户中心", "lang": "Vue", "stars": 86, "tags": ["vue", "saas"]},
+  {"id": 3, "name": "LLMOps 平台", "lang": "TypeScript", "stars": 240, "tags": ["ai", "chart"]}
+]
+'''</span>
+
+repos = json.<span class="c-fn">loads</span>(api_text)                     <span class="c-com"># 字符串 → list[dict]</span>
+
+<span class="c-com"># 统计每种语言的项目数和总 star</span>
+stats = {}
+<span class="c-key">for</span> r <span class="c-key">in</span> repos:
+    s = stats.<span class="c-fn">setdefault</span>(r[<span class="c-str">'lang'</span>], {<span class="c-str">'count'</span>: <span class="c-num">0</span>, <span class="c-str">'stars'</span>: <span class="c-num">0</span>})   <span class="c-com"># 键不存在就先放默认值，再返回它</span>
+    s[<span class="c-str">'count'</span>] += <span class="c-num">1</span>
+    s[<span class="c-str">'stars'</span>] += r[<span class="c-str">'stars'</span>]
+
+<span class="c-fn">print</span>(json.<span class="c-fn">dumps</span>(stats, indent=<span class="c-num">2</span>, ensure_ascii=<span class="c-key">False</span>))   <span class="c-com"># 对象 → 格式化字符串，打印给人看</span>
+
+out = Path(<span class="c-str">'repo_stats.json'</span>)
+out.<span class="c-fn">write_text</span>(json.<span class="c-fn">dumps</span>(stats, ensure_ascii=<span class="c-key">False</span>), encoding=<span class="c-str">'utf-8'</span>)   <span class="c-com"># 上期 pathlib 的 write_text</span>
+
+<span class="c-com"># 读回来：等价于 fs.readFileSync + JSON.parse</span>
+again = json.<span class="c-fn">loads</span>(out.<span class="c-fn">read_text</span>(encoding=<span class="c-str">'utf-8'</span>))
+<span class="c-key">assert</span> again == stats                        <span class="c-com"># assert 条件为假时抛 AssertionError，脚本里做自检很好用</span>
+<span class="c-fn">print</span>(<span class="c-str">'round-trip OK, TypeScript stars ='</span>, again[<span class="c-str">'TypeScript'</span>][<span class="c-str">'stars'</span>])</code></pre>
+    <p>运行结果：</p>
+<pre><code>{
+  "TypeScript": {
+    "count": 2,
+    "stars": 368
+  },
+  "Vue": {
+    "count": 1,
+    "stars": 86
+  }
+}
+round-trip OK, TypeScript stars = 368</code></pre>
+    <p>几个细节：① <code>dict.setdefault(key, default)</code> = 「没有就先塞默认值，然后把这个值返回给你」——比 JS 里 <code>stats[k] ??= {count: 0, stars: 0}</code> 的语义更明确，一行完成「取 + 初始化」；② <code>assert</code> 在 Python 里是语句不是函数（JS 的 <code>console.assert</code> 只打印不中断）；③ <code>json.dumps</code> 不传 indent 输出单行，适合存文件和传输；传 <code>indent=2</code> 输出多行，适合给人看。</p>
+
+    <h3>动手小练习</h3>
+    <p>写一个脚本 <code>todo_store.py</code>，用 JSON 文件当数据库管理待办事项：</p>
+    <ol>
+      <li>实现 <code>load(path)</code>：文件存在则返回 list，不存在或内容损坏则返回空 list（不能让脚本崩）；</li>
+      <li>实现 <code>save(path, items)</code>：写入文件，要求中文不转义、缩进 2 格；</li>
+      <li>实现 <code>add(path, title, tags)</code>：追加一条 <code>{"title": ..., "tags": [...], "done": False, "created": "2026-12-04"}</code>（created 用 <code>datetime.now().strftime('%Y-%m-%d')</code>）；</li>
+      <li>实现 <code>summary(path)</code>：返回一个 dict，统计 <code>total</code>（总数）、<code>done</code>（已完成数）、<code>tag_count</code>（每个标签出现次数，用 <code>collections.Counter</code>）。</li>
+    </ol>
+    <p>在 <code>__main__</code> 里先 add 三条待办（至少两个带相同标签），再 save，再 load 并打印 summary 结果。</p>
+    <p>提示：标签计数可以 <code>Counter(tag for item in items for tag in item['tags'])</code>——这是「双层 for 的生成器表达式」，相当于 JS 的 <code>items.flatMap(i =&gt; i.tags)</code> 再计数；<code>Counter</code> 不能直接 json.dumps（是 dict 子类其实可以，但建议转成 <code>dict(counter)</code> 更稳）。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看）</b>
+<pre><code><span class="c-key">import</span> json
+<span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+<span class="c-key">from</span> datetime <span class="c-key">import</span> datetime
+<span class="c-key">from</span> collections <span class="c-key">import</span> Counter
+
+<span class="c-key">def</span> <span class="c-fn">load</span>(path):
+    p = Path(path)
+    <span class="c-key">if</span> <span class="c-key">not</span> p.<span class="c-fn">exists</span>():
+        <span class="c-key">return</span> []                                   <span class="c-com"># 第一次运行，文件还没有</span>
+    <span class="c-key">try</span>:
+        <span class="c-key">return</span> json.<span class="c-fn">loads</span>(p.<span class="c-fn">read_text</span>(encoding=<span class="c-str">'utf-8'</span>))
+    <span class="c-key">except</span> json.JSONDecodeError:                  <span class="c-com"># 文件被手改坏了也不崩，返回空列表</span>
+        <span class="c-key">return</span> []
+
+<span class="c-key">def</span> <span class="c-fn">save</span>(path, items):
+    Path(path).<span class="c-fn">write_text</span>(
+        json.<span class="c-fn">dumps</span>(items, indent=<span class="c-num">2</span>, ensure_ascii=<span class="c-key">False</span>),
+        encoding=<span class="c-str">'utf-8'</span>,
+    )
+
+<span class="c-key">def</span> <span class="c-fn">add</span>(path, title, tags):
+    items = <span class="c-fn">load</span>(path)
+    items.<span class="c-fn">append</span>({
+        <span class="c-str">'title'</span>: title,
+        <span class="c-str">'tags'</span>: tags,                           <span class="c-com"># list[str]，JSON 里就是 array</span>
+        <span class="c-str">'done'</span>: <span class="c-key">False</span>,
+        <span class="c-str">'created'</span>: datetime.<span class="c-fn">now</span>().<span class="c-fn">strftime</span>(<span class="c-str">'%Y-%m-%d'</span>),
+    })
+    <span class="c-fn">save</span>(path, items)
+    <span class="c-key">return</span> items
+
+<span class="c-key">def</span> <span class="c-fn">summary</span>(path):
+    items = <span class="c-fn">load</span>(path)
+    tag_count = <span class="c-fn">Counter</span>(tag <span class="c-key">for</span> item <span class="c-key">in</span> items <span class="c-key">for</span> tag <span class="c-key">in</span> item[<span class="c-str">'tags'</span>])
+    <span class="c-key">return</span> {
+        <span class="c-str">'total'</span>: <span class="c-fn">len</span>(items),
+        <span class="c-str">'done'</span>: <span class="c-fn">sum</span>(<span class="c-num">1</span> <span class="c-key">for</span> item <span class="c-key">in</span> items <span class="c-key">if</span> item[<span class="c-str">'done'</span>]),     <span class="c-com"># 生成器求和：满足条件的有几个。True 当 1 用，sum(item['done'] for ...) 也行</span>
+        <span class="c-str">'tag_count'</span>: <span class="c-fn">dict</span>(tag_count),                     <span class="c-com"># Counter 转 dict 再输出/序列化更稳</span>
+    }
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    db = <span class="c-str">'todo.json'</span>
+    <span class="c-key">for</span> title, tags <span class="c-key">in</span> [
+        (<span class="c-str">'刷 HJ24 合唱队形'</span>, [<span class="c-str">'算法'</span>, <span class="c-str">'OD'</span>]),
+        (<span class="c-str">'学 json 模块'</span>, [<span class="c-str">'Python'</span>]),
+        (<span class="c-str">'整理 K 线文档'</span>, [<span class="c-str">'工作'</span>, <span class="c-str">'OD'</span>]),
+    ]:
+        <span class="c-fn">add</span>(db, title, tags)
+
+    <span class="c-key">for</span> item <span class="c-key">in</span> <span class="c-fn">load</span>(db):
+        <span class="c-fn">print</span>(<span class="c-str">f"[{'x' if item['done'] else ' '}] {item['title']}"</span>)   <span class="c-com"># f-string 里可以放三元表达式</span>
+    <span class="c-fn">print</span>(json.<span class="c-fn">dumps</span>(<span class="c-fn">summary</span>(db), ensure_ascii=<span class="c-key">False</span>))</code></pre>
+      <p>运行结果：</p>
+<pre><code>[ ] 刷 HJ24 合唱队形
+[ ] 学 json 模块
+[ ] 整理 K 线文档
+{"total": 3, "done": 0, "tag_count": {"算法": 1, "OD": 2, "Python": 1, "工作": 1}}</code></pre>
+      <p>三个细节：① <code>sum(1 for item in items if item['done'])</code> 是 Python 里数「满足条件的有几个」的惯用写法，相当于 JS 的 <code>items.filter(i =&gt; i.done).length</code>；也可以写 <code>sum(item['done'] for ...)</code>（bool 是 int 的子类，True == 1）；② <code>Counter(生成器)</code> 直接吃可迭代对象，不用先转 list；③ <code>add</code> 里每次都 load → append → save，数据量小时最简单可靠，这是用 JSON 文件做「迷你数据库」的标准模式。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+      <li>本期题目直达：<b>HJ24 合唱队</b>（在上方题库列表中搜「合唱队」即可，提交你的 JS/Python 代码验证）</li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 13 期 · 每天 15 分钟，积水成渊 ｜ 上一期：最大子数组和（Kadane）· os 与 pathlib 文件路径操作</div>
+</div>
+</body>
+</html>
