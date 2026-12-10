@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 12 期 · 2026-12-03</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #dbeafe; color: #1e40af; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 12 期 · 2026-12-03</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：最大子数组和（贪心/DP）· os 与 pathlib 文件路径操作</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 高频题：最大子数组和 <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：动态规划 / 贪心 ｜ LeetCode 53 同款，OD 高频；上期 LIS 的「兄弟题」——同样是线性 DP，状态同样定义在「以 i 结尾」</div>
+
+    <h3>题目描述</h3>
+    <p>给定一个长度为 <code>n</code> 的整数数组 <code>nums</code>，找出一个<b>连续</b>子数组（子数组要求连续，区别于上期的子序列），使其元素之和最大，返回这个最大和。</p>
+    <p>数据范围：<code>1 ≤ n ≤ 10⁵</code>，<code>-10⁴ ≤ nums[i] ≤ 10⁴</code>。数组必然至少含一个元素，答案一定存在（全负数时答案是最大的那个元素）。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      第一行一个整数 <code>n</code>，表示数组长度；第二行 <code>n</code> 个整数，空格分隔。<br><br>
+      <div class="lab">输出描述</div>
+      输出一个整数，即最大连续子数组的和。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例 1</div>
+      输入：<code>9</code><br><code>-2 1 -3 4 -1 2 1 -5 4</code> ｜ 输出：<code>6</code>（子数组 <code>[4, -1, 2, 1]</code>）<br>
+      <div class="lab">示例 2</div>
+      输入：<code>1</code><br><code>5</code> ｜ 输出：<code>5</code><br>
+      <div class="lab">示例 3</div>
+      输入：<code>5</code><br><code>-3 -1 -7 -2 -4</code> ｜ 输出：<code>-1</code>（全负数时取最大的单个元素，而不是返回 0）
+    </div>
+
+    <h3>解题思路分析</h3>
+    <p>与上期 LIS 对比：<b>LIS 是「子序列」，可以跳着选；本题是「子数组」，必须连续</b>。连续这个约束反而让转移更简单——不用回头看所有 j，只看前一个位置。</p>
+
+    <h4>第一步：定义状态——仍然是「以 i 结尾」</h4>
+    <p>令 <code>dp[i]</code> = <b>以 nums[i] 作为最后一个元素</b>的最大连续子数组和。只有加了「以 i 结尾」这个约束，才能保证「连续」——因为 dp[i] 要么是 nums[i] 自己，要么是「以 i-1 结尾的子数组」再接上 nums[i]。</p>
+
+    <h4>第二步：转移方程——只有两种选择</h4>
+    <p>计算 dp[i] 时，前一个位置的最优结果 dp[i-1] 摆在面前，只有两条路：</p>
+    <ul>
+      <li><b>接上前面</b>：如果 dp[i-1] &gt; 0（前面的和是正的，接上有利可图），dp[i] = dp[i-1] + nums[i]；</li>
+      <li><b>另起炉灶</b>：如果 dp[i-1] ≤ 0（前面是负担，带上只会拖累自己），dp[i] = nums[i]。</li>
+    </ul>
+    <p>合二为一：<code>dp[i] = max(dp[i-1] + nums[i], nums[i])</code> = <code>nums[i] + max(dp[i-1], 0)</code>。这就是<b>Kadane 算法</b>。</p>
+
+    <h4>第三步：用示例 1 手动模拟</h4>
+    <p><code>nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]</code></p>
+    <table>
+      <tr><th>i</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+      <tr><th>nums[i]</th><td>-2</td><td>1</td><td>-3</td><td>4</td><td>-1</td><td>2</td><td>1</td><td>-5</td><td>4</td></tr>
+      <tr><th>dp[i]</th><td>-2</td><td>1</td><td>-2</td><td>4</td><td>3</td><td>5</td><td>6</td><td>1</td><td>5</td></tr>
+      <tr><th>决策</th><td>自己</td><td>另起</td><td>接上</td><td>另起</td><td>接上</td><td>接上</td><td>接上</td><td>接上</td><td>接上</td></tr>
+    </table>
+    <p>i=2 时 dp[1]=1 是正数所以「接上」，得到 1 + (-3) = -2（虽然比 dp[1] 小，但 -2 &gt; -3，仍比另起炉灶好）。i=3 时 dp[2] = -2 是负数，果断另起炉灶取 4。i=7 时 dp[6]=6 是正数所以接上，得到 1——只要 cur 比 best 小，best 就不动。</p>
+    <p><b>答案是 <code>max(dp)</code></b>——最大子数组不一定以最后一个元素结尾（示例 1 中最大值 6 在 dp[6]）。</p>
+
+    <div class="tip"><b>DP 三要素复盘：</b>① 状态定义——<code>dp[i]</code> 以 nums[i] 结尾的最大连续子数组和；② 转移方程——<code>dp[i] = nums[i] + max(dp[i-1], 0)</code>；③ 初始条件——<code>dp[0] = nums[0]</code>。</div>
+
+    <h4>第四步（优化）：滚动变量，空间 O(1)</h4>
+    <p>dp[i] 只依赖 dp[i-1]，不需要整个数组——用一个变量 <code>cur</code> 记录「上一个位置的 dp 值」，再用 <code>best</code> 随时记录历史最大值。这也是 OD 机考里最常写的版本。</p>
+
+    <h3>参考代码</h3>
+
+    <h4>JavaScript（Node.js，ACM 输入输出模式）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">let</span> n = <span class="c-key">null</span>;
+<span class="c-key">const</span> nums = [];
+
+<span class="c-com">// 沿用上期的按 token 读取，n 和数组是否在同一行都能处理</span>
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) =&gt; {
+  <span class="c-key">const</span> tokens = line.<span class="c-fn">trim</span>().<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">filter</span>(<span class="c-key">Boolean</span>);
+  <span class="c-key">for</span> (<span class="c-key">const</span> t <span class="c-key">of</span> tokens) {
+    <span class="c-key">if</span> (n === <span class="c-key">null</span>) n = <span class="c-fn">parseInt</span>(t);
+    <span class="c-key">else</span> {
+      nums.<span class="c-fn">push</span>(<span class="c-fn">parseInt</span>(t));
+      <span class="c-key">if</span> (nums.length === n) rl.<span class="c-fn">close</span>();
+    }
+  }
+});
+
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () =&gt; {
+  <span class="c-key">let</span> cur = nums[<span class="c-num">0</span>];        <span class="c-com">// dp[i]：以当前位置结尾的最大和（滚动变量）</span>
+  <span class="c-key">let</span> best = nums[<span class="c-num">0</span>];       <span class="c-com">// 历史最大值，即最终答案</span>
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">1</span>; i &lt; n; i++) {
+    <span class="c-key">if</span> (cur &gt; <span class="c-num">0</span>) cur += nums[i];        <span class="c-com">// 前面是正的，接上有利</span>
+    <span class="c-key">else</span> cur = nums[i];                 <span class="c-com">// 前面是负担，另起炉灶</span>
+    <span class="c-key">if</span> (cur &gt; best) best = cur;
+  }
+  console.<span class="c-fn">log</span>(best);
+});</code></pre>
+
+    <h4>Python（滚动变量版，推荐）</h4>
+<pre><code><span class="c-key">import</span> sys
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>])
+nums = [<span class="c-fn">int</span>(x) <span class="c-key">for</span> x <span class="c-key">in</span> data[<span class="c-num">1</span>:<span class="c-num">1</span> + n]]
+
+cur = best = nums[<span class="c-num">0</span>]                 <span class="c-com"># 链式赋值：cur 和 best 初始都是 nums[0]</span>
+<span class="c-key">for</span> x <span class="c-key">in</span> nums[<span class="c-num">1</span>:]:                      <span class="c-com"># 切片跳过第 0 个，从第 1 个开始遍历</span>
+    cur = <span class="c-fn">max</span>(cur + x, x)              <span class="c-com"># 转移方程：接上 vs 另起</span>
+    best = <span class="c-fn">max</span>(best, cur)               <span class="c-com"># 随时记录历史最大</span>
+
+<span class="c-fn">print</span>(best)</code></pre>
+
+    <h4>Python（完整 DP 数组版，帮助理解）</h4>
+<pre><code><span class="c-key">import</span> sys
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>])
+nums = [<span class="c-fn">int</span>(x) <span class="c-key">for</span> x <span class="c-key">in</span> data[<span class="c-num">1</span>:<span class="c-num">1</span> + n]]
+
+dp = [<span class="c-num">0</span>] * n
+dp[<span class="c-num">0</span>] = nums[<span class="c-num">0</span>]
+<span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-num">1</span>, n):
+    dp[i] = <span class="c-fn">max</span>(dp[i - <span class="c-num">1</span>] + nums[i], nums[i])   <span class="c-com"># 与滚动版同一个方程，只是把所有 dp 存下来</span>
+
+<span class="c-fn">print</span>(<span class="c-fn">max</span>(dp))</code></pre>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>写法</th><th>时间复杂度</th><th>空间复杂度</th><th>评价</th></tr>
+      <tr><td>完整 DP 数组</td><td>O(n)</td><td>O(n)</td><td>便于理解与输出具体子数组，入门用</td></tr>
+      <tr><td>滚动变量（Kadane）</td><td>O(n)</td><td>O(1)</td><td>机考首选 ✅ 只需一次遍历</td></tr>
+      <tr><td>暴力双重循环</td><td>O(n²)</td><td>O(1)</td><td>n = 10⁵ 时约 10¹⁰ 次运算，会超时 ❌</td></tr>
+    </table>
+
+    <div class="tip"><b>前端视角：</b>Kadane 本质上就是 <code>Array.prototype.reduce</code>——从初始值出发，逐元素累积。JS 一行版：<code>nums.reduce(({cur, best}, x) =&gt; { cur = Math.max(cur + x, x); return {cur, best: Math.max(best, cur)}; }, {cur: nums[0], best: nums[0]}).best</code>。Python 对应 <code>functools.reduce</code>，但普通 for 循环在两门语言里都是更清晰的选择。</div>
+
+    <div class="warn"><b>易错点：</b>① 全负数时答案不是 0 而是最大元素——所以 best 要初始化为 nums[0]，不能初始化为 0；② 「子数组」是连续的，「子序列」可以跳——审题时看清是哪个；③ 若题目要求返回具体子数组，需要在 cur 另起炉灶时记下起点，cur &gt; best 时同时更新起止下标。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：os 与 pathlib——文件路径操作</div>
+    <div class="sub">常用标准库第 1 弹 ｜ 对照 Node.js 的 path / fs 模块 ｜ 批量重命名、遍历目录、拼接路径，脚本自动化绕不开</div>
+
+    <h3>概念说明（与 JS/TS 对照）</h3>
+    <p>Node.js 里拼路径用 <code>path.join()</code>、判存在用 <code>fs.existsSync()</code>、读目录用 <code>fs.readdirSync()</code>。Python 对应有<b>两套</b>：</p>
+    <table>
+      <tr><th>对比点</th><th>Node.js</th><th>Python 旧派 <code>os</code></th><th>Python 现代派 <code>pathlib</code></th></tr>
+      <tr><td>拼接路径</td><td><code>path.join(dir, 'a.txt')</code></td><td><code>os.path.join(dir, 'a.txt')</code></td><td><code>Path(dir) / 'a.txt'</code>（用 <code>/</code> 运算符，很特别）</td></tr>
+      <tr><td>判断存在</td><td><code>fs.existsSync(p)</code></td><td><code>os.path.exists(p)</code></td><td><code>p.exists()</code>（p 是 Path 对象）</td></tr>
+      <tr><td>判断是文件/目录</td><td><code>fs.statSync(p).isFile()</code></td><td><code>os.path.isfile(p)</code> / <code>isdir(p)</code></td><td><code>p.is_file()</code> / <code>p.is_dir()</code></td></tr>
+      <tr><td>取文件名/扩展名</td><td><code>path.basename(p)</code> / <code>path.extname(p)</code></td><td><code>os.path.basename(p)</code> / <code>os.path.splitext(p)</code></td><td><code>p.name</code> / <code>p.suffix</code>（是属性，没有括号）</td></tr>
+      <tr><td>取所在目录</td><td><code>path.dirname(p)</code></td><td><code>os.path.dirname(p)</code></td><td><code>p.parent</code></td></tr>
+      <tr><td>列出目录</td><td><code>fs.readdirSync(dir)</code></td><td><code>os.listdir(dir)</code></td><td><code>Path(dir).iterdir()</code></td></tr>
+      <tr><td>建目录/删文件</td><td><code>fs.mkdirSync</code> / <code>fs.unlinkSync</code></td><td><code>os.makedirs</code> / <code>os.remove</code></td><td><code>Path(dir).mkdir()</code> / <code>p.unlink()</code></td></tr>
+    </table>
+    <div class="tip"><b>选哪个？</b>新代码一律用 <code>pathlib</code>（Python 3.4+ 标准库，官方推荐）——面向对象、跨平台、不用记 <code>os.path.xxx</code> 一长串函数名。<code>os</code> 只在两处还需要：取环境变量 <code>os.environ</code>、以及一些老代码/老教程的阅读。<b>两者可以混用</b>：<code>str(path_obj)</code> 转成字符串，<code>Path(str)</code> 转回对象。</div>
+
+    <h4>关键点 1：Path 对象的常用属性（都是属性，不加括号）</h4>
+<pre><code><span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+
+p = Path(<span class="c-str">'C:/Users/me/projects/app/src/index.tsx'</span>)
+<span class="c-fn">print</span>(p.name)       <span class="c-com"># index.tsx      文件名（含扩展名）</span>
+<span class="c-fn">print</span>(p.stem)       <span class="c-com"># index          文件名（不含扩展名）</span>
+<span class="c-fn">print</span>(p.suffix)     <span class="c-com"># .tsx           扩展名</span>
+<span class="c-fn">print</span>(p.parent)     <span class="c-com"># C:/Users/me/projects/app/src  上一级目录（也是 Path）</span>
+<span class="c-fn">print</span>(p.parents[<span class="c-num">2</span>])  <span class="c-com"># C:/Users/me/projects/app      往上数第 2 层</span>
+<span class="c-fn">print</span>(p.parts)      <span class="c-com"># ('C:\\', 'Users', 'me', ..., 'index.tsx')  拆成元组</span>
+
+<span class="c-com"># Windows 反斜杠？pathlib 自动处理，你写 '/' 就行</span>
+q = Path(<span class="c-str">'data'</span>) / <span class="c-str">'reports'</span> / <span class="c-str">'2026.json'</span>   <span class="c-com"># 用 / 拼接，等价于 path.join</span>
+<span class="c-fn">print</span>(q)            <span class="c-com"># Windows: data\reports\2026.json  Linux: data/reports/2026.json</span></code></pre>
+    <p><b>注意 <code>/</code> 是运算符重载</b>——Python 允许类自定义 <code>+</code>、<code>/</code> 等运算符的行为（JS 没有这个特性，只有 <code>+</code> 做字符串拼接）。<code>Path / str</code> 比 <code>os.path.join(a, b, c)</code> 嵌套调用清爽得多。</p>
+
+    <h4>关键点 2：判断与信息</h4>
+<pre><code>p = Path(<span class="c-str">'notes.txt'</span>)
+<span class="c-key">if</span> p.<span class="c-fn">exists</span>():               <span class="c-com"># 相当于 fs.existsSync</span>
+    <span class="c-key">if</span> p.<span class="c-fn">is_file</span>():
+        <span class="c-fn">print</span>(<span class="c-str">'文件大小'</span>, p.<span class="c-fn">stat</span>().st_size, <span class="c-str">'字节'</span>)     <span class="c-com"># stat() 返回对象，st_size 是属性</span>
+    <span class="c-key">elif</span> p.<span class="c-fn">is_dir</span>():
+        <span class="c-fn">print</span>(<span class="c-str">'是个目录'</span>)
+<span class="c-key">else</span>:
+    <span class="c-fn">print</span>(<span class="c-str">'不存在'</span>)
+
+<span class="c-fn">print</span>(Path(<span class="c-str">'.'</span>).<span class="c-fn">resolve</span>())       <span class="c-com"># 当前工作目录的绝对路径（相当于 process.cwd() 的绝对形式）</span>
+<span class="c-fn">print</span>(Path(<span class="c-str">'notes.txt'</span>).<span class="c-fn">absolute</span>()) <span class="c-com"># 绝对路径（不解析符号链接）</span></code></pre>
+
+    <h4>关键点 3：遍历目录——glob 是神器</h4>
+    <p>Node.js 递归遍历目录得自己写递归（或用 <code>fs.readdirSync(dir, {recursive: true})</code>，Node 20+ 才有）。pathlib 内置 <code>glob</code>：</p>
+<pre><code><span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+
+root = Path(<span class="c-str">'./src'</span>)
+
+<span class="c-com"># 只看一层：iterdir() 返回生成器，需要 for 遍历</span>
+<span class="c-key">for</span> item <span class="c-key">in</span> root.<span class="c-fn">iterdir</span>():
+    <span class="c-fn">print</span>(<span class="c-str">'[目录]'</span> <span class="c-key">if</span> item.<span class="c-fn">is_dir</span>() <span class="c-key">else</span> <span class="c-str">'[文件]'</span>, item.name)
+
+<span class="c-com"># 按模式匹配一层：所有 .py 文件</span>
+<span class="c-key">for</span> py <span class="c-key">in</span> root.<span class="c-fn">glob</span>(<span class="c-str">'*.py'</span>):
+    <span class="c-fn">print</span>(py)
+
+<span class="c-com"># 递归匹配所有层级：** 表示任意深度目录</span>
+<span class="c-key">for</span> ts <span class="c-key">in</span> root.<span class="c-fn">rglob</span>(<span class="c-str">'*.ts'</span>):          <span class="c-com"># rglob = recursive glob，相当于 **/*.ts</span>
+    <span class="c-fn">print</span>(ts.<span class="c-fn">relative_to</span>(root))       <span class="c-com"># 转成相对于 root 的路径，打印更清爽</span></code></pre>
+
+    <h4>关键点 4：创建与删除</h4>
+<pre><code>out = Path(<span class="c-str">'./output/logs'</span>)
+out.<span class="c-fn">mkdir</span>(parents=<span class="c-key">True</span>, exist_ok=<span class="c-key">True</span>)   <span class="c-com"># 递归创建 + 已存在不报错（相当于 fs.mkdirSync(p, {recursive: true})）</span>
+<span class="c-com"># 不加这两个参数：父目录不存在会报 FileNotFoundError，目录已存在会报 FileExistsError</span>
+
+f = out / <span class="c-str">'run.log'</span>
+f.<span class="c-fn">write_text</span>(<span class="c-str">'hello\n'</span>, encoding=<span class="c-str">'utf-8'</span>)     <span class="c-com"># 一行写文件，不用 with open —— 内部已经帮你 with 了</span>
+<span class="c-fn">print</span>(f.<span class="c-fn">read_text</span>(encoding=<span class="c-str">'utf-8'</span>))         <span class="c-com"># 一行读文件</span>
+
+f.<span class="c-fn">unlink</span>()                                    <span class="c-com"># 删文件（ unlink 这个词来自 Unix）</span>
+out.<span class="c-fn">rmdir</span>()                                     <span class="c-com"># 删空目录；非空目录要用 shutil.rmtree(out)</span></code></pre>
+    <div class="warn"><b>Windows 陷阱：</b><code>write_text</code> / <code>read_text</code> 不传 <code>encoding</code> 时，Windows 默认用 GBK（locale），写中文 UTF-8 文件会乱码或报错。<b>永远显式写 <code>encoding='utf-8'</code></b>，这是上期文件读写就强调过的老问题。</div>
+
+    <h4>关键点 5：os 模块仍然必会的三个东西</h4>
+<pre><code><span class="c-key">import</span> os
+
+<span class="c-com"># ① 环境变量（相当于 process.env.XXX）</span>
+token = os.environ.<span class="c-fn">get</span>(<span class="c-str">'API_TOKEN'</span>, <span class="c-str">'default-token'</span>)   <span class="c-com"># 推荐用 get，键不存在时给默认值</span>
+<span class="c-key">if</span> <span class="c-str">'API_TOKEN'</span> <span class="c-key">in</span> os.environ:               <span class="c-com"># in 判断是否存在</span>
+    <span class="c-fn">print</span>(<span class="c-str">'已配置'</span>)
+
+<span class="c-com"># ② 当前工作目录（相当于 process.cwd()）</span>
+<span class="c-fn">print</span>(os.<span class="c-fn">getcwd</span>())                 <span class="c-com"># 注意：是 getcwd 不是 getCwd</span>
+os.<span class="c-fn">chdir</span>(<span class="c-str">'C:/D/projects'</span>)           <span class="c-com"># 切换工作目录，之后相对路径都基于新目录</span>
+
+<span class="c-com"># ③ 遍历目录树（os 派的递归遍历，老代码常见）</span>
+<span class="c-key">for</span> dirpath, dirnames, filenames <span class="c-key">in</span> os.<span class="c-fn">walk</span>(<span class="c-str">'./src'</span>):   <span class="c-com"># 三元组：当前目录、子目录列表、文件列表</span>
+    <span class="c-key">for</span> name <span class="c-key">in</span> filenames:
+        <span class="c-fn">print</span>(os.path.<span class="c-fn">join</span>(dirpath, name))</code></pre>
+
+    <h3>可运行示例：批量重命名 + 统计目录里的文件类型</h3>
+    <p>前端日常可能遇到的脚本需求：把某个目录下所有 <code>.jpeg</code> 改成 <code>.jpg</code>，并统计各类文件数量。</p>
+<pre><code><span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+<span class="c-key">from</span> collections <span class="c-key">import</span> Counter          <span class="c-com"># 上上期提过的计数神器</span>
+
+<span class="c-key">def</span> <span class="c-fn">rename_jpeg_to_jpg</span>(folder):
+    count = <span class="c-num">0</span>
+    <span class="c-key">for</span> p <span class="c-key">in</span> Path(folder).<span class="c-fn">rglob</span>(<span class="c-str">'*.jpeg'</span>):         <span class="c-com"># 递归找所有 .jpeg</span>
+        target = p.<span class="c-key">with</span>_suffix(<span class="c-str">'.jpg'</span>)               <span class="c-com"># 换扩展名，返回新 Path，原文件不动</span>
+        <span class="c-key">if</span> target.<span class="c-fn">exists</span>():                            <span class="c-com"># 防止覆盖已有文件</span>
+            <span class="c-fn">print</span>(<span class="c-str">f'[跳过] {target} 已存在'</span>)
+            <span class="c-key">continue</span>
+        p.<span class="c-fn">rename</span>(target)                                  <span class="c-com"># 重命名 / 移动（跨目录也用它）</span>
+        count += <span class="c-num">1</span>
+    <span class="c-key">return</span> count
+
+<span class="c-key">def</span> <span class="c-fn">count_types</span>(folder):
+    counter = <span class="c-fn">Counter</span>()                                   <span class="c-com"># Counter() 就是 {} 计数版的升级</span>
+    <span class="c-key">for</span> p <span class="c-key">in</span> Path(folder).<span class="c-fn">rglob</span>(<span class="c-str">'*'</span>):               <span class="c-com"># * 匹配一切</span>
+        <span class="c-key">if</span> p.<span class="c-fn">is_file</span>():
+            counter[p.suffix <span class="c-key">or</span> <span class="c-str">'(无扩展名)'</span>] += <span class="c-num">1</span>         <span class="c-com"># 空字符串是 False，用 or 给默认值</span>
+    <span class="c-key">return</span> counter
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    <span class="c-com"># 造点测试数据</span>
+    demo = Path(<span class="c-str">'./demo_images/sub'</span>)
+    demo.<span class="c-fn">mkdir</span>(parents=<span class="c-key">True</span>, exist_ok=<span class="c-key">True</span>)
+    <span class="c-key">for</span> name <span class="c-key">in</span> [<span class="c-str">'a.jpeg'</span>, <span class="c-str">'b.jpeg'</span>, <span class="c-str">'c.png'</span>, <span class="c-str">'sub/d.jpeg'</span>, <span class="c-str">'README'</span>]:
+        (demo.parent / name).<span class="c-fn">write_text</span>(<span class="c-str">'x'</span>, encoding=<span class="c-str">'utf-8'</span>)
+
+    <span class="c-fn">print</span>(<span class="c-str">'重命名了'</span>, <span class="c-fn">rename_jpeg_to_jpg</span>(demo.parent), <span class="c-str">'个文件'</span>)
+    <span class="c-fn">print</span>(<span class="c-fn">count_types</span>(demo.parent))</code></pre>
+    <p>运行结果：</p>
+<pre><code>重命名了 3 个文件
+Counter({'.jpg': 3, '.png': 1, '(无扩展name)': 1})</code></pre>
+    <p>几个细节：① <code>p.with_suffix('.jpg')</code> 返回<b>新对象</b>，不改动原文件——Path 是不可变的，和 JS 字符串方法一样「返回新值」；② <code>p.suffix or '(无扩展名)'</code> 利用了「空字符串为 False」，等价于 JS 的 <code>p.suffix || '(无扩展name)'</code>；③ <code>Counter</code> 打印出来直接是 <code>{'.jpg': 3, ...}</code> 这种直观形式，<code>counter.most_common(3)</code> 还能取前 3 名。</p>
+
+    <h3>动手小练习</h3>
+    <p>写一个脚本 <code>scan_dir.py</code>，实现函数 <code>scan(folder, min_size_kb)</code>：</p>
+    <ol>
+      <li>递归遍历 <code>folder</code> 下所有文件；</li>
+      <li>筛选出大小 ≥ <code>min_size_kb</code> KB 的文件；</li>
+      <li>返回一个列表，每项是 dict：<code>{'path': 相对路径字符串, 'size_kb': 大小保留 1 位小数, 'ext': 扩展名}</code>；</li>
+      <li>按大小降序排列。</li>
+    </ol>
+    <p>然后在 <code>__main__</code> 里对当前目录 <code>.</code> 调用 <code>scan('.', 0)</code>，打印前 5 个结果。</p>
+    <p>提示：<code>p.stat().st_size</code> 是字节；<code>round(x, 1)</code> 四舍五入到 1 位小数；排序可以用 <code>sorted(列表, key=lambda d: d['size_kb'], reverse=True)</code>——<code>lambda</code> 就是 JS 的箭头函数 <code>(d) =&gt; d.size_kb</code>。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看）</b>
+<pre><code><span class="c-key">from</span> pathlib <span class="c-key">import</span> Path
+
+<span class="c-key">def</span> <span class="c-fn">scan</span>(folder, min_size_kb=<span class="c-num">0</span>):
+    root = Path(folder)
+    result = []
+    <span class="c-key">for</span> p <span class="c-key">in</span> root.<span class="c-fn">rglob</span>(<span class="c-str">'*'</span>):
+        <span class="c-key">if</span> <span class="c-key">not</span> p.<span class="c-fn">is_file</span>():               <span class="c-com"># 跳过目录</span>
+            <span class="c-key">continue</span>
+        size_kb = <span class="c-fn">round</span>(p.<span class="c-fn">stat</span>().st_size / <span class="c-num">1024</span>, <span class="c-num">1</span>)
+        <span class="c-key">if</span> size_kb &lt; min_size_kb:              <span class="c-com"># 小于阈值的跳过</span>
+            <span class="c-key">continue</span>
+        result.<span class="c-fn">append</span>({
+            <span class="c-str">'path'</span>: <span class="c-fn">str</span>(p.<span class="c-fn">relative_to</span>(root)),     <span class="c-com"># Path 对象转字符串才能打印/序列化</span>
+            <span class="c-str">'size_kb'</span>: size_kb,
+            <span class="c-str">'ext'</span>: p.suffix <span class="c-key">or</span> <span class="c-str">'(无扩展名)'</span>,
+        })
+    <span class="c-key">return</span> <span class="c-fn">sorted</span>(result, key=<span class="c-key">lambda</span> d: d[<span class="c-str">'size_kb'</span>], reverse=<span class="c-key">True</span>)
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    <span class="c-key">for</span> item <span class="c-key">in</span> <span class="c-fn">scan</span>(<span class="c-str">'.'</span>, min_size_kb=<span class="c-num">0</span>)[:<span class="c-num">5</span>]:   <span class="c-com"># 切片取前 5 个，和 JS 的 slice(0, 5) 一样</span>
+        <span class="c-fn">print</span>(<span class="c-str">f"{item['size_kb']:&gt;8.1f} KB  {item['ext']:&lt;8} {item['path']}"</span>)   <span class="c-com"># f-string 支持对齐格式</span></code></pre>
+      <p>三个细节：① <code>sorted(..., key=lambda d: ..., reverse=True)</code> 对应 JS 的 <code>arr.sort((a, b) =&gt; b.size_kb - a.size_kb)</code>——但 <code>sorted</code> 返回<b>新列表</b>，原列表不变（JS 的 <code>sort</code> 是原地排序）；② <code>Path</code> 对象放进 dict 后如果要 <code>json.dumps</code>，必须先 <code>str()</code>，否则报 <code>TypeError: Object of type PosixPath/WindowsPath is not JSON serializable</code>；③ f-string 的 <code>{x:&gt;8.1f}</code> 是「右对齐占 8 位、保留 1 位小数」，打印表格时很好用。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 12 期 · 每天 15 分钟，积水成渊 ｜ 上一期：最长递增子序列 LIS（线性 DP）· 异常处理</div>
+</div>
+</body>
+</html>
