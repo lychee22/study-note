@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 10 期 · 2026-11-23</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-easy { background: #dcfce7; color: #166534; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 10 期 · 2026-11-23</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：兔子总数（动态规划入门）· 文件读写</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 机考题：HJ37 统计每个月兔子的总数 <span class="badge badge-easy">⭐⭐ 基础</span></div>
+    <div class="sub">类型：递归 → 动态规划（DP 入门第一课）｜ 牛客网华为机考真题，OD 高频</div>
+
+    <h3>题目描述</h3>
+    <p>有一种兔子，从出生后第 3 个月起每个月都生一只兔子，小兔子长到第三个月后每个月又生一只兔子。假如兔子都不死，问第 <code>n</code> 个月的兔子总数为多少？</p>
+    <p>数据范围：<code>1 ≤ n ≤ 31</code>。第一个月时有一只刚出生的兔子。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      输入一个 int 型整数表示第 n 个月（可能有多组数据）。<br><br>
+      <div class="lab">输出描述</div>
+      输出对应的兔子总数。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例 1</div>
+      输入：<code>3</code> ｜ 输出：<code>2</code><br>
+      <div class="lab">示例 2</div>
+      输入：<code>9</code> ｜ 输出：<code>34</code>
+    </div>
+
+    <h3>解题思路分析</h3>
+    <p>这是<b>动态规划入门的最佳第一题</b>——披着「兔子故事」外衣的斐波那契数列。前几期刷完了字符串、哈希、双指针、DFS，从今天起正式进入 DP 系列。</p>
+
+    <h4>第一步：手动枚举找规律</h4>
+    <p>第一个月只有 1 只刚出生的兔子；兔子第 3 个月才开始生育，逐月列出：</p>
+    <table>
+      <tr><th>月份 n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+      <tr><th>总数 f(n)</th><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td><td>13</td><td>21</td><td>34</td></tr>
+    </table>
+    <p>正是斐波那契数列：<code>f(n) = f(n-1) + f(n-2)</code>。</p>
+
+    <h4>第二步：想清楚转移方程为什么成立</h4>
+    <p>不要死记结论，面试官常追问「为什么」：</p>
+    <ul>
+      <li>第 n 个月的兔子 = <b>上个月已有的全部兔子</b>（兔子不死）→ <code>f(n-1)</code>；</li>
+      <li>+ <b>这个月新出生的兔子</b>。谁能生？「出生满 2 个月」的兔子——即第 n-2 个月时就已存在的每一只兔子，它们到第 n 个月都具备生育能力，各生一只 → <code>f(n-2)</code>。</li>
+    </ul>
+    <p>所以 <code>f(n) = f(n-1) + f(n-2)</code>，初始条件 <code>f(1) = f(2) = 1</code>。</p>
+
+    <h4>第三步：朴素递归为什么不行</h4>
+    <p>直接写 <code>fib(n) = fib(n-1) + fib(n-2)</code> 的递归，存在<b>大量重复计算</b>：算 f(30) 会把 f(3) 反复算几万次，时间复杂度 O(2ⁿ) 爆炸。<b>「递归中出现了重复子问题」正是引入 DP 的信号</b>——把算过的存下来，或者干脆自底向上迭代。</p>
+
+    <div class="tip"><b>DP 三要素</b>（以后每道 DP 题都先回答这三问）：① 状态定义——<code>dp[i]</code> 表示什么（本题：第 i 个月兔子总数）；② 转移方程——<code>dp[i] = dp[i-1] + dp[i-2]</code>；③ 初始条件——<code>dp[1] = dp[2] = 1</code>。</div>
+
+    <h4>第四步：空间优化——滚动变量</h4>
+    <p>转移只依赖前两个状态，用两个变量滚动前进即可，空间从 O(n) 降到 O(1)。这是本题的最优写法。</p>
+
+    <h3>参考代码</h3>
+
+    <h4>JavaScript（Node.js，ACM 输入输出模式）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) => {
+  <span class="c-key">const</span> n = <span class="c-fn">parseInt</span>(line);
+  <span class="c-key">if</span> (n &lt;= <span class="c-num">2</span>) {
+    console.<span class="c-fn">log</span>(<span class="c-num">1</span>);
+    <span class="c-key">return</span>;
+  }
+  <span class="c-key">let</span> a = <span class="c-num">1</span>, b = <span class="c-num">1</span>;          <span class="c-com">// a = f(1), b = f(2)</span>
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">3</span>; i &lt;= n; i++) {
+    [a, b] = [b, a + b];       <span class="c-com">// 滚动前移：循环结束后 b 即 f(n)</span>
+  }
+  console.<span class="c-fn">log</span>(b);
+});</code></pre>
+
+    <h4>Python（解法一：滚动变量，空间 O(1)，推荐）</h4>
+<pre><code><span class="c-key">import</span> sys
+<span class="c-key">for</span> line <span class="c-key">in</span> sys.stdin:          <span class="c-com"># 本题可能有多组数据，循环读取</span>
+    n = <span class="c-fn">int</span>(line)
+    <span class="c-key">if</span> n &lt;= <span class="c-num">2</span>:
+        <span class="c-fn">print</span>(<span class="c-num">1</span>)
+        <span class="c-key">continue</span>
+    a, b = <span class="c-num">1</span>, <span class="c-num">1</span>              <span class="c-com"># a = f(1), b = f(2)</span>
+    <span class="c-key">for</span> _ <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-num">3</span>, n + <span class="c-num">1</span>):
+        a, b = b, a + b         <span class="c-com"># 滚动前移</span>
+    <span class="c-fn">print</span>(b)</code></pre>
+
+    <h4>Python（解法二：标准 DP 数组，后续难题的通用骨架）</h4>
+<pre><code><span class="c-key">import</span> sys
+<span class="c-key">for</span> line <span class="c-key">in</span> sys.stdin:
+    n = <span class="c-fn">int</span>(line)
+    <span class="c-key">if</span> n &lt;= <span class="c-num">2</span>:
+        <span class="c-fn">print</span>(<span class="c-num">1</span>)
+        <span class="c-key">continue</span>
+    dp = [<span class="c-num">0</span>] * (n + <span class="c-num">1</span>)
+    dp[<span class="c-num">1</span>], dp[<span class="c-num">2</span>] = <span class="c-num">1</span>, <span class="c-num">1</span>              <span class="c-com"># 初始条件</span>
+    <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-num">3</span>, n + <span class="c-num">1</span>):
+        dp[i] = dp[i - <span class="c-num">1</span>] + dp[i - <span class="c-num">2</span>]    <span class="c-com"># 转移方程</span>
+    <span class="c-fn">print</span>(dp[n])</code></pre>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>写法</th><th>时间复杂度</th><th>空间复杂度</th><th>评价</th></tr>
+      <tr><td>朴素递归</td><td>O(2ⁿ)</td><td>O(n) 递归栈</td><td>重复计算爆炸，会超时 ❌</td></tr>
+      <tr><td>DP 数组</td><td>O(n)</td><td>O(n)</td><td>通用 DP 骨架 ✅</td></tr>
+      <tr><td>滚动变量</td><td>O(n)</td><td>O(1)</td><td>本题最优写法 ✅</td></tr>
+    </table>
+
+    <div class="tip"><b>前端视角：</b>JS 的解构赋值 <code>[a, b] = [b, a + b]</code> 和 Python 的多重赋值 <code>a, b = b, a + b</code> 是同一个技巧——<b>无需临时变量完成同步更新</b>。Python 这行的语义是「右边先整体求值成元组，再解包赋给左边」，与 JS 完全一致。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：文件读写</div>
+    <div class="sub">对照 Node.js fs 模块 ｜ 写脚本、做数据处理的必备技能</div>
+
+    <h3>概念说明（与 JS/TS 对照）</h3>
+    <p>Node.js 读写文件要 <code>require('fs')</code>，Python 则<b>内置</b> <code>open()</code> 函数，无需导入任何模块。核心对照：</p>
+    <table>
+      <tr><th>操作</th><th>Python</th><th>Node.js</th></tr>
+      <tr><td>读整个文件</td><td><code>open()</code> + <code>f.read()</code></td><td><code>fs.readFileSync(p, 'utf-8')</code></td></tr>
+      <tr><td>覆盖写入</td><td><code>open(p, 'w')</code> + <code>f.write()</code></td><td><code>fs.writeFileSync(p, data)</code></td></tr>
+      <tr><td>追加写入</td><td><code>open(p, 'a')</code></td><td><code>fs.appendFileSync(p, data)</code></td></tr>
+      <tr><td>读写 JSON</td><td><code>json.load(f)</code> / <code>json.dump(obj, f)</code></td><td><code>JSON.parse</code> / <code>JSON.stringify</code> 配合 fs</td></tr>
+    </table>
+
+    <h4>关键点 1：with open —— 自动关闭文件</h4>
+    <p>Python 惯用<b>上下文管理器</b> <code>with open(...) as f:</code>，代码块结束时自动 <code>close()</code>，即使中途抛异常也会关闭。它相当于 JS 里手写 <code>try { ... } finally { f.close() }</code> 的语法糖——JS 没有直接等价物，这是 Python 的固定范式，<b>以后读写文件一律照抄这个句式</b>。</p>
+
+    <h4>关键点 2：三种常用模式</h4>
+    <ul>
+      <li><code>'r'</code> 只读（默认）；文件不存在抛 <code>FileNotFoundError</code></li>
+      <li><code>'w'</code> 覆盖写；<b>文件不存在则创建，存在则清空</b>（危险动作）</li>
+      <li><code>'a'</code> 追加写；只在末尾追加，不清空</li>
+    </ul>
+
+    <h4>关键点 3：Windows 编码陷阱（你本机就是 Windows，必看）</h4>
+    <div class="warn"><b>大坑预警：</b>Windows 上 <code>open()</code> 不传 <code>encoding</code> 时默认用 GBK 编码！读写含中文的 UTF-8 文件会报 <code>UnicodeDecodeError</code> 或出现乱码。<b>永远显式写上 </b><code>encoding='utf-8'</code><b>，形成肌肉记忆。</b></div>
+
+    <h4>关键点 4：读文件的三种姿势</h4>
+<pre><code><span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'demo.txt'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+    text = f.<span class="c-fn">read</span>()          <span class="c-com"># ① 一次性读成一个大字符串（小文件用）</span>
+
+<span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'demo.txt'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+    lines = f.<span class="c-fn">readlines</span>()     <span class="c-com"># ② 读成 list，每行一个元素（含末尾 \n）</span>
+
+<span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'demo.txt'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+    <span class="c-key">for</span> line <span class="c-key">in</span> f:            <span class="c-com"># ③ 逐行流式读取（推荐，大文件不吃内存）</span>
+        <span class="c-fn">print</span>(line.<span class="c-fn">rstrip</span>())  <span class="c-com"># 每行末尾自带 \n，常用 rstrip() 去掉</span></code></pre>
+    <p>方式 ③ 相当于 Node 里 <code>readline.createInterface</code> 逐行读取的同步简化版，日常脚本首选。</p>
+
+    <h3>可运行示例：先写后读一个小数据文件</h3>
+<pre><code><span class="c-com"># 1. 覆盖写入：'w' 模式</span>
+<span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'scores.txt'</span>, <span class="c-str">'w'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+    f.<span class="c-fn">write</span>(<span class="c-str">'alice,90\n'</span>)            <span class="c-com"># write 不会自动换行，\n 要自己加</span>
+    f.<span class="c-fn">writelines</span>([<span class="c-str">'bob,85\n'</span>, <span class="c-str">'carol,77\n'</span>])  <span class="c-com"># 批量写入一个行列表</span>
+
+<span class="c-com"># 2. 追加写入：'a' 模式，不清空原内容</span>
+<span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'scores.txt'</span>, <span class="c-str">'a'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+    f.<span class="c-fn">write</span>(<span class="c-str">'dave,60\n'</span>)
+
+<span class="c-com"># 3. 逐行读取 + 解析：统计平均分（忽略不及格的）</span>
+scores = []
+<span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'scores.txt'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+    <span class="c-key">for</span> line <span class="c-key">in</span> f:
+        name, score = line.<span class="c-fn">strip</span>().<span class="c-fn">split</span>(<span class="c-str">','</span>)   <span class="c-com"># 'alice,90' -&gt; ('alice', '90')</span>
+        <span class="c-key">if</span> <span class="c-fn">int</span>(score) &gt;= <span class="c-num">60</span>:
+            scores.<span class="c-fn">append</span>(<span class="c-fn">int</span>(score))
+
+<span class="c-fn">print</span>(<span class="c-fn">len</span>(scores), <span class="c-str">'人及格，平均分'</span>, <span class="c-fn">sum</span>(scores) / <span class="c-fn">len</span>(scores))
+<span class="c-com"># 输出：4 人及格，平均分 78.0</span></code></pre>
+
+    <h3>动手小练习</h3>
+    <p>写一个脚本 <code>log_filter.py</code>：</p>
+    <ol>
+      <li>用 <code>'w'</code> 模式写一个 <code>app.log</code>，内容若干行，每行格式 <code>2026-11-23 ERROR xxx</code> 或 <code>2026-11-23 INFO xxx</code>；</li>
+      <li>再逐行读取该文件，把所有包含 <code>ERROR</code> 的行写入 <code>errors.log</code>（用 <code>'a'</code> 追加模式）；</li>
+      <li>打印一共过滤出几条 ERROR。</li>
+    </ol>
+    <p>提示：<code>'ERROR' in line</code> 可以判断子串是否存在，用法同 JS 的 <code>line.includes('ERROR')</code>。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看）</b>
+<pre><code><span class="c-com"># 写入测试日志</span>
+<span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'app.log'</span>, <span class="c-str">'w'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> f:
+    f.<span class="c-fn">write</span>(<span class="c-str">'2026-11-23 INFO 服务启动\n'</span>)
+    f.<span class="c-fn">write</span>(<span class="c-str">'2026-11-23 ERROR 数据库连接失败\n'</span>)
+    f.<span class="c-fn">write</span>(<span class="c-str">'2026-11-23 INFO 收到请求\n'</span>)
+    f.<span class="c-fn">write</span>(<span class="c-str">'2026-11-23 ERROR 接口超时\n'</span>)
+
+<span class="c-com"># 过滤 ERROR 行，追加写入 errors.log</span>
+count = <span class="c-num">0</span>
+<span class="c-key">with</span> <span class="c-fn">open</span>(<span class="c-str">'app.log'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> fin, \
+     <span class="c-fn">open</span>(<span class="c-str">'errors.log'</span>, <span class="c-str">'a'</span>, encoding=<span class="c-str">'utf-8'</span>) <span class="c-key">as</span> fout:
+    <span class="c-key">for</span> line <span class="c-key">in</span> fin:
+        <span class="c-key">if</span> <span class="c-str">'ERROR'</span> <span class="c-key">in</span> line:
+            fout.<span class="c-fn">write</span>(line)
+            count += <span class="c-num">1</span>
+
+<span class="c-fn">print</span>(<span class="c-str">f'共过滤出 {count} 条 ERROR'</span>)   <span class="c-com"># 共过滤出 2 条 ERROR</span></code></pre>
+      <p>注意答案里的两个细节：① <code>with open(...) as fin, open(...) as fout:</code> 可以同时管理两个文件；② 读出来的 line 自带 <code>\n</code>，原样写入即可，不必拼接。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 10 期 · 每天 15 分钟，积水成渊 ｜ 上一期：HJ43 迷宫问题（DFS）· 模块与包</div>
+</div>
+</body>
+</html>
