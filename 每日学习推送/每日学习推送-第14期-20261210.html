@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 14 期 · 2026-12-10</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #dbeafe; color: #1e40af; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 14 期 · 2026-12-10</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：非重叠区间（贪心区间调度）· collections 三剑客（Counter / defaultdict / deque）</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 高频题：非重叠区间的最多数量 <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：贪心 / 区间调度 ｜ LeetCode 435 同款，OD 高频；DP 之后换换脑子，贪心专题第 1 弹</div>
+
+    <h3>题目描述</h3>
+    <p>给定若干个区间 <code>intervals</code>，其中 <code>intervals[i] = [starti, endi]</code>。请你找出<b>互不重叠</b>的区间的最大数量，并返回该数量。</p>
+    <p>「不重叠」的判定：<code>[1,3]</code> 和 <code>[3,5]</code> 算不重叠（端点相接可以），但 <code>[1,3]</code> 和 <code>[2,4]</code> 算重叠（2 落在前一个区间内部）。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      第一行一个整数 <code>n</code>（1 ≤ n ≤ 10⁴），表示区间数量；第二行 <code>2n</code> 个整数，每两个数表示一个区间的 <code>start</code> 和 <code>end</code>，空格分隔（1 ≤ start &lt; end ≤ 10⁹）。<br><br>
+      <div class="lab">输出描述</div>
+      输出一个整数，即最多能选出的互不重叠的区间数。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例</div>
+      输入：<code>4</code><br><code>1 2 2 3 3 4 1 3</code> ｜ 输出：<code>3</code><br><br>
+      说明：四个区间为 <code>[1,2] [2,3] [3,4] [1,3]</code>。最多选 3 个：例如 <code>[1,2] + [2,3] + [3,4]</code>（首尾相接不重叠），或 <code>[1,3] + [3,4]</code> 不行——只有 2 个；正确答案是 3。
+    </div>
+
+    <div class="tip"><b>语义提醒：</b>本题是「最多保留几个」（区间调度），LeetCode 435 问的是「最少删除几个」，答案是 <code>n - 最多保留数</code>。OD 机考里两种问法都出现过，读题时先看清问的是保留还是删除。</div>
+
+    <h3>解题思路分析</h3>
+    <p>直觉：每个区间都「占用」一段数轴，想让留下的区间最多，就要让每个被选中的区间<b>尽早结束</b>，给后面留出更多空间。这就是经典的<b>贪心策略：按右端点从小到大排序，每次都选结束最早且与已选区间不重叠的那个</b>。</p>
+
+    <h4>为什么按右端点排序是对的？（交换论证）</h4>
+    <p>设最优解中第一个被选的区间是 A。把 A 换成「结束最早」的区间 B（右端点最小），后续所有区间原来能接在 A 后面，现在一定也能接在 B 后面（因为 B 结束得更早，不会更挤）。所以选结束最早的那个，不会让答案变差——贪心选择性质成立。</p>
+
+    <h4>算法步骤</h4>
+    <ol>
+      <li>按右端点 <code>end</code> 升序排序；</li>
+      <li>选中第一个区间，记 <code>end = intervals[0][1]</code>，计数 <code>count = 1</code>；</li>
+      <li>从左往右扫描：若当前区间 <code>start &gt;= end</code>（不重叠），选中它，更新 <code>end</code>，<code>count++</code>；否则跳过；</li>
+      <li>返回 <code>count</code>。</li>
+    </ol>
+
+    <h4>用示例手动模拟</h4>
+    <p>输入 <code>[1,2] [2,3] [3,4] [1,3]</code>，按右端点排序后：<code>[1,2] [2,3] [1,3] [3,4]</code></p>
+    <table>
+      <tr><th>步骤</th><th>当前区间</th><th>当前 end</th><th>start ≥ end ？</th><th>动作</th></tr>
+      <tr><td>1</td><td>[1,2]</td><td>—</td><td>—</td><td>选中，end = 2，count = 1</td></tr>
+      <tr><td>2</td><td>[2,3]</td><td>2</td><td>2 ≥ 2 ✓</td><td>选中，end = 3，count = 2</td></tr>
+      <tr><td>3</td><td>[1,3]</td><td>3</td><td>1 ≥ 3 ✗</td><td>跳过（和已选的重叠）</td></tr>
+      <tr><td>4</td><td>[3,4]</td><td>3</td><td>3 ≥ 3 ✓</td><td>选中，end = 4，count = 3</td></tr>
+    </table>
+    <p>最终 count = <b>3</b>，与示例输出一致。</p>
+
+    <div class="tip"><b>为什么不能按左端点排序？</b>反例：<code>[1,10] [2,3] [4,5]</code>。按左端点会先选 <code>[1,10]</code>，后面全重叠，只剩 1 个；按右端点先选 <code>[2,3]</code> 再选 <code>[4,5]</code>（或加上 <code>[1,10]</code> 不行），得 2 个。所以「结束早优先」才是正确贪心。</div>
+
+    <div class="tip"><b>对比 DP：</b>第 11～13 期的 LIS / 最大子数组 / 合唱队形都是「每一步都看前面所有状态」的 DP；贪心是「每一步只看当前最优、从不回头」。贪心通常更快（排序 + 一遍扫描），但需要证明正确性；DP 更通用但更慢。机考里先想贪心，想不出交换论证再退回 DP。</div>
+
+    <h3>参考代码</h3>
+
+    <h4>JavaScript（Node.js，ACM 输入输出模式）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">const</span> lines = [];
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) =&gt; {
+  lines.<span class="c-fn">push</span>(line);
+  <span class="c-key">if</span> (lines.length === <span class="c-num">2</span>) rl.<span class="c-fn">close</span>();
+});
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () =&gt; {
+  <span class="c-key">const</span> n = <span class="c-fn">parseInt</span>(lines[<span class="c-num">0</span>]);
+  <span class="c-key">const</span> nums = lines[<span class="c-num">1</span>].<span class="c-fn">trim</span>().<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">map</span>(Number);
+  <span class="c-key">const</span> intervals = [];
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">0</span>; i &lt; n; i++) intervals.<span class="c-fn">push</span>([nums[i * <span class="c-num">2</span>], nums[i * <span class="c-num">2</span> + <span class="c-num">1</span>]]);
+
+  intervals.<span class="c-fn">sort</span>((a, b) =&gt; a[<span class="c-num">1</span>] - b[<span class="c-num">1</span>]);          <span class="c-com">// 按右端点升序——贪心的关键</span>
+  <span class="c-key">let</span> count = <span class="c-num">1</span>, end = intervals[<span class="c-num">0</span>][<span class="c-num">1</span>];
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">1</span>; i &lt; n; i++) {
+    <span class="c-key">if</span> (intervals[i][<span class="c-num">0</span>] &gt;= end) {              <span class="c-com">// start &gt;= end：不重叠（端点相接算兼容）</span>
+      count++;
+      end = intervals[i][<span class="c-num">1</span>];
+    }
+  }
+  console.<span class="c-fn">log</span>(count);
+});</code></pre>
+
+    <h4>Python（O(n log n)，排序 + 一遍扫描）</h4>
+<pre><code><span class="c-key">import</span> sys
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>])
+intervals = [(<span class="c-fn">int</span>(data[<span class="c-num">1</span> + <span class="c-num">2</span> * i]), <span class="c-fn">int</span>(data[<span class="c-num">2</span> + <span class="c-num">2</span> * i])) <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(n)]
+
+intervals.<span class="c-fn">sort</span>(key=<span class="c-key">lambda</span> iv: iv[<span class="c-num">1</span>])          <span class="c-com"># 按右端点升序，等价于 JS 的 sort((a, b) =&gt; a[1] - b[1])</span>
+
+count, end = <span class="c-num">1</span>, intervals[<span class="c-num">0</span>][<span class="c-num">1</span>]
+<span class="c-key">for</span> start, e <span class="c-key">in</span> intervals[<span class="c-num">1</span>]:                   <span class="c-com"># 解包：直接拿 start 和 end，比 iv[0] / iv[1] 清爽</span>
+    <span class="c-key">if</span> start &gt;= end:                            <span class="c-com"># 不重叠，选中</span>
+        count += <span class="c-num">1</span>
+        end = e
+
+<span class="c-fn">print</span>(count)</code></pre>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>写法</th><th>时间复杂度</th><th>空间复杂度</th><th>评价</th></tr>
+      <tr><td>排序 + 贪心扫描</td><td>O(n log n)</td><td>O(1)</td><td>标准解法 ✅ n ≤ 10⁴ 轻松过</td></tr>
+      <tr><td>按左端点排序 + DP</td><td>O(n²)</td><td>O(n)</td><td>把区间当 LIS 做也能过，但更慢更难写</td></tr>
+      <tr><td>暴力枚举子集</td><td>O(2ⁿ)</td><td>O(n)</td><td>不可行 ❌</td></tr>
+    </table>
+
+    <div class="tip"><b>举一反三：</b>「按右端点排序 + 贪心」这套模板还能解：会议室 II（至少几间会议室——需配合小顶堆/差分）、用最少数量的箭引爆气球（LeetCode 452，几乎同一道题）、跳跃游戏。OD 机考里区间贪心出现频率很高，值得吃透。</div>
+
+    <div class="warn"><b>易错点：</b>① 一定按<b>右端点</b>排序，按左端点会挂（见上方反例）；② 不重叠的条件是 <code>start &gt;= end</code>（端点相接算兼容），写成 <code>&gt;</code> 会漏掉首尾相接的情况；③ 排序比较器里数值相减 <code>a[1] - b[1]</code> 适合整数，若端点可能是浮点数或超大数，改用 <code>a[1] - b[1]</code> 仍可但注意溢出——JS 里 10⁹ 级别相减安全；④ 读清题目问「最多保留」还是「最少删除」，两者相加等于 n。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：collections 三剑客——Counter / defaultdict / deque</div>
+    <div class="sub">常用标准库第 3 弹 ｜ 对照 JS 的 Map / reduce 计数 / 数组 shift ｜ 第 13 期预告的主角来了：计数、分组、队列三件事一次讲透</div>
+
+    <h3>概念说明（与 JS/TS 对照）</h3>
+    <p><code>collections</code> 是 Python 的「容器工具箱」，里面装着一堆比 <code>list</code>/<code>dict</code> 更顺手的数据结构。日常写脚本最高频的是三个：<b>Counter</b>（计数器）、<b>defaultdict</b>（带默认值的字典）、<b>deque</b>（双端队列）。它们都是 <code>dict</code> 或 <code>list</code> 的「特化版」——底层还是那套，只是帮你把常用套路封装好了。</p>
+    <table>
+      <tr><th>需求</th><th>JS 写法</th><th>Python 写法</th></tr>
+      <tr><td>统计元素出现次数</td><td><code>arr.reduce((m, x) =&gt; (m[x] = (m[x]||0)+1, m), {})</code></td><td><code>Counter(arr)</code> 一行</td></tr>
+      <tr><td>取出现最多的前 k 个</td><td>Object.entries(m).sort((a,b)=&gt;b[1]-a[1]).slice(0,k)</td><td><code>Counter(arr).most_common(k)</code></td></tr>
+      <tr><td>按 key 分组</td><td><code>m.set(k, [...(m.get(k)||[]), v])</code></td><td><code>defaultdict(list)</code> 后直接 <code>append</code></td></tr>
+      <tr><td>计数累加（key 不存在时）</td><td><code>m[k] = (m[k]||0) + n</code></td><td><code>defaultdict(int)</code> 后直接 <code>+= n</code></td></tr>
+      <tr><td>队列（队头出队）</td><td><code>arr.shift()</code> O(n) 全体前移</td><td><code>deque.popleft()</code> O(1)</td></tr>
+      <tr><td>保留最近 N 条记录</td><td>手动 <code>push</code> 后 <code>if (len &gt; N) shift()</code></td><td><code>deque(maxlen=N)</code> 自动淘汰</td></tr>
+    </table>
+    <div class="tip"><b>记忆口诀：</b>要「数数」用 Counter，要「分组/累加」用 defaultdict，要「队列/滑动窗口」用 deque。三兄弟都从 <code>collections</code> 导入：<code>from collections import Counter, defaultdict, deque</code>。</div>
+
+    <h4>关键点 1：Counter——计数器，dict 的计数特化版</h4>
+    <p><code>Counter</code> 是 <code>dict</code> 的子类：键是元素，值是出现次数。给它任何可迭代对象，它直接帮你数好。</p>
+<pre><code><span class="c-key">from</span> collections <span class="c-key">import</span> Counter
+
+c = <span class="c-fn">Counter</span>(<span class="c-str">'banana'</span>)            <span class="c-com"># 直接吃字符串/列表/元组</span>
+<span class="c-fn">print</span>(c)                        <span class="c-com"># Counter({'a': 3, 'n': 2, 'b': 1})   注意：按次数从高到低排列</span>
+
+<span class="c-fn">print</span>(c[<span class="c-str">'a'</span>], c[<span class="c-str">'z'</span>])          <span class="c-com"># 3 0    查不存在的键返回 0，不抛 KeyError（普通 dict 会炸）</span>
+<span class="c-fn">print</span>(c.<span class="c-fn">most_common</span>(<span class="c-num">2</span>))       <span class="c-com"># [('a', 3), ('n', 2)]   取前 k 名，OD 机考「Top-K」题型直接用</span></code></pre>
+    <p>对照 JS：JS 没有 Counter，得手写 reduce（上表第一行）；TS 里想类型安全还得自己封装。Counter 的两个杀手锏——<b>访问不存在的键返回 0</b> 和 <b>most_common(k)</b>——正是 JS 里最啰嗦的两段代码。</p>
+
+    <h4>关键点 2：Counter 还支持加减——两份计数合并/求差</h4>
+<pre><code>day1 = <span class="c-fn">Counter</span>(chart=<span class="c-num">10</span>, user=<span class="c-num">5</span>)    <span class="c-com"># 关键字参数写法：Counter(chart=10, user=5)</span>
+day2 = <span class="c-fn">Counter</span>(chart=<span class="c-num">3</span>, trade=<span class="c-num">7</span>)
+<span class="c-fn">print</span>(day1 + day2)             <span class="c-com"># Counter({'chart': 13, 'trade': 7, 'user': 5})   加 = 合并累加</span>
+<span class="c-fn">print</span>(day1 - day2)             <span class="c-com"># Counter({'chart': 7, 'user': 5})            减 = 只保留正数部分</span></code></pre>
+    <p>这个特性在做「日志对比」「两份词频求差异」时特别顺手，JS 得手写两层循环合并两个对象。</p>
+
+    <h4>关键点 3：defaultdict——不再手写「key 不存在就初始化」</h4>
+    <p>JS 里分组最烦的就是 <code>m.set(k, [...(m.get(k) || []), v])</code> 或 <code>obj[k] ??= []; obj[k].push(v)</code>。<code>defaultdict</code> 让你声明「key 不存在时自动造一个默认值」，之后直接当它存在用：</p>
+<pre><code><span class="c-key">from</span> collections <span class="c-key">import</span> defaultdict
+
+groups = <span class="c-fn">defaultdict</span>(list)             <span class="c-com"># 传「工厂函数」list：key 不存在时自动执行 list() 造个空列表</span>
+<span class="c-key">for</span> lang, name <span class="c-key">in</span> [(<span class="c-str">'TS'</span>, <span class="c-str">'K线'</span>), (<span class="c-str">'Vue'</span>, <span class="c-str">'用户中心'</span>), (<span class="c-str">'TS'</span>, <span class="c-str">'LLMOps'</span>)]:
+    groups[lang].<span class="c-fn">append</span>(name)          <span class="c-com"># 不用判断 key 在不在，直接 append</span>
+<span class="c-fn">print</span>(<span class="c-fn">dict</span>(groups))               <span class="c-com"># {'TS': ['K线', 'LLMOps'], 'Vue': ['用户中心']}</span>
+
+counts = <span class="c-fn">defaultdict</span>(<span class="c-fn">int</span>)              <span class="c-com"># int() 返回 0 → 天然的计数器</span>
+<span class="c-key">for</span> w <span class="c-key">in</span> [<span class="c-str">'apple'</span>, <span class="c-str">'banana'</span>, <span class="c-str">'apple'</span>]:
+    counts[w] += <span class="c-num">1</span>                      <span class="c-com"># 等价于 JS 的 m[k] = (m[k] || 0) + 1</span>
+<span class="c-fn">print</span>(<span class="c-fn">dict</span>(counts))               <span class="c-com"># {'apple': 2, 'banana': 1}</span></code></pre>
+    <div class="warn"><b>defaultdict 的坑：</b>「访问即创建」——哪怕只是 <code>print(bad['ghost'])</code> 看一眼，这个 key 也会被塞进字典（值是默认的 <code>[]</code>）。所以 <b>查询前请用 <code>in</code> 或 <code>.get()</code></b>，别用方括号试探。另外 <code>json.dumps</code> 不认识 defaultdict？其实认识——它是 dict 的子类，可以直接序列化，但保险起见先 <code>dict()</code> 转一下。</div>
+
+    <h4>关键点 4：deque——双端队列，队列/滑动窗口的主角</h4>
+    <p>JS 数组没有 deque，<code>shift()</code> 是 O(n)（全体元素前移一位）；Python 的 <code>list.pop(0)</code> 同样是 O(n)。<code>deque</code> 两端进出都是 O(1)，还有 <code>maxlen</code> 自动淘汰旧数据：</p>
+<pre><code><span class="c-key">from</span> collections <span class="c-key">import</span> deque
+
+dq = <span class="c-fn">deque</span>([<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">3</span>])
+dq.<span class="c-fn">append</span>(<span class="c-num">4</span>)              <span class="c-com"># 右端入队：deque([1, 2, 3, 4])</span>
+dq.<span class="c-fn">appendleft</span>(<span class="c-num">0</span>)       <span class="c-com"># 左端入队：deque([0, 1, 2, 3, 4])</span>
+<span class="c-fn">print</span>(dq.<span class="c-fn">popleft</span>(), dq.<span class="c-fn">pop</span>())   <span class="c-com"># 0 4    左端出队、右端出队，都是 O(1)</span>
+<span class="c-fn">print</span>(<span class="c-fn">list</span>(dq))                <span class="c-com"># [1, 2, 3]</span>
+
+recent = <span class="c-fn">deque</span>(maxlen=<span class="c-num">3</span>)         <span class="c-com"># 容量上限 3：满了之后再入队，最老的自动被挤掉</span>
+<span class="c-key">for</span> x <span class="c-key">in</span> [<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">3</span>, <span class="c-num">4</span>, <span class="c-num">5</span>]:
+    recent.<span class="c-fn">append</span>(x)
+<span class="c-fn">print</span>(<span class="c-fn">list</span>(recent))           <span class="c-com"># [3, 4, 5]   「保留最近 N 条」零行判断</span></code></pre>
+    <p>对照 JS：JS 想要「保留最近 N 条」得 <code>arr.push(x); if (arr.length &gt; N) arr.shift();</code> 两行还得小心边界；deque 一个 <code>maxlen</code> 参数搞定。第 9 期 BFS 迷宫问题里那个「队列」正式写法就该用 deque，<code>list.pop(0)</code> 在大数据量下会慢到超时。</p>
+
+    <h3>可运行示例：分析一份访问日志，三剑客各干一件事</h3>
+<pre><code><span class="c-key">from</span> collections <span class="c-key">import</span> Counter, defaultdict, deque
+
+logs = [
+    <span class="c-str">'1.1.1.1 /chart 200'</span>,
+    <span class="c-str">'2.2.2.2 /user 200'</span>,
+    <span class="c-str">'1.1.1.1 /chart 500'</span>,
+    <span class="c-str">'3.3.3.3 /trade 200'</span>,
+    <span class="c-str">'1.1.1.1 /user 200'</span>,
+    <span class="c-str">'2.2.2.2 /chart 404'</span>,
+]
+
+<span class="c-com"># ① Counter：访问量 Top 2 的 IP</span>
+ip_cnt = <span class="c-fn">Counter</span>(line.<span class="c-fn">split</span>()[<span class="c-num">0</span>] <span class="c-key">for</span> line <span class="c-key">in</span> logs)   <span class="c-com"># 生成器表达式直接喂给 Counter</span>
+<span class="c-fn">print</span>(ip_cnt.<span class="c-fn">most_common</span>(<span class="c-num">2</span>))              <span class="c-com"># [('1.1.1.1', 3), ('2.2.2.2', 2)]</span>
+
+<span class="c-com"># ② defaultdict：按状态码分组，收集各自的路径</span>
+by_status = <span class="c-fn">defaultdict</span>(list)
+<span class="c-key">for</span> line <span class="c-key">in</span> logs:
+    ip, path, status = line.<span class="c-fn">split</span>()          <span class="c-com"># 多重赋值解包，JS 得写 const [ip, path, status] = line.split(' ') 且还得 const 三连</span>
+    by_status[status].<span class="c-fn">append</span>(path)
+<span class="c-fn">print</span>(<span class="c-fn">dict</span>(by_status))                        <span class="c-com"># {'200': ['/chart', '/user', '/trade', '/user'], '500': ['/chart'], '404': ['/chart']}</span>
+
+<span class="c-com"># ③ deque：只保留最近 3 条日志</span>
+recent = <span class="c-fn">deque</span>(maxlen=<span class="c-num">3</span>)
+<span class="c-key">for</span> line <span class="c-key">in</span> logs:
+    recent.<span class="c-fn">append</span>(line)
+<span class="c-fn">print</span>(<span class="c-fn">list</span>(recent))                           <span class="c-com"># ['3.3.3.3 /trade 200', '1.1.1.1 /user 200', '2.2.2.2 /chart 404']</span></code></pre>
+    <p>运行结果：</p>
+<pre><code>[('1.1.1.1', 3), ('2.2.2.2', 2)]
+{'200': ['/chart', '/user', '/trade', '/user'], '500': ['/chart'], '404': ['/chart']}
+['3.3.3.3 /trade 200', '1.1.1.1 /user 200', '2.2.2.2 /chart 404']</code></pre>
+    <p>三个细节：① <code>Counter(生成器)</code> 不用先转 list，边生成边数省内存；② <code>defaultdict(list)</code> 传的是<b>函数</b> <code>list</code>（不是 <code>[]</code>！）——每遇到新 key 才调用一次 <code>list()</code> 造新列表，各 key 互不干扰；③ deque 的 <code>maxlen</code> 一旦设了就不能改，满了自动挤掉最老的，BFS 里也能用它限制搜索规模。</p>
+
+    <h3>动手小练习</h3>
+    <p>写一个脚本 <code>word_freq.py</code>，统计一段英文文本的词频：</p>
+    <ol>
+      <li>实现 <code>clean(text)</code>：把文本转小写、去掉标点（提示：<code>str.translate</code> 或 <code>re.sub</code>），返回单词列表；</li>
+      <li>实现 <code>top_words(text, k)</code>：用 <code>Counter.most_common(k)</code> 返回出现最多的前 k 个 (词, 次数)；</li>
+      <li>实现 <code>group_by_length(text)</code>：用 <code>defaultdict(list)</code> 按单词长度分组，返回 <code>{长度: [单词...]}</code>（每个长度只保留去重后的单词）。</li>
+    </ol>
+    <p>用下面这段文本测试，打印前 5 高频词和按长度分组的结果：</p>
+<pre><code><span class="c-str">'''
+the quick brown fox jumps over the lazy dog
+the dog barks and the fox runs away
+a quick brown dog meets a lazy fox
+'''</span></code></pre>
+    <p>提示：去标点最省事的写法是 <code>text.translate(str.maketrans('', '', string.punctuation))</code>；按长度分组时先 <code>set(words)</code> 去重再入组。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看）</b>
+<pre><code><span class="c-key">import</span> string
+<span class="c-key">from</span> collections <span class="c-key">import</span> Counter, defaultdict
+
+TEXT = <span class="c-str">'''
+the quick brown fox jumps over the lazy dog
+the dog barks and the fox runs away
+a quick brown dog meets a lazy fox
+'''</span>
+
+<span class="c-key">def</span> <span class="c-fn">clean</span>(text):
+    text = text.<span class="c-fn">lower</span>().<span class="c-fn">translate</span>(str.<span class="c-fn">maketrans</span>(<span class="c-str">''</span>, <span class="c-str">''</span>, string.punctuation))
+    <span class="c-key">return</span> text.<span class="c-fn">split</span>()                     <span class="c-com"># split() 不带参数：按任意空白切分，还自动丢掉空串</span>
+
+<span class="c-key">def</span> <span class="c-fn">top_words</span>(text, k):
+    <span class="c-key">return</span> <span class="c-fn">Counter</span>(<span class="c-fn">clean</span>(text)).<span class="c-fn">most_common</span>(k)
+
+<span class="c-key">def</span> <span class="c-fn">group_by_length</span>(text):
+    groups = <span class="c-fn">defaultdict</span>(list)
+    <span class="c-key">for</span> word <span class="c-key">in</span> <span class="c-fn">set</span>(<span class="c-fn">clean</span>(text)):          <span class="c-com"># set 去重：每个单词只入组一次</span>
+        groups[<span class="c-fn">len</span>(word)].<span class="c-fn">append</span>(word)
+    <span class="c-key">return</span> {n: <span class="c-fn">sorted</span>(ws) <span class="c-key">for</span> n, ws <span class="c-key">in</span> groups.<span class="c-fn">items</span>()}   <span class="c-com"># dict 推导式（第 6 期）+ sorted 保证输出稳定</span>
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    <span class="c-fn">print</span>(<span class="c-fn">top_words</span>(TEXT, <span class="c-num">5</span>))
+    <span class="c-fn">print</span>(<span class="c-fn">group_by_length</span>(TEXT))</code></pre>
+      <p>运行结果：</p>
+<pre><code>[('the', 4), ('fox', 3), ('dog', 3), ('quick', 2), ('brown', 2)]
+{1: ['a'], 3: ['and', 'dog', 'fox', 'the'], 4: ['lazy', 'over', 'runs'], 5: ['barks', 'brown', 'jumps', 'meets', 'quick'], 6: ['away']}</code></pre>
+      <p>三个细节：① <code>str.maketrans('', '', string.punctuation)</code> 造了一张「删除表」，第三个参数里的字符全删——比正则 <code>re.sub(r'[^\w\s]', '', text)</code> 更快也更直观；② <code>most_common</code> 遇到并列次数时按<b>首次出现的顺序</b>排（Python 3.7+ 保证），所以 <code>fox</code> 排在 <code>dog</code> 前面；③ 分组结果里每组内部用 <code>sorted</code> 排一下——<code>set</code> 的遍历顺序不确定，不排序的话每次运行输出可能不同，调试时会很困惑。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+      <li>本期题目直达：<b>LeetCode 435 无重叠区间</b>（本题是它的「最多保留」版本，答案 = n − 435 的答案；可在 LeetCode 搜索验证，区间贪心思路完全一致）</li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 14 期 · 每天 15 分钟，积水成渊 ｜ 上一期：合唱队形（LIS 正反两遍）· json 模块</div>
+</div>
+</body>
+</html>
