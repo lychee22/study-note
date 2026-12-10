@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 9 期 · 2026-11-19</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #fef3c7; color: #92400e; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 9 期 · 2026-11-19</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：迷宫问题（DFS）· 模块与包</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 机考题：HJ43 迷宫问题 <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：递归 / DFS / 回溯 ｜ 牛客网华为机考经典题，OD 高频</div>
+
+    <h3>题目描述</h3>
+    <p>定义一个二维数组 <code>N×M</code> 表示迷宫，其中 <code>1</code> 表示墙壁，<code>0</code> 表示可以走的路。只能横着走或竖着走，不能斜着走。要求找出从<b>左上角 (0,0)</b> 到<b>右下角</b>的路线（题目数据保证存在唯一的最短路径）。入口点为 [0,0]，即第一格是可以走的路。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      输入两个整数，分别表示二维数组的行数、列数。再输入相应的数组，其中的 1 表示墙壁，0 表示可以走的路。<br><br>
+      <div class="lab">输出描述</div>
+      左上角到右下角的最短路径，格式如样例所示（每行一个坐标）。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">输入</div>
+<pre>5 5
+0 1 0 0 0
+0 1 1 1 0
+0 0 0 0 0
+0 1 1 1 0
+0 0 0 1 0</pre>
+      <div class="lab">输出</div>
+<pre>(0,0)
+(1,0)
+(2,0)
+(3,0)
+(4,0)
+(4,1)
+(4,2)
+(3,2)
+(2,2)
+(2,3)
+(2,4)
+(3,4)
+(4,4)</pre>
+    </div>
+
+    <h3>解题思路分析</h3>
+    <p>这是 DFS（深度优先搜索）+ 回溯的<b>模板级经典题</b>，华为机考和 OD 面试出镜率极高。核心思想：</p>
+    <ol>
+      <li><b>递归探索</b>：站在当前位置，依次尝试向「下、上、右、左」四个方向走一步；</li>
+      <li><b>合法性剪枝</b>：越界、撞墙（值为 1）、已访问过 —— 三种情况直接返回失败；</li>
+      <li><b>记录路径</b>：进入一个合法格子时把它 push 进路径数组；</li>
+      <li><b>到达终点短路返回</b>：一旦到达右下角，沿途所有递归层一路返回 true，路径就完整留在数组里；</li>
+      <li><b>回溯</b>：四个方向都走不通时，把当前格子 pop 出路径，返回失败。注意 <code>visited</code> 标记<b>不恢复</b>——一个格子被彻底探索且未到达终点，说明从它出发必然无解，留着标记可避免重复搜索。</li>
+    </ol>
+    <div class="tip"><b>前端视角：</b>visited 标记 ≈ 遍历 DOM 树时防止循环引用；递归 + 撤销选择就是「回溯」，和 JS 里深拷贝/递归组件的思想一脉相承。数据范围只有 10×10，DFS 完全够用；若图更大且要求最短，用 BFS（队列逐层扩展）更稳。</div>
+
+    <h3>参考代码 · JavaScript（Node.js readline ACM 模式）</h3>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">const</span> lines = [];
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) =&gt; lines.<span class="c-fn">push</span>(line.<span class="c-fn">trim</span>()));
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () =&gt; {
+  <span class="c-key">const</span> [m, n] = lines[<span class="c-num">0</span>].<span class="c-fn">split</span>(<span class="c-str">' '</span>).<span class="c-fn">map</span>(Number);
+  <span class="c-key">const</span> grid = [];
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">1</span>; i &lt;= m; i++) {
+    grid.<span class="c-fn">push</span>(lines[i].<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">map</span>(Number));
+  }
+
+  <span class="c-key">const</span> visited = Array.<span class="c-fn">from</span>({ length: m }, () =&gt; <span class="c-key">new</span> <span class="c-fn">Array</span>(n).<span class="c-fn">fill</span>(<span class="c-key">false</span>));
+  <span class="c-key">const</span> path = [];
+
+  <span class="c-key">function</span> <span class="c-fn">dfs</span>(x, y) {
+    <span class="c-com">// 1. 越界、撞墙、已访问 → 失败</span>
+    <span class="c-key">if</span> (x &lt; <span class="c-num">0</span> || x &gt;= m || y &lt; <span class="c-num">0</span> || y &gt;= n) <span class="c-key">return</span> <span class="c-key">false</span>;
+    <span class="c-key">if</span> (grid[x][y] === <span class="c-num">1</span> || visited[x][y]) <span class="c-key">return</span> <span class="c-key">false</span>;
+
+    <span class="c-com">// 2. 标记并进入路径</span>
+    visited[x][y] = <span class="c-key">true</span>;
+    path.<span class="c-fn">push</span>([x, y]);
+
+    <span class="c-com">// 3. 到达终点，一路短路返回 true</span>
+    <span class="c-key">if</span> (x === m - <span class="c-num">1</span> && y === n - <span class="c-num">1</span>) <span class="c-key">return</span> <span class="c-key">true</span>;
+
+    <span class="c-com">// 4. 四个方向递归，任一成功即返回</span>
+    <span class="c-key">if</span> (<span class="c-fn">dfs</span>(x + <span class="c-num">1</span>, y) || <span class="c-fn">dfs</span>(x - <span class="c-num">1</span>, y) ||
+        <span class="c-fn">dfs</span>(x, y + <span class="c-num">1</span>) || <span class="c-fn">dfs</span>(x, y - <span class="c-num">1</span>)) <span class="c-key">return</span> <span class="c-key">true</span>;
+
+    <span class="c-com">// 5. 回溯：撤销选择，返回失败</span>
+    path.<span class="c-fn">pop</span>();
+    <span class="c-key">return</span> <span class="c-key">false</span>;
+  }
+
+  <span class="c-fn">dfs</span>(<span class="c-num">0</span>, <span class="c-num">0</span>);
+  console.<span class="c-fn">log</span>(path.<span class="c-fn">map</span>(([x, y]) =&gt; <span class="c-str">`(${x},${y})`</span>).<span class="c-fn">join</span>(<span class="c-str">'\n'</span>));
+});</code></pre>
+
+    <h3>参考代码 · Python</h3>
+<pre><code><span class="c-key">import</span> sys
+
+<span class="c-key">def</span> <span class="c-fn">main</span>():
+    data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+    m, n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>]), <span class="c-fn">int</span>(data[<span class="c-num">1</span>])
+    nums = <span class="c-fn">list</span>(<span class="c-fn">map</span>(<span class="c-fn">int</span>, data[<span class="c-num">2</span>:<span class="c-num">2</span> + m * n]))
+    grid = [nums[i * n:(i + <span class="c-num">1</span>) * n] <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(m)]
+
+    visited = [[<span class="c-key">False</span>] * n <span class="c-key">for</span> _ <span class="c-key">in</span> <span class="c-fn">range</span>(m)]
+    path = []
+
+    <span class="c-key">def</span> <span class="c-fn">dfs</span>(x, y):
+        <span class="c-key">if</span> x &lt; <span class="c-num">0</span> <span class="c-key">or</span> x &gt;= m <span class="c-key">or</span> y &lt; <span class="c-num">0</span> <span class="c-key">or</span> y &gt;= n:
+            <span class="c-key">return</span> <span class="c-key">False</span>
+        <span class="c-key">if</span> grid[x][y] == <span class="c-num">1</span> <span class="c-key">or</span> visited[x][y]:
+            <span class="c-key">return</span> <span class="c-key">False</span>
+
+        visited[x][y] = <span class="c-key">True</span>
+        path.<span class="c-fn">append</span>((x, y))
+        <span class="c-key">if</span> x == m - <span class="c-num">1</span> <span class="c-key">and</span> y == n - <span class="c-num">1</span>:
+            <span class="c-key">return</span> <span class="c-key">True</span>
+
+        <span class="c-key">if</span> <span class="c-fn">dfs</span>(x + <span class="c-num">1</span>, y) <span class="c-key">or</span> <span class="c-fn">dfs</span>(x - <span class="c-num">1</span>, y) <span class="c-key">or</span> \
+           <span class="c-fn">dfs</span>(x, y + <span class="c-num">1</span>) <span class="c-key">or</span> <span class="c-fn">dfs</span>(x, y - <span class="c-num">1</span>):
+            <span class="c-key">return</span> <span class="c-key">True</span>
+
+        path.<span class="c-fn">pop</span>()  <span class="c-com"># 回溯：撤销选择</span>
+        <span class="c-key">return</span> <span class="c-key">False</span>
+
+    <span class="c-fn">dfs</span>(<span class="c-num">0</span>, <span class="c-num">0</span>)
+    <span class="c-fn">print</span>(<span class="c-str">'\n'</span>.<span class="c-fn">join</span>(<span class="c-str">f'({x},{y})'</span> <span class="c-key">for</span> x, y <span class="c-key">in</span> path))
+
+<span class="c-fn">main</span>()</code></pre>
+
+    <h3>复杂度分析</h3>
+    <ul>
+      <li><b>时间复杂度：O(m × n)</b> —— 每个格子最多被访问一次（visited 剪枝保证不重复进入），四方向递归为常数因子；</li>
+      <li><b>空间复杂度：O(m × n)</b> —— visited 数组 + 递归栈深度（最坏情况路径上所有格子）+ path 数组。</li>
+    </ul>
+    <div class="tip"><b>延伸：</b>如果题目不保证唯一解、或要求输出<b>最短</b>路径，DFS 换成 <b>BFS</b>（队列逐层扩展，第一次到达终点即最短）。BFS 也是华为 OD 高频考点，建议学完本题后自行尝试用队列改写。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：模块与包（Modules &amp; Packages）</div>
+    <div class="sub">对照 JS 的 import/export 与 node_modules ｜ 写可维护脚本的必修课</div>
+
+    <h3>概念说明</h3>
+    <p>Python 的「模块」就是一个个 <code>.py</code> 文件，「包」是带 <code>__init__.py</code> 的文件夹。这与前端工程的心智模型高度对应：</p>
+    <table>
+      <tr><th>概念</th><th>Python</th><th>JS/TS 对应</th></tr>
+      <tr><td>模块</td><td>一个 <code>.py</code> 文件</td><td>一个 <code>.js/.ts</code> 文件</td></tr>
+      <tr><td>导入整个模块</td><td><code>import utils</code></td><td><code>import * as utils from './utils'</code></td></tr>
+      <tr><td>导入指定成员</td><td><code>from utils import fn</code></td><td><code>import { fn } from './utils'</code></td></tr>
+      <tr><td>别名</td><td><code>import numpy as np</code></td><td><code>import { fn as f }</code></td></tr>
+      <tr><td>导出</td><td>顶层所有变量/函数都「导出」</td><td><code>export</code> 显式声明</td></tr>
+      <tr><td>包</td><td>含 <code>__init__.py</code> 的目录</td><td>目录 + <code>index.js</code></td></tr>
+      <tr><td>第三方包</td><td>pip 安装，装到 site-packages</td><td>npm 安装到 node_modules</td></tr>
+    </table>
+    <p>几个关键差异点：</p>
+    <ul>
+      <li><b>导入即执行</b>：模块顶层代码在第一次 import 时会运行一次，之后走缓存（<code>sys.modules</code>）——和 Node 的模块缓存一致；</li>
+      <li><b>没有默认导出</b>：Python 的一切顶层名字都是公开的，下划线开头（<code>_name</code>）只是「约定私有」；</li>
+      <li><b><code>if __name__ == '__main__'</code></b>：Python 版的「入口判断」。直接运行该文件时为真；被 import 时为假。写脚本时把主逻辑放这里，文件就能同时「被复用」和「被直接执行」。</li>
+    </ul>
+
+    <h3>可运行示例</h3>
+    <p>假设有两个文件，放在同一目录：</p>
+    <p><b>utils.py（被导入的模块）</b></p>
+<pre><code><span class="c-com"># utils.py —— 顶层定义即可被外部导入</span>
+<span class="c-key">def</span> <span class="c-fn">greet</span>(name):
+    <span class="c-key">return</span> <span class="c-str">f'hello, {name}'</span>
+
+PI = <span class="c-num">3.14159</span>
+
+<span class="c-com"># 只有直接运行本文件时才会执行，被 import 时不会</span>
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    <span class="c-fn">print</span>(<span class="c-str">'自测：'</span>, <span class="c-fn">greet</span>(<span class="c-str">'world'</span>))</code></pre>
+    <p><b>main.py（入口文件）</b></p>
+<pre><code><span class="c-com"># main.py —— 三种导入方式</span>
+<span class="c-key">import</span> utils                      <span class="c-com"># 导入整个模块，用法 utils.greet(...)</span>
+<span class="c-key">from</span> utils <span class="c-key">import</span> greet, PI       <span class="c-com"># 导入指定成员（≈ JS 的具名 import）</span>
+<span class="c-key">from</span> utils <span class="c-key">import</span> greet <span class="c-key">as</span> say_hi  <span class="c-com"># 别名（≈ JS 的 as）</span>
+
+<span class="c-fn">print</span>(utils.<span class="c-fn">greet</span>(<span class="c-str">'Alychee'</span>))
+<span class="c-fn">print</span>(<span class="c-fn">greet</span>(<span class="c-str">'OD'</span>), PI)
+<span class="c-fn">print</span>(<span class="c-fn">say_hi</span>(<span class="c-str">'Python'</span>))</code></pre>
+    <p>运行 <code>python main.py</code>，输出：</p>
+<pre><code>hello, Alychee
+hello, OD 3.14159
+hello, Python</code></pre>
+    <p>再演示「导入即执行」这个易踩的坑：</p>
+<pre><code><span class="c-com"># counter.py</span>
+<span class="c-fn">print</span>(<span class="c-str">'模块被加载了'</span>)   <span class="c-com"># 顶层 print，import 时会执行</span>
+count = <span class="c-num">0</span>
+
+<span class="c-com"># run.py</span>
+<span class="c-key">import</span> counter          <span class="c-com"># 打印：模块被加载了</span>
+<span class="c-key">import</span> counter          <span class="c-com"># 第二次 import 走缓存，不再打印</span></code></pre>
+
+    <div class="tip"><b>实用建议：</b>日常写脚本记住三个组合就够——<code>import os, sys, json</code>（标准库）、<code>from collections import defaultdict</code>（具名导入）、<code>import requests</code>（第三方库，需 pip install）。另外 <code>from utils import *</code> 一次性导入所有名字，容易污染命名空间，团队代码里基本禁用（≈ JS 里强烈不推荐的副作用导入）。</div>
+
+    <div class="answer">
+      <h3>动手小练习</h3>
+      <p>创建 <code>textstat.py</code> 模块，导出函数 <code>word_count(text)</code>（返回字符串按空格拆分后的单词数）和常量 <code>VERSION = '1.0'</code>；再创建 <code>app.py</code> 导入它，统计 <code>"hua wei od ji kao"</code> 的单词数并打印版本号。<code>textstat.py</code> 直接运行时打印 <code>self test ok</code>。</p>
+      <p><b>参考答案（完成后再看）</b></p>
+<pre><code><span class="c-com"># textstat.py</span>
+VERSION = <span class="c-str">'1.0'</span>
+
+<span class="c-key">def</span> <span class="c-fn">word_count</span>(text):
+    <span class="c-key">return</span> <span class="c-fn">len</span>(text.<span class="c-fn">split</span>())
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    <span class="c-fn">print</span>(<span class="c-str">'self test ok'</span>)
+
+<span class="c-com"># app.py</span>
+<span class="c-key">from</span> textstat <span class="c-key">import</span> word_count, VERSION
+
+<span class="c-fn">print</span>(<span class="c-fn">word_count</span>(<span class="c-str">'hua wei od ji kao'</span>))  <span class="c-com"># 4</span>
+<span class="c-fn">print</span>(VERSION)                            <span class="c-com"># 1.0</span></code></pre>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">3</span>模拟笔试 / 在线练习</div>
+    <ul style="margin-top: 12px">
+      <li>🧩 牛客网华为机考练习题库（同款 ACM 输入输出模式）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>📄 牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+    </ul>
+    <p style="font-size: 13px; color: #6b7280">提示：今日 HJ43 在牛客华为题库中即可搜索「HJ43」直接练习，ACM 模式自己处理输入输出，与真实机考一致。</p>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 9 期 · 每天 15 分钟，水滴石穿 💧</div>
+</div>
+</body>
+</html>
