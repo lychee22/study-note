@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 7 期 · 2026-11-17</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    background: #f2f4f8; color: #1f2937; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #fff; border-radius: 14px; padding: 26px 30px; margin-bottom: 22px;
+  }
+  .hero h1 { font-size: 22px; margin-bottom: 6px; }
+  .hero p { font-size: 13px; opacity: .9; }
+  .hero .tag { display:inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 1px 12px; font-size: 12px; margin-right: 8px; margin-top: 10px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 24px 28px; margin-bottom: 22px;
+    box-shadow: 0 1px 4px rgba(15,23,42,.06);
+  }
+  .card > h2 {
+    font-size: 18px; padding-bottom: 10px; margin-bottom: 16px;
+    border-bottom: 2px solid #e5e7eb; color: #111827;
+  }
+  .card > h2 .no {
+    display: inline-block; background: #2563eb; color: #fff; border-radius: 6px;
+    padding: 0 8px; margin-right: 8px; font-size: 14px;
+  }
+  h3 { font-size: 15px; color: #1d4ed8; margin: 18px 0 8px; }
+  h4 { font-size: 14px; color: #374151; margin: 14px 0 6px; }
+  p, li { font-size: 14px; }
+  ul, ol { padding-left: 22px; margin: 6px 0; }
+  pre {
+    background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 16px 18px;
+    overflow-x: auto; font-size: 13px; line-height: 1.6; margin: 10px 0;
+    font-family: Consolas, "JetBrains Mono", Menlo, monospace;
+  }
+  code.inline {
+    background: #eef2ff; color: #3730a3; border-radius: 4px;
+    padding: 1px 6px; font-size: 13px; font-family: Consolas, monospace;
+  }
+  .example {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 12px 16px; margin: 10px 0; font-size: 13.5px;
+  }
+  .example .lbl { font-weight: 600; color: #475569; }
+  .example pre { background: none; color: #1f2937; padding: 4px 0 0; margin: 0; }
+  .tip {
+    background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 0 8px 8px 0;
+    padding: 10px 14px; margin: 12px 0; font-size: 13.5px; color: #1e3a8a;
+  }
+  .tip.js { background: #fefce8; border-color: #ca8a04; color: #713f12; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f1f5f9; color: #334155; }
+  .ans {
+    background: #f0fdf4; border: 1px dashed #86efac; border-radius: 10px;
+    padding: 14px 16px; margin-top: 10px; font-size: 13.5px;
+  }
+  .ans summary { cursor: pointer; font-weight: 600; color: #15803d; }
+  .links a { color: #2563eb; text-decoration: none; font-size: 13.5px; }
+  .links a:hover { text-decoration: underline; }
+  .links li { margin: 6px 0; }
+  .footer { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>每日学习推送 · 第 7 期</h1>
+    <p>2026-11-17 星期二 ｜ 华为 OD 机考刷题 × Python 实战</p>
+    <span class="tag">#第7期</span><span class="tag">难度 ⭐⭐⭐</span><span class="tag">类型：字符串 / 回文 / 双指针</span><span class="tag">Python：字符串操作与 f-string</span>
+  </div>
+
+  <!-- ============ 第一部分 ============ -->
+  <div class="card">
+    <h2><span class="no">Part 1</span>华为 OD 机考题 · HJ32 密码截取（最长回文子串）</h2>
+
+    <h3>① 题目描述（牛客 HJ32）</h3>
+    <p>Catcher 是 MCA 国的情报员，他发现敌国用<b>对称的密码</b>通信，如 <code class="inline">ABBA</code>、<code class="inline">ABA</code>、<code class="inline">A</code>。某天他截获一份情报，需要快速判断这个密码中<b>对称部分（回文子串）的最大长度</b>。</p>
+    <p>一句话概括：<b>给定一个字符串，输出其最长回文子串的长度。</b></p>
+
+    <div class="example">
+      <div class="lbl">输入描述：</div>
+      <pre>输入一个字符串（长度 ≥ 1）</pre>
+      <div class="lbl">输出描述：</div>
+      <pre>输出最长回文子串的长度</pre>
+    </div>
+
+    <div class="example">
+      <div class="lbl">示例 1</div>
+      <pre>输入：ABBA
+输出：4</pre>
+    </div>
+
+    <div class="example">
+      <div class="lbl">示例 2</div>
+      <pre>输入：ABBBA
+输出：5</pre>
+    </div>
+
+    <div class="example">
+      <div class="lbl">示例 3</div>
+      <pre>输入：12
+输出：1</pre>
+    </div>
+
+    <h3>② 题解</h3>
+
+    <h4>思路：中心扩展法（机考首选，必须掌握）</h4>
+    <p>回文一定有一个「对称中心」。<b>枚举每个可能的中心，向两边同时扩展</b>，直到左右字符不相等为止，就能得到以该中心为中心的最长回文。</p>
+    <p>中心分两种，千万别漏：</p>
+    <ul>
+      <li><b>奇数长度</b>（如 <code class="inline">ABA</code>）：中心是一个字符，从 <code class="inline">(i, i)</code> 向两边扩展；</li>
+      <li><b>偶数长度</b>（如 <code class="inline">ABBA</code>）：中心是两个字符的缝隙，从 <code class="inline">(i, i+1)</code> 向两边扩展。</li>
+    </ul>
+    <p>对所有中心取扩展结果的最大值，即为答案。本质上这是<b>双指针</b>思想的经典应用——两个指针从中心同速反向移动。</p>
+
+    <h4>参考代码 · JavaScript（Node.js ACM 模式）</h4>
+<pre><code class="lang-js">const readline = require('readline');
+const rl = readline.createInterface({ input: process.stdin });
+
+rl.on('line', (line) => {
+  const s = line.trim();
+  let maxLen = 1;                    // 单个字符自身就是长度 1 的回文
+
+  // 从中心 (left, right) 向两边扩展，返回回文长度
+  const expand = (left, right) => {
+    while (left >= 0 && right < s.length && s[left] === s[right]) {
+      left--;
+      right++;
+    }
+    // 退出循环时两指针都已"越界一格"，真实长度 = right - left - 1
+    return right - left - 1;
+  };
+
+  for (let i = 0; i < s.length; i++) {
+    maxLen = Math.max(maxLen, expand(i, i));      // 奇数长度中心
+    maxLen = Math.max(maxLen, expand(i, i + 1));  // 偶数长度中心
+  }
+  console.log(maxLen);
+});</code></pre>
+
+    <h4>参考代码 · Python</h4>
+<pre><code class="lang-py">import sys
+
+def longest_palindrome(s: str) -> int:
+    def expand(left: int, right: int) -> int:
+        while left >= 0 and right < len(s) and s[left] == s[right]:
+            left -= 1
+            right += 1
+        return right - left - 1    # 退出时刚好各越界一格，减回来
+
+    max_len = 1
+    for i in range(len(s)):
+        # 同时比较奇偶两种中心，一行取最大
+        max_len = max(max_len, expand(i, i), expand(i, i + 1))
+    return max_len
+
+for line in sys.stdin:
+    s = line.strip()
+    print(longest_palindrome(s))</code></pre>
+
+    <div class="tip js">
+      <b>JS/Python 对照记忆：</b><br>
+      Python 的 <code class="inline">max(a, b, c)</code> 可一次比较多个值，JS 得嵌套 <code class="inline">Math.max(Math.max(a,b),c)</code>；<br>
+      边界判断 Python 写 <code class="inline">0 &lt;= left &lt; len(s)</code> 不行（要 <code class="inline">left &gt;= 0</code>），但链式比较如 <code class="inline">0 &lt; x &lt; 10</code> 是合法的，读题解时留意。
+    </div>
+
+    <div class="tip">
+      <b>易错点：</b>① 偶数中心 <code class="inline">expand(i, i+1)</code> 忘记枚举——<code class="inline">ABBA</code> 直接输出 1；② 扩展退出的长度公式 <code class="inline">right - left - 1</code> 推不清时，手动模拟一遍 <code class="inline">ABA</code>（初始 left=right=1，退出时 left=-1, right=3，3-(-1)-1=3 ✓）。③ 进阶有 O(n) 的 Manacher 算法，但机考字符串长度通常 ≤ 3500，O(n²) 完全够用，先稳后快。
+    </div>
+
+    <h3>③ 复杂度分析</h3>
+    <table>
+      <tr><th>指标</th><th>值</th><th>说明</th></tr>
+      <tr><td>时间复杂度</td><td>O(n²)</td><td>共 2n-1 个中心，每个中心最多扩展 n/2 步</td></tr>
+      <tr><td>空间复杂度</td><td>O(1)</td><td>只用常数个指针变量，不随输入增长</td></tr>
+    </table>
+  </div>
+
+  <!-- ============ 第二部分 ============ -->
+  <div class="card">
+    <h2><span class="no">Part 2</span>Python 知识点 · 字符串常用操作与 f-string 格式化</h2>
+
+    <p>字符串是 Python 处理日志、CSV、API 报文的主角。它和 JS 一样<b>不可变</b>（所有"修改"都返回新字符串），但方法名差异不小，而且 <b>replace 的行为和 JS 相反</b>——今天一次性理清。</p>
+
+    <h3>概念说明（对照 JS/TS）</h3>
+    <table>
+      <tr><th>目标</th><th>JavaScript</th><th>Python</th></tr>
+      <tr><td>长度</td><td><code class="inline">s.length</code>（属性）</td><td><code class="inline">len(s)</code>（函数）</td></tr>
+      <tr><td>是否包含</td><td><code class="inline">s.includes('x')</code></td><td><code class="inline">'x' in s</code></td></tr>
+      <tr><td>查找下标</td><td><code class="inline">s.indexOf('x')</code></td><td><code class="inline">s.find('x')</code>（-1 表示没找到）</td></tr>
+      <tr><td>截取</td><td><code class="inline">s.slice(1, 3)</code></td><td><code class="inline">s[1:3]</code>（切片语法）</td></tr>
+      <tr><td>去空白</td><td><code class="inline">s.trim()</code></td><td><code class="inline">s.strip()</code></td></tr>
+      <tr><td>大小写</td><td><code class="inline">s.toUpperCase()</code></td><td><code class="inline">s.upper()</code></td></tr>
+      <tr><td>替换</td><td><code class="inline">s.replace('a','b')</code>（只换第 1 个！）</td><td><code class="inline">s.replace('a','b')</code>（默认换<b>全部</b>！）</td></tr>
+      <tr><td>拼接模板</td><td><code class="inline">`Hi ${name}`</code></td><td><code class="inline">f'Hi {name}'</code>（f-string）</td></tr>
+    </table>
+
+    <h3>可运行示例</h3>
+<pre><code class="lang-py">s = "  Hello, Python World  "
+
+# 1. 查找与判断（对照 JS）
+print('Python' in s)              # True，类似 s.includes()
+print(s.find('Python'))           # 9，类似 indexOf，找不到返回 -1
+print(s.count('l'))               # 4，统计出现次数（JS 没有直接等价）
+
+# 2. 切片：语法级能力，比 JS 的 slice 强得多
+name = "Python"
+print(name[-1])                   # 'n'，倒数第 1 个（JS 要 name[name.length-1]）
+print(name[1:4])                  # 'yth'，含头不含尾
+print(name[::-1])                 # 'nohtyP'，反转字符串神器，回文判断常用！
+
+# 3. 变形与清理（都返回新字符串，原串不变）
+print(s.strip())                  # 'Hello, Python World'（JS trim）
+print(s.strip().upper())          # 'HELLO, PYTHON WORLD'
+print("a-b-a".replace('a', 'X'))  # 'X-b-X' ⚠️ 默认替换全部，JS 只换第 1 个！
+
+# 4. 分割与拼接：解析 CSV / 日志行的黄金组合
+line = "alice,28,shenzhen"
+parts = line.split(',')
+print(parts)                      # ['alice', '28', 'shenzhen']
+print('|'.join(parts))            # 'alice|28|shenzhen'（join 是字符串的方法，不是列表的）
+
+# 5. f-string：模板字符串的加强版，还能内嵌格式控制
+user, price, ratio = "MacBook", 12999.0, 0.856
+print(f"{user} 打 8.5 折后 {price * ratio:.2f} 元")  # MacBook 打 8.5 折后 11109.15 元
+print(f"进度：{'#' * 10}")         # 进度：##########（字符串乘法 = 重复）
+print(f"{42:06d}")                # 000042（补零，类似 String.padStart(6,'0')）
+print(f"{ratio:.1%}")             # 85.6%（自动乘 100 加百分号）</code></pre>
+
+    <div class="tip">
+      <b>记忆锚点：</b>JS 里改字符串链式调用方法；Python 里一半靠<b>方法</b>（strip/upper/split），一半靠<b>语法</b>（切片、in、f-string）。另外 Python 字符串没有 reverse 方法，反转就用 <code class="inline">s[::-1]</code>。
+    </div>
+
+    <h3>动手小练习</h3>
+    <p>给定日志行：</p>
+<pre><code class="lang-py">log = "2026-11-17 10:32:22 | ERROR | 用户登录失败 | alice"</code></pre>
+    <p>用今天学的字符串操作提取出 <b>日期</b>（2026-11-17）、<b>级别</b>（ERROR）、<b>用户名</b>（alice），最后用 f-string 输出：</p>
+<pre><code class="lang-py">[2026-11-17] alice 遇到了 ERROR</code></pre>
+
+    <details class="ans">
+      <summary>参考答案（点开查看）</summary>
+<pre><code class="lang-py">log = "2026-11-17 10:32:22 | ERROR | 用户登录失败 | alice"
+
+# 按 | 分割，再用推导式清理每段两侧空格（顺手复习上一期的推导式）
+parts = [p.strip() for p in log.split('|')]
+date_time, level, msg, user = parts   # 解包赋值：一次接收 4 个变量
+
+date = date_time.split()[0]           # 再按空格切，取第 1 段就是日期
+
+print(f"[{date}] {user} 遇到了 {level}")
+# 输出：[2026-11-17] alice 遇到了 ERROR
+
+# JS 等价写法：
+# const [dateTime, level, msg, user] = log.split('|').map(p => p.trim());
+# const date = dateTime.split(' ')[0];
+# console.log(`[${date}] ${user} 遇到了 ${level}`);</code></pre>
+    </details>
+  </div>
+
+  <!-- ============ 练习地址 ============ -->
+  <div class="card links">
+    <h2><span class="no">附</span>模拟笔试 / 在线练习地址</h2>
+    <ul>
+      <li>🧩 牛客网华为机考练习题库（同款 ACM 输入输出模式）：<a href="https://www.nowcoder.com/ta/huawei" target="_blank">https://www.nowcoder.com/ta/huawei</a></li>
+      <li>📖 牛客网华为 OD 机试真题题库专栏：<a href="https://www.nowcoder.com/discuss/636867606359621632" target="_blank">https://www.nowcoder.com/discuss/636867606359621632</a></li>
+    </ul>
+    <p style="color:#64748b;font-size:13px;">今日建议：去题库搜 HJ32 亲手提交一次，写完中心扩展后，试着用 s[::-1] 的思路对比一下暴力解法的差距。</p>
+  </div>
+
+  <div class="footer">每日学习推送 · 已进行到第 7 期 · 坚持就是复利 💪</div>
+</div>
+</body>
+</html>
