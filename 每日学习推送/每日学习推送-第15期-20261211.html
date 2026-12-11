@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 15 期 · 2026-12-11</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #dbeafe; color: #1e40af; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 15 期 · 2026-12-11</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：跳跃游戏（贪心维护最远可达）· datetime 日期时间处理</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 高频题：跳跃游戏 <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：贪心 / 数组 ｜ LeetCode 55 同款，OD 高频；贪心专题第 2 弹，承接上期的区间调度</div>
+
+    <h3>题目描述</h3>
+    <p>给定一个非负整数数组 <code>nums</code>，你最初位于<b>第一个下标</b>。数组中每个元素代表你在该位置可以跳跃的<b>最大</b>长度。</p>
+    <p>判断你是否能够到达<b>最后一个下标</b>。可以跳得比最大长度短（即 0 ≤ jump ≤ nums[i]），到达或超过最后一个下标都算成功。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      第一行一个整数 <code>n</code>（1 ≤ n ≤ 10⁴），第二行 <code>n</code> 个非负整数 <code>nums</code>，空格分隔（0 ≤ nums[i] ≤ 10⁵）。<br><br>
+      <div class="lab">输出描述</div>
+      能到达输出 <code>true</code>，否则输出 <code>false</code>。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例 1</div>
+      输入：<code>5</code><br><code>2 3 1 1 4</code> ｜ 输出：<code>true</code><br>
+      说明：先跳 1 步到下标 1，再跳 3 步到下标 4（最后一个位置），成功。<br><br>
+      <div class="lab">示例 2</div>
+      输入：<code>5</code><br><code>3 2 1 0 4</code> ｜ 输出：<code>false</code><br>
+      说明：无论怎么跳，下标 3 都是 0，而它最多只能到下标 3，被卡住，永远到不了下标 4。
+    </div>
+
+    <h3>解题思路分析</h3>
+    <p>第一反应可能是「每个位置都试一遍能跳到哪」的 BFS/DFS——n = 10⁴ 时最坏会指数爆炸，不可行。换一个视角：<b>不关心怎么跳，只关心「最远能到哪」</b>。</p>
+
+    <h4>核心想法：维护「最远可达边界」maxReach</h4>
+    <p>从左往右扫，维护一个变量 <code>maxReach</code> = 目前所有跳跃方式能到达的最远下标。扫到下标 <code>i</code> 时：</p>
+    <ol>
+      <li>若 <code>i &gt; maxReach</code>——连下标 i 都够不着，i 后面更不可能，直接返回 <code>false</code>；</li>
+      <li>否则用位置 i 更新：<code>maxReach = max(maxReach, i + nums[i])</code>；</li>
+      <li>若 <code>maxReach &gt;= n - 1</code>，已能到终点，提前返回 <code>true</code>。</li>
+    </ol>
+    <p>为什么这样是对的？因为「可达」有<b>传递性</b>：如果 i 可达且 i 能跳到 j，那么 j 一定可达。所以只要 i ≤ maxReach（i 可达），i + nums[i] 就是新的候选最远点。反之，若某个 i &gt; maxReach，说明 [maxReach+1, i] 这一段全是「空隙」，i 以及之后全部不可达——这就是返回 false 的时机。</p>
+
+    <h4>用示例手动模拟</h4>
+    <p>输入 <code>[2, 3, 1, 1, 4]</code>，n = 5，终点下标 4：</p>
+    <table>
+      <tr><th>i</th><th>nums[i]</th><th>i ≤ maxReach ？</th><th>i + nums[i]</th><th>maxReach 更新后</th></tr>
+      <tr><td>0</td><td>2</td><td>0 ≤ 0 ✓</td><td>2</td><td>2</td></tr>
+      <tr><td>1</td><td>3</td><td>1 ≤ 2 ✓</td><td>4</td><td>4 ≥ 4 → 提前返回 true</td></tr>
+    </table>
+    <p>输入 <code>[3, 2, 1, 0, 4]</code>：</p>
+    <table>
+      <tr><th>i</th><th>nums[i]</th><th>i ≤ maxReach ？</th><th>i + nums[i]</th><th>maxReach 更新后</th></tr>
+      <tr><td>0</td><td>3</td><td>0 ≤ 0 ✓</td><td>3</td><td>3</td></tr>
+      <tr><td>1</td><td>2</td><td>1 ≤ 3 ✓</td><td>3</td><td>3</td></tr>
+      <tr><td>2</td><td>1</td><td>2 ≤ 3 ✓</td><td>3</td><td>3</td></tr>
+      <tr><td>3</td><td>0</td><td>3 ≤ 3 ✓</td><td>3</td><td>3</td></tr>
+      <tr><td>4</td><td>4</td><td>4 ≤ 3 ✗</td><td>—</td><td>返回 false</td></tr>
+    </table>
+
+    <div class="tip"><b>贪心在哪？</b>每一步都「贪」地把边界推到最远，从不回头细分每一种跳法。它不需要证明「选哪个区间」，只需要「可达传递性」这一条性质——属于<b>正确性显而易见的贪心</b>，比上期区间调度的交换论证更好理解。</div>
+
+    <div class="tip"><b>和上一期的关系：</b>第 14 期「非重叠区间」要排序 + 扫描；本期不用排序、纯一遍扫描，是贪心里最轻的一类：<b>维护一个「当前最优边界」</b>。同款思路还有：买卖股票的最佳时机（维护历史最低价)、最长连续递增序列、加油站。OD 机考里「跳跃游戏 I / II」都出过，II 是在 I 的基础上求最少跳几次。</div>
+
+    <h3>参考代码</h3>
+
+    <h4>JavaScript（Node.js，ACM 输入输出模式）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">const</span> lines = [];
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) =&gt; {
+  lines.<span class="c-fn">push</span>(line);
+  <span class="c-key">if</span> (lines.length === <span class="c-num">2</span>) rl.<span class="c-fn">close</span>();
+});
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () =&gt; {
+  <span class="c-key">const</span> n = <span class="c-fn">parseInt</span>(lines[<span class="c-num">0</span>]);
+  <span class="c-key">const</span> nums = lines[<span class="c-num">1</span>].<span class="c-fn">trim</span>().<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">map</span>(Number);
+
+  <span class="c-key">let</span> maxReach = <span class="c-num">0</span>, ans = <span class="c-key">true</span>;
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">0</span>; i &lt; n; i++) {
+    <span class="c-key">if</span> (i &gt; maxReach) { ans = <span class="c-key">false</span>; <span class="c-key">break</span>; }   <span class="c-com">// 连 i 都够不着 → 后面全不可达</span>
+    maxReach = Math.<span class="c-fn">max</span>(maxReach, i + nums[i]);    <span class="c-com">// 用位置 i 把边界往外推</span>
+    <span class="c-key">if</span> (maxReach &gt;= n - <span class="c-num">1</span>) <span class="c-key">break</span>;                <span class="c-com">// 已覆盖终点，提前收工</span>
+  }
+  console.<span class="c-fn">log</span>(ans);
+});</code></pre>
+
+    <h4>Python（O(n)，一遍扫描）</h4>
+<pre><code><span class="c-key">import</span> sys
+
+<span class="c-key">def</span> <span class="c-fn">can_jump</span>(nums):
+    max_reach = <span class="c-num">0</span>
+    <span class="c-key">for</span> i, x <span class="c-key">in</span> <span class="c-fn">enumerate</span>(nums):          <span class="c-com"># enumerate 同时拿下标和值，比 range(len(nums)) 清爽</span>
+        <span class="c-key">if</span> i &gt; max_reach:                     <span class="c-com"># 连 i 都够不着</span>
+            <span class="c-key">return</span> <span class="c-key">False</span>
+        max_reach = <span class="c-fn">max</span>(max_reach, i + x)
+        <span class="c-key">if</span> max_reach &gt;= <span class="c-fn">len</span>(nums) - <span class="c-num">1</span>:        <span class="c-com"># 已覆盖终点</span>
+            <span class="c-key">return</span> <span class="c-key">True</span>
+    <span class="c-key">return</span> <span class="c-key">True</span>                             <span class="c-com"># 循环自然结束只有 n == 1 的情况（起点即终点）</span>
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>])
+nums = [<span class="c-fn">int</span>(x) <span class="c-key">for</span> x <span class="c-key">in</span> data[<span class="c-num">1</span>:<span class="c-num">1</span> + n]]
+<span class="c-fn">print</span>(<span class="c-str">'true'</span> <span class="c-key">if</span> <span class="c-fn">can_jump</span>(nums) <span class="c-key">else</span> <span class="c-str">'false'</span>)</code></pre>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>写法</th><th>时间复杂度</th><th>空间复杂度</th><th>评价</th></tr>
+      <tr><td>贪心：维护 maxReach</td><td>O(n)</td><td>O(1)</td><td>标准解法 ✅ 一遍扫描，n ≤ 10⁴ 秒过</td></tr>
+      <tr><td>正向 BFS（按层扩展）</td><td>O(n²)</td><td>O(n)</td><td>思路直观但慢，大数据会超时</td></tr>
+      <tr><td>反向倒推（从终点往前找）</td><td>O(n²)</td><td>O(1)</td><td>最坏 10⁸，能写但不如贪心</td></tr>
+      <tr><td>DFS 暴力枚举所有跳法</td><td>O(2ⁿ)</td><td>O(n)</td><td>不可行 ❌</td></tr>
+    </table>
+
+    <div class="tip"><b>举一反三：</b>跳跃游戏 II（LeetCode 45，求最少跳跃次数）是本题的升级版：把 maxReach 当作「当前这一跳能到的边界」，边界一旦被跨过就 ans++。OD 机考里 I 和 II 都出现过，建议先吃透 I 再去看 II。</div>
+
+    <div class="warn"><b>易错点：</b>① 判断顺序不能反——<b>先判 <code>i &gt; maxReach</code> 再更新</b>，否则位置 i 不可达时还会错误地把边界外推；② 注意 <code>[0]</code> 这种单元素用例，起点即终点，输出 <code>true</code>；③ 题目允许「跳得比最大长度短」，所以只要 <code>i ≤ maxReach</code>，[i, i+nums[i]] 之间的每个位置都可达，不用逐个模拟；④ 输出的是字符串 <code>true</code>/<code>false</code>（小写），别按 OD 习惯输出 1/0，提交前看清题目要求。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：datetime——日期时间的处理套路</div>
+    <div class="sub">常用标准库第 4 弹 ｜ 对照 JS 的 Date / dayjs ｜ 做脚本必备：解析时间字符串、算时间差、格式化输出</div>
+
+    <h3>概念说明（与 JS/TS 对照）</h3>
+    <p>JS 只有一个 <code>Date</code>（还是出了名的难用：月份从 0 开始、<code>getYear()</code> 是坑），格式化得靠 <code>dayjs</code>。Python 把日期时间拆成了几个类，各管一摊，而且<b>格式化和解析都是内置的</b>，不用装第三方库。</p>
+    <table>
+      <tr><th>角色</th><th>类</th><th>JS 对应物</th><th>说明</th></tr>
+      <tr><td>某一刻的时间</td><td><code>datetime</code></td><td><code>Date</code>（含年月日时分秒）</td><td>最常用，精度到微秒</td></tr>
+      <tr><td>只有日期</td><td><code>date</code></td><td>无（JS 得靠 dayjs 的 <code>format('YYYY-MM-DD')</code>）</td><td>年月日，无时分秒</td></tr>
+      <tr><td>时间差</td><td><code>timedelta</code></td><td>无（JS 得手动 <code>dateA - dateB</code> 算毫秒）</td><td>两个时间相减的结果</td></tr>
+      <tr><td>格式化</td><td><code>strftime</code></td><td><code>dayjs.format()</code></td><td>datetime → 字符串</td></tr>
+      <tr><td>解析</td><td><code>strptime</code></td><td><code>dayjs(str)</code> / <code>new Date(str)</code></td><td>字符串 → datetime</td></tr>
+    </table>
+    <div class="tip"><b>记忆口诀：</b><b>f</b>ormat 的 f = <b>strftime</b>（输出），<b>p</b>arse 的 p = <b>strptime</b>（解析）。别记反——<code>strptime</code> 是「字符串 → 时间」，<code>strftime</code> 是「时间 → 字符串」。</div>
+
+    <h4>关键点 1：创建时间，三种方式</h4>
+<pre><code><span class="c-key">from</span> datetime <span class="c-key">import</span> datetime, date, timedelta
+
+now = datetime.<span class="c-fn">now</span>()                    <span class="c-com"># 当前时间（本地时区，精确到微秒）</span>
+<span class="c-fn">print</span>(now)                          <span class="c-com"># 2026-12-11 11:01:10.471211</span>
+<span class="c-fn">print</span>(now.<span class="c-fn">strftime</span>(<span class="c-str">'%Y-%m-%d %H:%M:%S'</span>))   <span class="c-com"># 2026-12-11 11:01:10   strftime = time → string</span>
+
+t = <span class="c-fn">datetime</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>, <span class="c-num">10</span>, <span class="c-num">30</span>)           <span class="c-com"># 构造函数：年, 月, 日, 时, 分（秒、微秒可省略）</span>
+d = <span class="c-fn">date</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>)                     <span class="c-com"># 只有日期：2026-12-11</span>
+<span class="c-fn">print</span>(now.year, now.month, now.day, now.hour, now.minute, now.second)
+<span class="c-fn">print</span>(now.weekday())                <span class="c-com"># 4 → 周五（0=周一 … 6=周日，和 JS 的 getDay() 0=周日 不同！）</span></code></pre>
+    <p>对照 JS：Python 的 <code>month</code> 是 1～12（JS 是 0～11，经典的 +1 坑）；<code>weekday()</code> 周一是 0（JS 的 <code>getDay()</code> 周日是 0）。所有字段都是<b>属性</b>不是方法——<code>now.year</code> 不带括号，JS 的 <code>now.getFullYear()</code> 要带。</p>
+
+    <h4>关键点 2：timedelta——时间加减就靠它</h4>
+    <p>JS 里 <code>date.getTime() + 7 * 24 * 3600 * 1000</code> 这种手动乘法，Python 用 <code>timedelta</code> 一行搞定，而且<b>日期和时间对象可以直接加减</b>：</p>
+<pre><code>t = <span class="c-fn">datetime</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>, <span class="c-num">10</span>, <span class="c-num">0</span>)
+<span class="c-fn">print</span>(t + <span class="c-fn">timedelta</span>(days=<span class="c-num">7</span>))              <span class="c-com"># 2026-12-18 10:00:00</span>
+<span class="c-fn">print</span>(t + <span class="c-fn">timedelta</span>(minutes=<span class="c-num">90</span>))           <span class="c-com"># 2026-12-11 11:30:00</span>
+<span class="c-fn">print</span>(<span class="c-fn">datetime</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>, <span class="c-num">23</span>, <span class="c-num">30</span>) + <span class="c-fn">timedelta</span>(hours=<span class="c-num">2</span>))   <span class="c-com"># 2026-12-12 01:30:00  跨天自动进位</span>
+
+diff = <span class="c-fn">datetime</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">18</span>, <span class="c-num">10</span>) - <span class="c-fn">datetime</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>, <span class="c-num">10</span>)
+<span class="c-fn">print</span>(diff)                     <span class="c-com"># 7 days, 0:00:00   两个时间相减得到 timedelta</span>
+<span class="c-fn">print</span>(diff.days, diff.total_seconds())     <span class="c-com"># 7 604800.0   算总秒数用 total_seconds()</span></code></pre>
+    <div class="warn"><b>坑点：</b><code>timedelta</code> 只有 <b>days / seconds / microseconds</b> 三个内部单位，没有 <code>months</code> 和 <code>years</code>（因为月长不确定）。想「加一个月」得用 <code>dateutil.relativedelta</code>（第三方库）或自己算。<code>diff.seconds</code> 只是「不足一天的那部分秒数」，不是总秒数——总秒数请用 <code>total_seconds()</code>。</div>
+
+    <h4>关键点 3：strftime 格式化与 strptime 解析</h4>
+<pre><code>d = <span class="c-fn">date</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>)
+<span class="c-fn">print</span>(d.<span class="c-fn">strftime</span>(<span class="c-str">'%Y-%m-%d %A'</span>))          <span class="c-com"># 2026-12-11 Friday   常用占位符：%Y 年 %m 月 %d 日 %H 时 %M 分 %S 秒 %A 星期</span>
+<span class="c-fn">print</span>(d.<span class="c-fn">strftime</span>(<span class="c-str">'%Y年%m月%d日'</span>))       <span class="c-com"># 2026年12月11日     中文直接嵌在格式串里</span>
+
+t = <span class="c-fn">datetime</span>.<span class="c-fn">strptime</span>(<span class="c-str">'12/11/2026'</span>, <span class="c-str">'%m/%d/%Y'</span>)   <span class="c-com"># 解析美式日期：2026-12-11 00:00:00</span>
+<span class="c-fn">print</span>(t)</code></pre>
+    <p>对照 JS：<code>dayjs('12/11/2026', 'MM/DD/YYYY')</code> 做的是同一件事，但 JS 原生 <code>new Date('12/11/2026')</code> 的解析行为依赖浏览器实现、不可靠。Python 的 <code>strptime</code> 是「你必须告诉我格式，我才解析」——看起来啰嗦，但结果 100% 确定，不会出现 Safari 解析 NaN 那种玄学。</p>
+    <table>
+      <tr><th>占位符</th><th>含义</th><th>示例</th></tr>
+      <tr><td><code>%Y</code> / <code>%m</code> / <code>%d</code></td><td>年 / 月 / 日</td><td>2026 / 12 / 11</td></tr>
+      <tr><td><code>%H</code> / <code>%M</code> / <code>%S</code></td><td>时（24h）/ 分 / 秒</td><td>14 / 30 / 05</td></tr>
+      <tr><td><code>%A</code> / <code>%a</code></td><td>星期全称 / 缩写</td><td>Friday / Fri</td></tr>
+      <tr><td><code>%f</code></td><td>微秒</td><td>471211</td></tr>
+      <tr><td><code>%%</code></td><td>百分号本身</td><td>%</td></tr>
+    </table>
+
+    <h4>关键点 4：ISO 格式是「默认通行证」</h4>
+    <p>API 里的时间几乎都是 ISO 8601（<code>2026-12-11T10:30:00</code>）。Python 给它开了后门——<b>不用写格式串</b>：</p>
+<pre><code><span class="c-fn">print</span>(<span class="c-fn">datetime</span>.<span class="c-fn">fromisoformat</span>(<span class="c-str">'2026-12-11T10:30:00'</span>))   <span class="c-com"># 2026-12-11 10:30:00</span>
+<span class="c-fn">print</span>(<span class="c-fn">date</span>.<span class="c-fn">fromisoformat</span>(<span class="c-str">'2026-12-11'</span>))             <span class="c-com"># 2026-12-11</span>
+<span class="c-fn">print</span>(datetime.<span class="c-fn">now</span>().<span class="c-fn">isoformat</span>())               <span class="c-com"># 2026-12-11T11:01:10.471211   输出也带 T，可直接给 API</span>
+
+now = datetime.<span class="c-fn">now</span>()
+<span class="c-fn">print</span>(now.<span class="c-fn">date</span>(), now.<span class="c-fn">time</span>())             <span class="c-com"># 拆开：2026-12-11 | 11:01:10.471211</span>
+<span class="c-fn">print</span>(now.<span class="c-fn">timestamp</span>())                    <span class="c-com"># Unix 时间戳（秒，float）—— JS 是毫秒，除以 1000 才对得上</span>
+<span class="c-fn">print</span>(datetime.<span class="c-fn">fromtimestamp</span>(<span class="c-num">1765425200</span>))        <span class="c-com"># 时间戳 → datetime</span></code></pre>
+    <div class="tip"><b>JS 对照：</b><code>date.getTime()</code> 返回<b>毫秒</b>，Python 的 <code>.timestamp()</code> 返回<b>秒</b>（带小数）。前后端联调传时间戳时记得对齐单位，这是真实项目里踩过的坑。</div>
+
+    <h3>可运行示例：判断服务日志是否「过期」</h3>
+    <p>场景：你有一批服务的心跳时间（ISO 字符串），要判断哪些超过 30 分钟没汇报了。这是 <code>fromisoformat + timedelta 比较</code> 的标准套路：</p>
+<pre><code><span class="c-key">from</span> datetime <span class="c-key">import</span> datetime, timedelta
+
+logs = [
+    (<span class="c-str">'chart-svc'</span>, <span class="c-str">'2026-12-11T10:00:00'</span>),
+    (<span class="c-str">'user-svc'</span>,  <span class="c-str">'2026-12-11T09:20:00'</span>),
+    (<span class="c-str">'trade-svc'</span>, <span class="c-str">'2026-12-11T10:55:00'</span>),
+]
+now = <span class="c-fn">datetime</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>, <span class="c-num">11</span>, <span class="c-num">0</span>, <span class="c-num">0</span>)     <span class="c-com"># 演示用固定时间；真实脚本写 datetime.now()</span>
+
+<span class="c-key">for</span> name, ts <span class="c-key">in</span> logs:
+    age = now - datetime.<span class="c-fn">fromisoformat</span>(ts)            <span class="c-com"># timedelta</span>
+    stale = age &gt; <span class="c-fn">timedelta</span>(minutes=<span class="c-num">30</span>)             <span class="c-com"># timedelta 之间可以直接比大小</span>
+    <span class="c-fn">print</span>(name, age, <span class="c-str">'STALE'</span> <span class="c-key">if</span> stale <span class="c-key">else</span> <span class="c-str">'OK'</span>)</code></pre>
+    <p>运行结果：</p>
+<pre><code>chart-svc 1:00:00 STALE
+user-svc 1:40:00 STALE
+trade-svc 0:05:00 OK</code></pre>
+    <p>三个细节：① <code>fromisoformat</code> 是类方法，用 <code>datetime.fromisoformat(...)</code> 调用（不是实例方法）；② <code>timedelta</code> 之间可以直接 <code>&gt;</code> <code>&lt;</code> 比较，不用换算成秒；③ 打印 timedelta 得到的 <code>1:40:00</code> 是「时:分:秒」，超过一天会显示成 <code>2 days, 3:00:00</code>——要数字就用 <code>.total_seconds()</code>。</p>
+
+    <h3>动手小练习</h3>
+    <p>写一个脚本 <code>date_utils.py</code>，实现三个小工具函数：</p>
+    <ol>
+      <li><code>fmt(dt)</code>：把 datetime 格式化成 <code>2026/12/11 10:30 (五)</code> 这种格式——星期用中文数字「一二三四五六日」表示；</li>
+      <li><code>days_between(a, b)</code>：传入两个 <code>'YYYY-MM-DD'</code> 字符串，返回相差的天数（非负）；</li>
+      <li><code>recent_days(n, today=None)</code>：返回最近 n 天的日期字符串列表（含今天，从旧到新），例如 <code>recent_days(3, date(2026,12,11))</code> → <code>['2026-12-09', '2026-12-10', '2026-12-11']</code>。这在前端「最近 7 天趋势图」的接口参数里非常常见。</li>
+    </ol>
+    <p>提示：星期中文用 <code>'一二三四五六日'[dt.weekday()]</code> 索引；相差天数用两个 <code>date</code> 相减取 <code>.days</code>；列表用推导式生成。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看）</b>
+<pre><code><span class="c-key">from</span> datetime <span class="c-key">import</span> datetime, timedelta, date
+
+WEEK = <span class="c-str">'一二三四五六日'</span>                    <span class="c-com"># 下标正好对应 weekday() 的 0～6</span>
+
+<span class="c-key">def</span> <span class="c-fn">fmt</span>(dt):
+    <span class="c-key">return</span> dt.<span class="c-fn">strftime</span>(<span class="c-str">'%Y/%m/%d %H:%M'</span>) + <span class="c-str">' ('</span> + WEEK[dt.<span class="c-fn">weekday</span>()] + <span class="c-str">')'</span>
+
+<span class="c-key">def</span> <span class="c-fn">days_between</span>(a, b):
+    <span class="c-key">return</span> <span class="c-fn">abs</span>((date.<span class="c-fn">fromisoformat</span>(a) - date.<span class="c-fn">fromisoformat</span>(b)).days)
+
+<span class="c-key">def</span> <span class="c-fn">recent_days</span>(n, today=<span class="c-key">None</span>):
+    today = today <span class="c-key">or</span> date.<span class="c-fn">today</span>()              <span class="c-com"># 默认参数留 None，调用时再取今天（避免导入时固定）</span>
+    <span class="c-key">return</span> [(today - <span class="c-fn">timedelta</span>(days=i)).<span class="c-fn">strftime</span>(<span class="c-str">'%Y-%m-%d'</span>) <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(n - <span class="c-num">1</span>, -<span class="c-num">1</span>, -<span class="c-num">1</span>)]   <span class="c-com"># 倒着数：n-1 天前 … 0 天前</span>
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    <span class="c-fn">print</span>(<span class="c-fn">fmt</span>(<span class="c-fn">datetime</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>, <span class="c-num">10</span>, <span class="c-num">30</span>)))
+    <span class="c-fn">print</span>(<span class="c-fn">days_between</span>(<span class="c-str">'2026-12-01'</span>, <span class="c-str">'2026-12-11'</span>))
+    <span class="c-fn">print</span>(<span class="c-fn">recent_days</span>(<span class="c-num">3</span>, <span class="c-fn">date</span>(<span class="c-num">2026</span>, <span class="c-num">12</span>, <span class="c-num">11</span>)))</code></pre>
+      <p>运行结果：</p>
+<pre><code>2026/12/11 10:30 (五)
+10
+['2026-12-09', '2026-12-10', '2026-12-11']</code></pre>
+      <p>三个细节：① <code>today=None</code> 再在函数体里兜底，是「默认参数别用可变/即时值」原则的延伸——写 <code>today=date.today()</code> 会在<b>模块导入时</b>算一次并固定住，跨天运行就错了；② <code>range(n-1, -1, -1)</code> 倒序产生 n-1…0，保证输出「从旧到新」，和前端趋势图 x 轴顺序一致；③ 两个 <code>date</code> 相减得到 <code>timedelta</code>，<code>.days</code> 直接就是整数天，不用管时区时分秒。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+      <li>本期题目直达：<b>LeetCode 55 跳跃游戏</b>（可在 LeetCode 搜索验证；进阶版 LeetCode 45 跳跃游戏 II 求「最少跳几次」，建议做完本题顺手挑战）</li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 15 期 · 每天 15 分钟，积水成渊 ｜ 上一期：非重叠区间（贪心区间调度）· collections 三剑客</div>
+</div>
+</body>
+</html>
