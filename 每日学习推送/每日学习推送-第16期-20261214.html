@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 16 期 · 2026-12-14</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #dbeafe; color: #1e40af; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 16 期 · 2026-12-14</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：跳跃游戏 II（贪心分层边界）· 面向对象基础（class / 继承 / dataclass）</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 高频题：跳跃游戏 II <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：贪心 / 数组 ｜ LeetCode 45 同款，OD 高频；贪心专题第 3 弹，直接承接上期的跳跃游戏 I</div>
+
+    <h3>题目描述</h3>
+    <p>给定一个长度为 <code>n</code> 的非负整数数组 <code>nums</code>，你最初位于<b>第一个下标</b>。每个元素表示在该位置可以跳跃的<b>最大</b>长度。</p>
+    <p><b>题目保证你一定能到达最后一个下标。</b>求到达最后一个下标的<b>最少跳跃次数</b>。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      第一行一个整数 <code>n</code>（1 ≤ n ≤ 10⁴），第二行 <code>n</code> 个非负整数 <code>nums</code>，空格分隔（0 ≤ nums[i] ≤ 1000）。数据保证可达终点。<br><br>
+      <div class="lab">输出描述</div>
+      一个整数：最少跳跃次数。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例 1</div>
+      输入：<code>5</code><br><code>2 3 1 1 4</code> ｜ 输出：<code>2</code><br>
+      说明：先跳 1 步到下标 1（值 3），再跳 3 步到下标 4，共 2 次。跳 2 步到下标 2 再跳 1+1 也可以，但也是 2 次或更多。<br><br>
+      <div class="lab">示例 2</div>
+      输入：<code>5</code><br><code>2 3 0 1 4</code> ｜ 输出：<code>2</code><br>
+      说明：跳 1 步到下标 1，再跳 3 步直达下标 4，共 2 次。注意下标 2 是 0，但根本不需要经过它。<br><br>
+      <div class="lab">示例 3</div>
+      输入：<code>1</code><br><code>0</code> ｜ 输出：<code>0</code><br>
+      说明：起点就是终点，不用跳。
+    </div>
+
+    <h3>解题思路分析</h3>
+    <p>上期「跳跃游戏 I」只问<b>能不能到</b>，维护一个最远边界 <code>maxReach</code> 一遍扫过去就行。本期问<b>最少跳几次</b>，需要知道「每一跳能覆盖到哪」。</p>
+
+    <h4>核心想法：把数组想象成 BFS 的分层</h4>
+    <p>第 0 跳：只能在下标 0。第 1 跳：能到下标 [1, nums[0]]。第 2 跳：能到 (nums[0], nums[0] 之后能推到的最远处]……每一跳覆盖的区间就像 BFS 的「一层」。<b>走到某一层的右端点，就必须多跳一次。</b></p>
+    <p>用两个变量维护当前层的边界：</p>
+    <ol>
+      <li><code>end</code>：当前这一跳能到达的右边界（本层终点线）；</li>
+      <li><code>maxReach</code>：在当前层里枚举时，<b>下一跳</b>能达到的最远下标 <code>max(maxReach, i + nums[i])</code>。</li>
+    </ol>
+    <p>从左往右扫到 <code>i == end</code>（踩到本层终点线）时：<code>steps++</code>，并把 <code>end</code> 更新为 <code>maxReach</code>（进入下一层）。循环只到 <code>n - 2</code>——因为到了终点就不需要再跳，如果扫到 <code>n - 1</code> 恰好 <code>i == end</code> 会多算一步。</p>
+
+    <h4>用示例手动模拟</h4>
+    <p>输入 <code>[2, 3, 1, 1, 4]</code>，初始 <code>steps=0, end=0, maxReach=0</code>：</p>
+    <table>
+      <tr><th>i</th><th>nums[i]</th><th>maxReach 更新</th><th>i == end ？</th><th>动作</th><th>steps / end</th></tr>
+      <tr><td>0</td><td>2</td><td>max(0, 0+2) = 2</td><td>0 == 0 ✓</td><td>踩到第 1 层终点线 → 跳一次</td><td>1 / 2</td></tr>
+      <tr><td>1</td><td>3</td><td>max(2, 1+3) = 4</td><td>1 ≠ 2</td><td>—</td><td>1 / 2</td></tr>
+      <tr><td>2</td><td>1</td><td>max(4, 2+1) = 4</td><td>2 == 2 ✓</td><td>踩到第 2 层终点线 → 再跳一次，end = 4</td><td>2 / 4</td></tr>
+      <tr><td>3</td><td>1</td><td>max(4, 3+1) = 4</td><td>3 ≠ 4</td><td>—（循环到 n-2=3 结束）</td><td>2 / 4</td></tr>
+    </table>
+    <p>循环结束，<code>steps = 2</code>。</p>
+
+    <div class="tip"><b>和上期的关系：</b>跳跃游戏 I 只需一个 <code>maxReach</code> 判「能不能到」；本期多了一个 <code>end</code> 来<b>计层数</b>。本质上是「不用队列的 BFS」——I 是判断连通，II 是求最短路径（最少步数）。两题放一起看，贪心的「边界」思想就很清楚了。</div>
+
+    <div class="tip"><b>为什么贪心是最优的？</b>第 k 跳能到达的区间是 [上一层的右端点+1, 这一层的最远点]。我们每次都把边界推到最远，意味着第 k 跳的覆盖范围已经是所有跳法里最大的——不存在「少跳一步却到得更远」的可能。所以第一次覆盖到 <code>n-1</code> 时的步数就是最少步数。</div>
+
+    <h3>参考代码</h3>
+
+    <h4>JavaScript（Node.js，ACM 输入输出模式）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">const</span> lines = [];
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) =&gt; {
+  lines.<span class="c-fn">push</span>(line);
+  <span class="c-key">if</span> (lines.length === <span class="c-num">2</span>) rl.<span class="c-fn">close</span>();
+});
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () =&gt; {
+  <span class="c-key">const</span> n = <span class="c-fn">parseInt</span>(lines[<span class="c-num">0</span>]);
+  <span class="c-key">const</span> nums = lines[<span class="c-num">1</span>].<span class="c-fn">trim</span>().<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">map</span>(Number);
+
+  <span class="c-key">let</span> steps = <span class="c-num">0</span>, maxReach = <span class="c-num">0</span>, end = <span class="c-num">0</span>;
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">0</span>; i &lt; n - <span class="c-num">1</span>; i++) {          <span class="c-com">// 注意是 n-1：到了终点不用再跳</span>
+    maxReach = Math.<span class="c-fn">max</span>(maxReach, i + nums[i]);       <span class="c-com">// 下一跳能到的最远处</span>
+    <span class="c-key">if</span> (i === end) {                              <span class="c-com">// 踩到当前层的终点线 → 必须起跳</span>
+      steps++;
+      end = maxReach;                                 <span class="c-com">// 进入下一层</span>
+    }
+  }
+  console.<span class="c-fn">log</span>(steps);
+});</code></pre>
+
+    <h4>Python（O(n)，一遍扫描）</h4>
+<pre><code><span class="c-key">import</span> sys
+
+<span class="c-key">def</span> <span class="c-fn">jump</span>(nums):
+    steps = max_reach = end = <span class="c-num">0</span>                      <span class="c-com"># 链式赋值：三个变量同时置 0</span>
+    <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-fn">len</span>(nums) - <span class="c-num">1</span>):                  <span class="c-com"># 只扫到倒数第二个</span>
+        max_reach = <span class="c-fn">max</span>(max_reach, i + nums[i])
+        <span class="c-key">if</span> i == end:                                <span class="c-com"># 踩到本层右边界</span>
+            steps += <span class="c-num">1</span>
+            end = max_reach
+    <span class="c-key">return</span> steps
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>])
+nums = [<span class="c-fn">int</span>(x) <span class="c-key">for</span> x <span class="c-key">in</span> data[<span class="c-num">1</span>:<span class="c-num">1</span> + n]]
+<span class="c-fn">print</span>(<span class="c-fn">jump</span>(nums))</code></pre>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>写法</th><th>时间复杂度</th><th>空间复杂度</th><th>评价</th></tr>
+      <tr><td>贪心：维护 end + maxReach</td><td>O(n)</td><td>O(1)</td><td>标准解法 ✅ 一遍扫描，n ≤ 10⁴ 秒过</td></tr>
+      <tr><td>显式 BFS（队列按层扩展）</td><td>O(n)</td><td>O(n)</td><td>思路完全一致，但要多开一个队列</td></tr>
+      <tr><td>正向 DP：<code>dp[j] = min(dp[i]+1)</code></td><td>O(n²)</td><td>O(n)</td><td>好想但慢，10⁴ 规模勉强能过，10⁵ 会超时</td></tr>
+      <tr><td>DFS 枚举所有跳法取最小</td><td>指数级</td><td>O(n)</td><td>不可行 ❌</td></tr>
+    </table>
+
+    <div class="warn"><b>易错点：</b>① 循环上界是 <code>n - 2</code>（JS 写 <code>i &lt; n - 1</code>），扫到 <code>n - 1</code> 会在终点多计一步；② <code>steps++</code> 必须在 <code>i == end</code> 时才加，不是每个 i 都加；③ <code>end</code> 要用已经更新过的 <code>maxReach</code>（先更新 maxReach 再判断 end），顺序反了会少跳；④ 单元素 <code>[0]</code> 答案是 0 而不是 1；⑤ 这题保证可达，所以不用像 I 那样判 <code>i &gt; maxReach</code>——但如果想兼容不可达的情况，加一句 <code>if i == end and max_reach == end: return -1</code> 即可（ stuck 时返回 -1）。</div>
+
+    <div class="tip"><b>举一反三：</b>同款「分层边界」思路的题：LeetCode 1024 视频拼接、LC 1326 灌溉花园的最少水龙头数目——都是「区间覆盖的最少数量」，把跳跃看成一段覆盖区间就行。贪心专题到此告一段落，下期换个口味。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：面向对象基础——class / 继承 / dataclass</div>
+    <div class="sub">进阶第 1 弹 ｜ 对照 JS 的 class / extends / static / super ｜ 写工具库、封装状态、读别人代码必备</div>
+
+    <h3>概念说明（与 JS/TS 对照）</h3>
+    <p>你写 React 组件、封装请求类、写 TS 的 class 工具早就不陌生了。Python 的类思想完全一样，只是语法有几点不同：<b>没有 <code>constructor</code> 关键字</b>，用 <code>__init__</code>；<b>没有 <code>this</code></b>，用显式的 <code>self</code>；<b>继承不写 <code>extends</code></b>，直接在类名后面加括号。</p>
+    <table>
+      <tr><th>概念</th><th>JS / TS</th><th>Python</th></tr>
+      <tr><td>定义类</td><td><code>class Todo {}</code></td><td><code>class Todo:</code>（冒号 + 缩进）</td></tr>
+      <tr><td>构造函数</td><td><code>constructor(title) { this.title = title }</code></td><td><code>def __init__(self, title): self.title = title</code></td></tr>
+      <tr><td>实例属性</td><td>在 constructor 里挂 <code>this.xxx</code></td><td>在 <code>__init__</code> 里挂 <code>self.xxx</code></td></tr>
+      <tr><td>实例方法</td><td><code>toggle() { ... }</code></td><td><code>def toggle(self): ...</code>（第一个参数必须是 self）</td></tr>
+      <tr><td>继承</td><td><code>class Dog extends Animal</code></td><td><code>class Dog(Animal):</code></td></tr>
+      <tr><td>调父类</td><td><code>super.speak()</code> / <code>super(name)</code></td><td><code>super().speak()</code> / <code>super().__init__(name)</code></td></tr>
+      <tr><td>静态方法</td><td><code>static create() {}</code></td><td><code>@staticmethod</code> / <code>@classmethod</code></td></tr>
+      <tr><td>转字符串</td><td><code>toString()</code></td><td><code>__str__</code>（双下划线，简称 dunder）</td></tr>
+      <tr><td>实例化</td><td><code>new Todo('x')</code></td><td><code>Todo('x')</code>（<b>没有 new</b>）</td></tr>
+    </table>
+
+    <div class="tip"><b>self 到底是什么？</b>就是 JS 里的 <code>this</code>，只不过 Python 让你<b>显式写出来</b>。<code>t1.toggle()</code> 其实等价于 <code>Todo.toggle(t1)</code>——方法定义时的第一个参数就是「谁在调用」。JS 的 <code>this</code> 是隐式绑定的（所以才有箭头函数那些坑），Python 直接把它摆到参数列表里，反而更直白。</div>
+
+    <h4>关键点 1：最小的类——构造、属性、方法、__str__</h4>
+<pre><code><span class="c-key">class</span> <span class="c-fn">Todo</span>:
+    total = <span class="c-num">0</span>                                   <span class="c-com"># 类属性：所有实例共享（对照 JS 的 static 字段）</span>
+
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self, title, done=<span class="c-key">False</span>):      <span class="c-com"># 构造函数；self = 实例自己，对照 constructor</span>
+        self.title = title                      <span class="c-com"># 实例属性：对照 this.title = title</span>
+        self.done = done
+        Todo.total += <span class="c-num">1</span>                         <span class="c-com"># 通过类名访问类属性</span>
+
+    <span class="c-key">def</span> <span class="c-fn">toggle</span>(self):                           <span class="c-com"># 实例方法：第一个参数必须是 self</span>
+        self.done = <span class="c-key">not</span> self.done
+        <span class="c-key">return</span> self                             <span class="c-com"># 返回 self 可以支持链式调用 t.toggle().toggle()</span>
+
+    <span class="c-key">def</span> <span class="c-fn">__str__</span>(self):                          <span class="c-com"># print() 时自动调用，对照 JS 的 toString()</span>
+        mark = <span class="c-str">'x'</span> <span class="c-key">if</span> self.done <span class="c-key">else</span> <span class="c-str">' '</span>
+        <span class="c-key">return</span> <span class="c-str">f'[{mark}] {self.title}'</span>
+
+
+t1 = <span class="c-fn">Todo</span>(<span class="c-str">'写周报'</span>)                             <span class="c-com"># 实例化不用 new</span>
+t2 = <span class="c-fn">Todo</span>(<span class="c-str">' review PR '</span>, <span class="c-key">True</span>)
+<span class="c-fn">print</span>(t1)                       <span class="c-com"># [ ] 写周报</span>
+<span class="c-fn">print</span>(t2)                       <span class="c-com"># [x]  review PR </span>
+<span class="c-fn">print</span>(t1.title, t1.done)        <span class="c-com"># 写周报 False</span>
+<span class="c-fn">print</span>(Todo.total, t1.total)     <span class="c-com"># 2 2   实例也能读到类属性</span>
+t1.<span class="c-fn">toggle</span>().<span class="c-fn">toggle</span>().<span class="c-fn">toggle</span>()   <span class="c-com"># 链式调用</span>
+<span class="c-fn">print</span>(t1)                       <span class="c-com"># [x] 写周报</span></code></pre>
+    <p>三个细节：① <code>__init__</code> 不返回任何东西（返回 None），它只负责「初始化」，「创建实例」是 <code>Todo(...)</code> 这个调用本身干的；② <code>print(t1)</code> 不写 <code>__str__</code> 会输出 <code>&lt;__main__.Todo object at 0x...&gt;</code>，和 JS 不写 toString 打出 <code>[object Object]</code> 一个意思；③ <code>self.title = title</code> 这一句才是「声明属性」——Python 的实例属性不需要在类顶部预先声明，<b>赋值即声明</b>，很灵活但容易拼错（打成 <code>self.titel</code> 不报错，读时才炸）。</p>
+
+    <div class="warn"><b>类属性 vs 实例属性：</b><code>Todo.total</code> 所有实例共享一份；<code>self.title</code> 每个实例各一份。如果你写 <code>self.total += 1</code>，Python 会先在实例上找 total——找不到就去类上找，找到后<b>在实例上创建一个新的 total</b>，类属性没变。这就是上一期「可变默认参数」坑的姊妹版：<b>改类属性请用 <code>类名.属性</code></b>。</div>
+
+    <h4>关键点 2：继承、覆写、super()</h4>
+<pre><code><span class="c-key">class</span> <span class="c-fn">Animal</span>:
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self, name):
+        self.name = name
+    <span class="c-key">def</span> <span class="c-fn">speak</span>(self):
+        <span class="c-key">return</span> <span class="c-str">f'{self.name} makes a sound'</span>
+
+<span class="c-key">class</span> <span class="c-fn">Dog</span>(Animal):                              <span class="c-com"># 括号里写父类 = extends</span>
+    <span class="c-key">def</span> <span class="c-fn">speak</span>(self):                            <span class="c-com"># 覆写父类方法（签名不用完全一致，Python 不管）</span>
+        <span class="c-key">return</span> <span class="c-str">f'{self.name}: 汪汪'</span>
+    <span class="c-key">def</span> <span class="c-fn">fetch</span>(self):                            <span class="c-com"># 子类新增方法</span>
+        <span class="c-key">return</span> <span class="c-str">f'{self.name} 去捡球'</span>
+
+<span class="c-key">class</span> <span class="c-fn">Puppy</span>(Dog):                             <span class="c-com"># 多级继承：Puppy → Dog → Animal</span>
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self, name, months):
+        <span class="c-fn">super</span>().<span class="c-fn">__init__</span>(name)                     <span class="c-com"># 调父类构造，对照 JS 的 super(name)</span>
+        self.months = months
+    <span class="c-key">def</span> <span class="c-fn">speak</span>(self):
+        <span class="c-key">return</span> <span class="c-fn">super</span>().<span class="c-fn">speak</span>() + <span class="c-str">'（奶声奶气）'</span>  <span class="c-com"># 复用父类逻辑再加工</span>
+
+d = <span class="c-fn">Dog</span>(<span class="c-str">'旺财'</span>)
+p = <span class="c-fn">Puppy</span>(<span class="c-str">'小奶狗'</span>, <span class="c-num">3</span>)
+<span class="c-fn">print</span>(d.<span class="c-fn">speak</span>())                <span class="c-com"># 旺财: 汪汪</span>
+<span class="c-fn">print</span>(d.<span class="c-fn">fetch</span>())                <span class="c-com"># 旺财 去捡球</span>
+<span class="c-fn">print</span>(p.<span class="c-fn">speak</span>())                <span class="c-com"># 小奶狗: 汪汪（奶声奶气）</span>
+<span class="c-fn">print</span>(<span class="c-fn">isinstance</span>(p, Dog), <span class="c-fn">isinstance</span>(p, Animal))   <span class="c-com"># True True   子类实例也是父类实例</span>
+<span class="c-fn">print</span>(<span class="c-fn">type</span>(p).__name__)         <span class="c-com"># Puppy</span></code></pre>
+    <p>对照 JS：JS 里 <code>super(name)</code> 只能在 constructor 里调用；Python 的 <code>super().__init__(name)</code> 可以在任何方法里调（但通常只在 <code>__init__</code> 里）。<code>super().speak()</code> 相当于 JS 的 <code>super.speak()</code>。还有一个 JS 没有的好东西：<b>子类不写 <code>__init__</code> 时自动继承父类的</b>——所以 <code>Dog</code> 没写构造函数也能 <code>Dog('旺财')</code>。</p>
+
+    <h4>关键点 3：@classmethod 与 @staticmethod</h4>
+    <p>JS 的 <code>static</code> 方法在 Python 里拆成了两种，区别在「第一个参数」：</p>
+<pre><code><span class="c-key">class</span> <span class="c-fn">Temperature</span>:
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self, celsius):
+        self.celsius = celsius
+
+    <span class="c-key">@classmethod</span>
+    <span class="c-key">def</span> <span class="c-fn">from_fahrenheit</span>(cls, f):                <span class="c-com"># cls = 类本身；这是「另一种构造方式」</span>
+        <span class="c-key">return</span> <span class="c-fn">cls</span>((f - <span class="c-num">32</span>) * <span class="c-num">5</span> / <span class="c-num">9</span>)            <span class="c-com"># 返回一个新实例，对照 JS 的 static fromFahrenheit()</span>
+
+    <span class="c-key">@staticmethod</span>
+    <span class="c-key">def</span> <span class="c-fn">is_freezing</span>(c):                         <span class="c-com"># 没有 self / cls，纯工具函数</span>
+        <span class="c-key">return</span> c &lt;= <span class="c-num">0</span>
+
+t = Temperature.<span class="c-fn">from_fahrenheit</span>(<span class="c-num">50</span>)
+<span class="c-fn">print</span>(<span class="c-fn">round</span>(t.celsius, <span class="c-num">1</span>))      <span class="c-com"># 10.0</span>
+<span class="c-fn">print</span>(Temperature.<span class="c-fn">is_freezing</span>(t.celsius))   <span class="c-com"># False</span></code></pre>
+    <table>
+      <tr><th>装饰器</th><th>第一个参数</th><th>用途</th><th>JS 类比</th></tr>
+      <tr><td><code>@classmethod</code></td><td><code>cls</code>（类）</td><td>「第二种构造函数」、工厂方法、需要知道子类是谁</td><td><code>static create()</code> 里用 <code>this</code></td></tr>
+      <tr><td><code>@staticmethod</code></td><td>无</td><td>和类相关但不需要实例状态的纯函数</td><td><code>static util()</code></td></tr>
+    </table>
+    <div class="tip"><b>实战里最常见的是 <code>@classmethod</code> 做工厂：</b><code>dict.fromkeys()</code>、<code>datetime.fromisoformat()</code>、<code>date.today()</code> 全是 classmethod。你以后读标准库源码会频繁看到 <code>cls</code>。</div>
+
+    <h4>关键点 4：dataclass——一行顶十行</h4>
+    <p>只是想存几个字段的数据类（像 TS 的 <code>interface</code> + 构造函数），<code>__init__</code> 写起来很啰嗦。Python 3.7+ 的 <code>@dataclass</code> 装饰器自动生成 <code>__init__</code>、<code>__repr__</code>、<code>__eq__</code>：</p>
+<pre><code><span class="c-key">from</span> dataclasses <span class="c-key">import</span> dataclass, field
+
+<span class="c-key">@dataclass</span>
+<span class="c-key">class</span> <span class="c-fn">Point</span>:
+    x: <span class="c-key">int</span>                                     <span class="c-com"># 字段名: 类型——这里类型注解是必须的（dataclass 靠它识别字段）</span>
+    y: <span class="c-key">int</span>
+    tags: <span class="c-key">list</span> = <span class="c-fn">field</span>(default_factory=<span class="c-key">list</span>)       <span class="c-com"># 可变默认值必须用 default_factory，不能直接写 = []</span>
+
+    <span class="c-key">def</span> <span class="c-fn">dist_to</span>(self, other):
+        <span class="c-key">return</span> ((self.x - other.x) ** <span class="c-num">2</span> + (self.y - other.y) ** <span class="c-num">2</span>) ** <span class="c-num">0.5</span>
+
+pt = <span class="c-fn">Point</span>(<span class="c-num">3</span>, <span class="c-num">4</span>)
+<span class="c-fn">print</span>(pt)                       <span class="c-com"># Point(x=3, y=4, tags=[])   __repr__ 自动生成</span>
+<span class="c-fn">print</span>(pt.<span class="c-fn">dist_to</span>(<span class="c-fn">Point</span>(<span class="c-num">0</span>, <span class="c-num">0</span>)))  <span class="c-com"># 5.0</span>
+<span class="c-fn">print</span>(<span class="c-fn">Point</span>(<span class="c-num">3</span>, <span class="c-num">4</span>) == <span class="c-fn">Point</span>(<span class="c-num">3</span>, <span class="c-num">4</span>))   <span class="c-com"># True   __eq__ 按字段比较，不用自己写</span></code></pre>
+    <p>对照 TS：<code>x: int</code> 这种写法和 <code>interface Point { x: number; y: number }</code> 很像，但 Python 的类型注解<b>运行时不强制</b>——你传 <code>Point('a', 'b')</code> 不会报错，只是工具（mypy / IDE）会提示。注意 <code>Point(3,4) == Point(3,4)</code> 是 <code>True</code>——dataclass 自动生成的 <code>__eq__</code> 按<b>字段值</b>比较，而普通类默认比较的是「是不是同一个对象」（和 JS 的 <code>===</code> 对对象的行为一样）。</p>
+
+    <h3>可运行示例：一个带交易记录的银行账户</h3>
+    <p>把上面的点串起来，写一个稍微真实的东西：<b>有状态（余额、流水）、有校验（金额为正、余额充足）、支持链式调用、能打印</b>。这种小类在脚本里到处能用——账户、购物车、游戏玩家、API 客户端都是同一个套路。</p>
+<pre><code><span class="c-key">class</span> <span class="c-fn">BankAccount</span>:
+    bank = <span class="c-str">'OCBC'</span>                               <span class="c-com"># 类属性</span>
+    count = <span class="c-num">0</span>                                   <span class="c-com"># 类属性：实例计数</span>
+
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self, owner, balance=<span class="c-num">0</span>):
+        <span class="c-key">if</span> balance &lt; <span class="c-num">0</span>:
+            <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">'初始余额不能为负'</span>)
+        self.owner = owner
+        self.balance = balance
+        self.history = []                       <span class="c-com"># 每个实例独立的交易记录</span>
+        BankAccount.count += <span class="c-num">1</span>
+
+    <span class="c-key">def</span> <span class="c-fn">deposit</span>(self, amount):
+        <span class="c-key">if</span> amount &lt;= <span class="c-num">0</span>:
+            <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">'金额必须为正'</span>)
+        self.balance += amount
+        self.history.<span class="c-fn">append</span>((<span class="c-str">'deposit'</span>, amount))
+        <span class="c-key">return</span> self                             <span class="c-com"># 返回 self → 支持链式调用</span>
+
+    <span class="c-key">def</span> <span class="c-fn">withdraw</span>(self, amount):
+        <span class="c-key">if</span> amount &gt; self.balance:
+            <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">'余额不足'</span>)
+        self.balance -= amount
+        self.history.<span class="c-fn">append</span>((<span class="c-str">'withdraw'</span>, amount))
+        <span class="c-key">return</span> self
+
+    <span class="c-key">def</span> <span class="c-fn">__str__</span>(self):
+        <span class="c-key">return</span> <span class="c-str">f'{self.owner}@{self.bank} 余额 ¥{self.balance:.2f}'</span>
+
+    <span class="c-key">def</span> <span class="c-fn">__len__</span>(self):                              <span class="c-com"># 让 len(acc) 返回交易笔数</span>
+        <span class="c-key">return</span> <span class="c-fn">len</span>(self.history)
+
+
+acc = <span class="c-fn">BankAccount</span>(<span class="c-str">'lychee'</span>, <span class="c-num">100</span>)
+acc.<span class="c-fn">deposit</span>(<span class="c-num">50</span>).<span class="c-fn">withdraw</span>(<span class="c-num">30</span>)                    <span class="c-com"># 链式调用，和 dayjs().add(1,'day').format() 一个感觉</span>
+<span class="c-fn">print</span>(acc)                       <span class="c-com"># lychee@OCBC 余额 ¥120.00</span>
+<span class="c-fn">print</span>(<span class="c-fn">len</span>(acc), acc.history)     <span class="c-com"># 2 [('deposit', 50), ('withdraw', 30)]</span>
+<span class="c-key">try</span>:
+    acc.<span class="c-fn">withdraw</span>(<span class="c-num">9999</span>)
+<span class="c-key">except</span> <span class="c-fn">ValueError</span> <span class="c-key">as</span> e:
+    <span class="c-fn">print</span>(<span class="c-str">'caught:'</span>, e)          <span class="c-com"># caught: 余额不足</span>
+<span class="c-fn">print</span>(BankAccount.count)         <span class="c-com"># 1</span></code></pre>
+    <p>运行结果：</p>
+<pre><code>lychee@OCBC 余额 ¥120.00
+2 [('deposit', 50), ('withdraw', 30)]
+caught: 余额不足
+1</code></pre>
+    <p>这个例子把前面学的全串起来了：第 11 期的 <code>raise / try-except</code> 做校验，第 7 期的 f-string 做格式化，<code>__len__</code> 这种 dunder 方法让自定义对象能直接用内置函数。<b>JS 的 <code>class</code> 是原型链的语法糖，Python 的 class 是真实的类对象</b>——但你日常写的时候感觉不到区别，照着 JS 的思路写就行。</p>
+
+    <h3>动手小练习</h3>
+    <p>写一个 <code>TodoList</code> 类（文件名 <code>todo.py</code>），要求：</p>
+    <ol>
+      <li><code>TodoList(name)</code>：构造时接收列表名，内部维护一个空的任务列表；</li>
+      <li><code>add(title, priority='normal')</code>：添加任务，<code>priority</code> 只能是 <code>'high'</code> / <code>'normal'</code> / <code>'low'</code>，否则 <code>raise ValueError</code>；返回 <code>self</code> 支持链式调用；</li>
+      <li><code>pending()</code>：返回未完成任务，<b>按优先级 high → normal → low 排序</b>（同优先级按添加顺序），提示：给优先级定义一个 <code>RANK = {'high': 0, 'normal': 1, 'low': 2}</code> 做排序 key；</li>
+      <li><code>done(title)</code>：把指定标题的任务标记完成，找不到就 <code>raise KeyError</code>；</li>
+      <li><code>__len__</code>：返回<b>未完成</b>的任务数；<code>__str__</code>：格式 <code>"工作(3/5)"</code>，表示 5 个任务中 3 个未完成。</li>
+    </ol>
+    <p>提示：每个任务用一个 dict <code>{'title': ..., 'priority': ..., 'done': False}</code> 存就行，不用再定义一个类。排序用 <code>sorted(list, key=lambda t: ...)</code>——<code>key</code> 接收一个函数，返回用于比较的值，可以返回元组 <code>(RANK[priority], index)</code> 实现多级排序。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看）</b>
+<pre><code><span class="c-key">RANK</span> = {<span class="c-str">'high'</span>: <span class="c-num">0</span>, <span class="c-str">'normal'</span>: <span class="c-num">1</span>, <span class="c-str">'low'</span>: <span class="c-num">2</span>}
+
+<span class="c-key">class</span> <span class="c-fn">TodoList</span>:
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self, name):
+        self.name = name
+        self.items = []                          <span class="c-com"># 每个元素是 dict，对照 JS 的 { title, priority, done: false }</span>
+
+    <span class="c-key">def</span> <span class="c-fn">add</span>(self, title, priority=<span class="c-str">'normal'</span>):
+        <span class="c-key">if</span> priority <span class="c-key">not</span> <span class="c-key">in</span> RANK:
+            <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">f'未知优先级: {priority}'</span>)
+        self.items.<span class="c-fn">append</span>({<span class="c-str">'title'</span>: title, <span class="c-str">'priority'</span>: priority, <span class="c-str">'done'</span>: <span class="c-key">False</span>})
+        <span class="c-key">return</span> self
+
+    <span class="c-key">def</span> <span class="c-fn">pending</span>(self):
+        todo = [t <span class="c-key">for</span> t <span class="c-key">in</span> self.items <span class="c-key">if</span> <span class="c-key">not</span> t[<span class="c-str">'done'</span>]]
+        <span class="c-key">return</span> <span class="c-fn">sorted</span>(todo, key=<span class="c-key">lambda</span> t: (<span class="c-fn">RANK</span>[t[<span class="c-str">'priority'</span>]], self.items.<span class="c-fn">index</span>(t)))   <span class="c-com"># 元组比较：先比优先级，再比添加顺序</span>
+
+    <span class="c-key">def</span> <span class="c-fn">done</span>(self, title):
+        <span class="c-key">for</span> t <span class="c-key">in</span> self.items:
+            <span class="c-key">if</span> t[<span class="c-str">'title'</span>] == title:
+                t[<span class="c-str">'done'</span>] = <span class="c-key">True</span>
+                <span class="c-key">return</span> self
+        <span class="c-key">raise</span> <span class="c-fn">KeyError</span>(title)
+
+    <span class="c-key">def</span> <span class="c-fn">__len__</span>(self):
+        <span class="c-key">return</span> <span class="c-fn">len</span>(<span class="c-key">self</span>.<span class="c-fn">pending</span>())
+
+    <span class="c-key">def</span> <span class="c-fn">__str__</span>(self):
+        <span class="c-key">return</span> <span class="c-str">f'{self.name}({len(self)}/{len(self.items)})'</span>
+
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    todo = <span class="c-fn">TodoList</span>(<span class="c-str">'工作'</span>)
+    todo.<span class="c-fn">add</span>(<span class="c-str">'写周报'</span>).<span class="c-fn">add</span>(<span class="c-str">'修 bug'</span>, <span class="c-str">'high'</span>).<span class="c-fn">add</span>(<span class="c-str">'review PR'</span>, <span class="c-str">'low'</span>).<span class="c-fn">add</span>(<span class="c-str">'开会'</span>).<span class="c-fn">add</span>(<span class="c-str">'回消息'</span>, <span class="c-str">'high'</span>)
+    <span class="c-fn">print</span>(todo)                                   <span class="c-com"># 工作(5/5)</span>
+    <span class="c-fn">print</span>([t[<span class="c-str">'title'</span>] <span class="c-key">for</span> t <span class="c-key">in</span> todo.<span class="c-fn">pending</span>()])   <span class="c-com"># ['修 bug', '回消息', '写周报', '开会', 'review PR']</span>
+    todo.<span class="c-fn">done</span>(<span class="c-str">'修 bug'</span>).<span class="c-fn">done</span>(<span class="c-str">'开会'</span>)
+    <span class="c-fn">print</span>(todo, <span class="c-fn">len</span>(todo))                       <span class="c-com"># 工作(3/5) 3</span>
+    <span class="c-key">try</span>:
+        todo.<span class="c-fn">add</span>(<span class="c-str">'摸鱼'</span>, <span class="c-str">'urgent'</span>)
+    <span class="c-key">except</span> <span class="c-fn">ValueError</span> <span class="c-key">as</span> e:
+        <span class="c-fn">print</span>(e)                                     <span class="c-com"># 未知优先级: urgent</span></code></pre>
+      <p>运行结果：</p>
+<pre><code>工作(5/5)
+['修 bug', '回消息', '写周报', '开会', 'review PR']
+工作(3/5) 3
+未知优先级: urgent</code></pre>
+      <p>几个细节：① <code>RANK</code> 放在模块顶层当常量，所有实例共享，也方便单元测试时改；② <code>sorted(..., key=lambda t: (RANK[...], index))</code> 的<b>元组比较</b>是 Python 排序的核心技巧——元组会按位置逐个比，天然实现多级排序，比 JS 里 <code>sort((a,b) => a.x - b.x || a.y - b.y)</code> 清晰；③ <code>__len__</code> 里直接复用 <code>pending()</code>，别重复写过滤逻辑；④ <code>self.items.index(t)</code> 对 dict 用 <code>==</code> 比较，如果两个任务标题优先级全一样会返回同一个 index——更严谨的写法是 add 时存一个自增 <code>seq</code> 字段，这里为了简洁省略了。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+      <li>本期题目直达：<b>LeetCode 45 跳跃游戏 II</b>（可在 LeetCode 搜索验证；建议先重做一遍上期的 LeetCode 55 再做本题，感受「一个变量」到「两个变量」的差别）</li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 16 期 · 每天 15 分钟，积水成渊 ｜ 上一期：跳跃游戏（贪心最远可达）· datetime 日期时间处理</div>
+</div>
+</body>
+</html>
