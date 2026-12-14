@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 17 期 · 2026-12-14</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #dbeafe; color: #1e40af; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+  .grid { display: inline-grid; gap: 3px; margin: 6px 0; vertical-align: middle; }
+  .grid span { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 12.5px; font-family: Consolas, monospace; font-weight: 600; }
+  .g0 { background: #f3f4f6; color: #9ca3af; }
+  .g1 { background: #dcfce7; color: #166534; }
+  .g2 { background: #fee2e2; color: #991b1b; }
+  .grid-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 17 期 · 2026-12-14 · 今日第 2 期</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：腐烂的橘子（多源 BFS）· 装饰器入门（@decorator）</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 高频题：腐烂的橘子 <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：BFS / 矩阵 ｜ LeetCode 994 同款，OD 高频；贪心专题已收官，本期开启 BFS 最短路径专题，承接第 9 期的迷宫问题</div>
+
+    <h3>题目描述</h3>
+    <p>给定一个 <code>m × n</code> 的网格 <code>grid</code>，每个格子有三种值：</p>
+    <ul>
+      <li><code>0</code>：空格子；</li>
+      <li><code>1</code>：新鲜橘子；</li>
+      <li><code>2</code>：腐烂的橘子。</li>
+    </ul>
+    <p>每过一分钟，<b>每个腐烂橘子会感染其上、下、左、右四个相邻的新鲜橘子</b>（四个方向同时发生，感染后的橘子这一分钟内不再继续感染别人）。求直到网格中<b>没有新鲜橘子</b>为止必须经过的最少分钟数；如果永远不可能，返回 <code>-1</code>。</p>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      第一行两个整数 <code>m n</code>（1 ≤ m, n ≤ 10），第二行 <code>m × n</code> 个整数（按行展开），空格分隔，取值 0/1/2。<br><br>
+      <div class="lab">输出描述</div>
+      一个整数：感染完所有新鲜橘子的最少分钟数，不可能则输出 <code>-1</code>。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例 1</div>
+      输入：<code>3 3</code><br><code>2 1 1 1 1 0 0 1 1</code> ｜ 输出：<code>4</code><br>
+      <div class="grid-row">
+        <div class="grid" style="grid-template-columns: repeat(3, 26px);"><span class="g2">2</span><span class="g1">1</span><span class="g1">1</span><span class="g1">1</span><span class="g1">1</span><span class="g0">0</span><span class="g0">0</span><span class="g1">1</span><span class="g1">1</span></div>
+        <span>→ 4 分钟后全部腐烂</span>
+      </div><br>
+      <div class="lab">示例 2</div>
+      输入：<code>3 3</code><br><code>2 1 1 0 1 1 1 0 1</code> ｜ 输出：<code>-1</code><br>
+      <div class="grid-row">
+        <div class="grid" style="grid-template-columns: repeat(3, 26px);"><span class="g2">2</span><span class="g1">1</span><span class="g1">1</span><span class="g0">0</span><span class="g1">1</span><span class="g1">1</span><span class="g1">1</span><span class="g0">0</span><span class="g1">1</span></div>
+        <span>→ 左下角的橘子被空格子隔离，永远感染不到</span>
+      </div><br>
+      <div class="lab">示例 3</div>
+      输入：<code>1 2</code><br><code>0 2</code> ｜ 输出：<code>0</code><br>
+      说明：一开始就没有新鲜橘子，答案是 0 而不是 -1。
+    </div>
+
+    <h3>解题思路分析</h3>
+    <p>第 9 期迷宫问题是一个起点、求到终点的最短步数，用 DFS + 回溯也能过。本题不同：<b>一开始就有很多个「起点」（所有烂橘子同时开始感染）</b>，要求的是「所有新鲜橘子都被感染」的时间。这是典型的<b>多源 BFS</b>。</p>
+
+    <h4>核心想法：BFS 的「层」= 时间「分钟」</h4>
+    <p>回顾 BFS 的性质：<b>按层扩展，第一次到达某点时的层数就是最短距离</b>。这里把所有烂橘子<b>一开始全部入队</b>，它们都是第 0 层。第 1 层是它们感染到的新橘子（1 分钟），第 2 层是第 1 层感染到的（2 分钟）……所以 <b>BFS 走了多少层，就是过了多少分钟</b>。</p>
+    <p>三个关键动作：</p>
+    <ol>
+      <li><b>初始化</b>：遍历网格，统计新鲜橘子数 <code>fresh</code>，所有 <code>2</code> 入队；</li>
+      <li><b>按层处理</b>：每轮先记下 <code>size = len(queue)</code>，只处理这么多个（保证一轮就是一层 = 一分钟）；出队时往四个方向找 <code>1</code>，<b>标记为 2 并入队</b>（必须标记，否则下一个烂橘子会重复感染它）；</li>
+      <li><b>判断结果</b>：结束后 <code>fresh == 0</code> 返回分钟数，否则返回 <code>-1</code>。</li>
+    </ol>
+
+    <div class="tip"><b>为什么 DFS 不行？</b>DFS 是「一条路走到底」，不保证第一次到达就是最短。如果要正确必须遍历所有感染顺序取最小值，那是指数级。BFS 天然按层扩展，「最短路」类的题第一个想到它——<b>无权图最短路径 = BFS</b>，记住这个等式。</div>
+
+    <h4>用示例 1 手动模拟</h4>
+    <p>初始 <code>fresh = 6</code>，队列里只有 <code>(0,0)</code>。</p>
+    <table>
+      <tr><th>分钟</th><th>本层出队的烂橘子</th><th>新感染的橘子</th><th>fresh 剩余</th></tr>
+      <tr><td>第 1 分钟</td><td>(0,0)</td><td>(0,1), (1,0)</td><td>4</td></tr>
+      <tr><td>第 2 分钟</td><td>(0,1), (1,0)</td><td>(0,2), (1,1)</td><td>2</td></tr>
+      <tr><td>第 3 分钟</td><td>(0,2), (1,1)</td><td>(1,3)</td><td>1</td></tr>
+      <tr><td>第 4 分钟</td><td>(1,3)</td><td>(2,3)</td><td>0 ✓</td></tr>
+    </table>
+    <p>四层处理完，<code>fresh == 0</code>，返回 4。</p>
+
+    <div class="tip"><b>一个容易多算一分钟的细节：</b>第 4 分钟那一层出队的是 <code>(1,3)</code>，它感染了 <code>(2,3)</code>。但 <code>(2,3)</code> 入队后，队列里就只剩它了，下一轮它出队时四周已经没有新鲜橘子——<b>这一轮不会再感染任何人，但是我们的循环还是会 minutes++</b>。所以参考代码用「先加后减」：循环里每层 <code>minutes += 1</code>，最后返回 <code>minutes - 1</code>（JS 版本则用 <code>fresh &gt; 0 &amp;&amp; queue.length</code> 做循环条件，最后一轮不会进入）。两种写法都对，关键是想清楚「最后一次有效感染」在哪一层。</div>
+
+    <h3>参考代码</h3>
+
+    <h4>JavaScript（Node.js，ACM 输入输出模式）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">const</span> lines = [];
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) =&gt; { lines.<span class="c-fn">push</span>(line); <span class="c-key">if</span> (lines.length === <span class="c-num">2</span>) rl.<span class="c-fn">close</span>(); });
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () =&gt; {
+  <span class="c-key">const</span> [m, n] = lines[<span class="c-num">0</span>].<span class="c-fn">trim</span>().<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">map</span>(Number);
+  <span class="c-key">const</span> flat = lines[<span class="c-num">1</span>].<span class="c-fn">trim</span>().<span class="c-fn">split</span>(<span class="c-str">/\s+/</span>).<span class="c-fn">map</span>(Number);
+  <span class="c-key">const</span> grid = [];
+  <span class="c-key">for</span> (<span class="c-key">let</span> r = <span class="c-num">0</span>; r &lt; m; r++) grid.<span class="c-fn">push</span>(flat.<span class="c-fn">slice</span>(r * n, (r + <span class="c-num">1</span>) * n));
+
+  <span class="c-key">const</span> queue = [];
+  <span class="c-key">let</span> fresh = <span class="c-num">0</span>, minutes = <span class="c-num">0</span>;
+  <span class="c-key">for</span> (<span class="c-key">let</span> r = <span class="c-num">0</span>; r &lt; m; r++) {
+    <span class="c-key">for</span> (<span class="c-key">let</span> c = <span class="c-num">0</span>; c &lt; n; c++) {
+      <span class="c-key">if</span> (grid[r][c] === <span class="c-num">1</span>) fresh++;
+      <span class="c-key">else</span> <span class="c-key">if</span> (grid[r][c] === <span class="c-num">2</span>) queue.<span class="c-fn">push</span>([r, c]);  <span class="c-com">// 所有烂橘子先入队 = 多源</span>
+    }
+  }
+
+  <span class="c-key">const</span> dirs = [[<span class="c-num">1</span>, <span class="c-num">0</span>], [-<span class="c-num">1</span>, <span class="c-num">0</span>], [<span class="c-num">0</span>, <span class="c-num">1</span>], [<span class="c-num">0</span>, -<span class="c-num">1</span>]];
+  <span class="c-key">while</span> (fresh &gt; <span class="c-num">0</span> &amp;&amp; queue.length &gt; <span class="c-num">0</span>) {        <span class="c-com">// 没新鲜橘子了 / 队列空了 就停</span>
+    <span class="c-key">const</span> size = queue.length;                       <span class="c-com">// 只处理当前层</span>
+    <span class="c-key">for</span> (<span class="c-key">let</span> k = <span class="c-num">0</span>; k &lt; size; k++) {
+      <span class="c-key">const</span> [r, c] = queue.<span class="c-fn">shift</span>();
+      <span class="c-key">for</span> (<span class="c-key">const</span> [dr, dc] <span class="c-key">of</span> dirs) {
+        <span class="c-key">const</span> nr = r + dr, nc = c + dc;
+        <span class="c-key">if</span> (nr &gt;= <span class="c-num">0</span> &amp;&amp; nr &lt; m &amp;&amp; nc &gt;= <span class="c-num">0</span> &amp;&amp; nc &lt; n &amp;&amp; grid[nr][nc] === <span class="c-num">1</span>) {
+          grid[nr][nc] = <span class="c-num">2</span>;                               <span class="c-com">// 标记！防止被别的烂橘子重复感染</span>
+          fresh--;
+          queue.<span class="c-fn">push</span>([nr, nc]);
+        }
+      }
+    }
+    minutes++;                                            <span class="c-com">// 一层处理完 = 过去一分钟</span>
+  }
+  console.<span class="c-fn">log</span>(fresh === <span class="c-num">0</span> ? minutes : -<span class="c-num">1</span>);
+});</code></pre>
+
+    <h4>Python（deque 双端队列，O(m·n)）</h4>
+<pre><code><span class="c-key">import</span> sys
+<span class="c-key">from</span> collections <span class="c-key">import</span> deque                      <span class="c-com"># 第 14 期讲过：popleft 是 O(1)，list.pop(0) 是 O(n)</span>
+
+<span class="c-key">def</span> <span class="c-fn">oranges_rotting</span>(grid, m, n):
+    queue = deque()
+    fresh = <span class="c-num">0</span>
+    <span class="c-key">for</span> r <span class="c-key">in</span> <span class="c-fn">range</span>(m):
+        <span class="c-key">for</span> c <span class="c-key">in</span> <span class="c-fn">range</span>(n):
+            <span class="c-key">if</span> grid[r][c] == <span class="c-num">1</span>:
+                fresh += <span class="c-num">1</span>
+            <span class="c-key">elif</span> grid[r][c] == <span class="c-num">2</span>:
+                queue.<span class="c-fn">append</span>((r, c))             <span class="c-com"># 所有烂橘子同时入队 = 多源 BFS</span>
+
+    <span class="c-key">if</span> fresh == <span class="c-num">0</span>:                             <span class="c-com"># 没有新鲜橘子，0 分钟（不写这句下面 while 也会跳过，结果同样是 0，写出来更清楚）</span>
+        <span class="c-key">return</span> <span class="c-num">0</span>
+
+    minutes = <span class="c-num">0</span>
+    dirs = [(<span class="c-num">1</span>, <span class="c-num">0</span>), (-<span class="c-num">1</span>, <span class="c-num">0</span>), (<span class="c-num">0</span>, <span class="c-num">1</span>), (<span class="c-num">0</span>, -<span class="c-num">1</span>)]
+    <span class="c-key">while</span> queue:
+        minutes += <span class="c-num">1</span>                           <span class="c-com"># 每处理「一层」= 过去一分钟</span>
+        <span class="c-key">for</span> _ <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-fn">len</span>(queue)):                <span class="c-com"># 只处理当前层的节点（len 在进入循环前求好了）</span>
+            r, c = queue.<span class="c-fn">popleft</span>()
+            <span class="c-key">for</span> dr, dc <span class="c-key">in</span> dirs:
+                nr, nc = r + dr, c + dc
+                <span class="c-key">if</span> <span class="c-num">0</span> &lt;= nr &lt; m <span class="c-key">and</span> <span class="c-num">0</span> &lt;= nc &lt; n <span class="c-key">and</span> grid[nr][nc] == <span class="c-num">1</span>:
+                    grid[nr][nc] = <span class="c-num">2</span>                   <span class="c-com"># 标记 + 入队同时做</span>
+                    fresh -= <span class="c-num">1</span>
+                    queue.<span class="c-fn">append</span>((nr, nc))
+    <span class="c-key">return</span> minutes - <span class="c-num">1</span> <span class="c-key">if</span> fresh == <span class="c-num">0</span> <span class="c-key">else</span> -<span class="c-num">1</span>        <span class="c-com"># 最后一轮没有新感染，减回去</span>
+
+data = sys.stdin.<span class="c-fn">read</span>().<span class="c-fn">split</span>()
+m, n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>]), <span class="c-fn">int</span>(data[<span class="c-num">1</span>])
+vals = [<span class="c-fn">int</span>(x) <span class="c-key">for</span> x <span class="c-key">in</span> data[<span class="c-num">2</span>:<span class="c-num">2</span> + m * n]]
+grid = [vals[i * n:(i + <span class="c-num">1</span>) * n] <span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(m)]     <span class="c-com"># 一维转二维：切片 + 推导式</span>
+<span class="c-fn">print</span>(<span class="c-fn">oranges_rotting</span>(grid, m, n))</code></pre>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>写法</th><th>时间复杂度</th><th>空间复杂度</th><th>评价</th></tr>
+      <tr><td>多源 BFS（deque）</td><td>O(m·n)</td><td>O(m·n)</td><td>标准解法 ✅ 每个格子最多入队一次</td></tr>
+      <tr><td>JS 用数组 <code>shift()</code> 做队列</td><td>O(m·n·k)</td><td>O(m·n)</td><td><code>shift</code> 是 O(n)，本题 m·n ≤ 100 无所谓；数据量大时用<b>头指针 <code>head++</code></b> 代替 shift</td></tr>
+      <tr><td>每分钟全网格扫一遍模拟</td><td>O(m·n·T)</td><td>O(m·n)</td><td>T 是分钟数，思路直观但常数大，不推荐</td></tr>
+      <tr><td>DFS 遍历所有感染顺序</td><td>指数级</td><td>O(m·n)</td><td>不可行 ❌</td></tr>
+    </table>
+
+    <div class="warn"><b>易错点：</b>① <b>忘记「多源」</b>——只把第一个烂橘子入队，结果会偏大；② 出队后找到新鲜橘子<b>必须立刻标记为 2</b>，否则同一层的两个烂橘子都会把它入队，<code>fresh</code> 会减成负数；③ 没有新鲜橘子时返回 <code>0</code> 而不是 <code>-1</code>；④ 只有新鲜橘子没有烂橘子（如 <code>[[1]]</code>）返回 <code>-1</code>；⑤ Python 版「先加后减」和 JS 版「循环条件」两种写法别混用，否则会差一分钟；⑥ 链式比较 <code>0 &lt;= nr &lt; m</code> 是 Python 特有的，JS 要写 <code>nr &gt;= 0 &amp;&amp; nr &lt; m</code>。</div>
+
+    <div class="tip"><b>举一反三：</b>多源 BFS 的套路完全一致：先把「所有源点」入队，再按层扩展。同款题：LeetCode 1162 地图分析（离海最远的陆地，源点是所有海洋）、LC 542 01 矩阵（每个 1 到最近 0 的距离，源点是所有 0）、LC 1091 最短路径（障碍网格中从左上到右下，单源 BFS 也适用）。下期继续 BFS 专题。</div>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：装饰器入门——@ 后面到底发生了什么</div>
+    <div class="sub">进阶第 2 弹 ｜ 对照 JS 的高阶函数 / 中间件 / 装饰器模式 ｜ 读懂 @dataclass、@property、@app.route 的前置知识</div>
+
+    <h3>概念说明（与 JS/TS 对照）</h3>
+    <p>上期用了 <code>@dataclass</code>、<code>@classmethod</code>，它们就是<b>装饰器</b>。别被名字唬住——装饰器的本质是：<b>接收一个函数，返回一个新函数的函数</b>。这个你在 JS 里早就会了：</p>
+<pre><code><span class="c-com">// JS：高阶函数包一层，给原函数加日志</span>
+<span class="c-key">function</span> <span class="c-fn">timer</span>(fn) {
+  <span class="c-key">return</span> <span class="c-key">function</span> (...args) {
+    console.<span class="c-fn">time</span>(<span class="c-str">'start'</span>);
+    <span class="c-key">const</span> result = fn(...args);
+    console.<span class="c-fn">timeEnd</span>(<span class="c-str">'start'</span>);
+    <span class="c-key">return</span> result;
+  };
+}
+<span class="c-key">const</span> slowSum = <span class="c-fn">timer</span>((n) =&gt; { <span class="c-key">/* ... */</span> });</code></pre>
+    <p>Python 只是把这个「包一层」的动作做成了一种<b>语法糖</b>：<code>@timer</code> 写在函数上面，等价于 <code>slow_sum = timer(slow_sum)</code>。所以：</p>
+    <table>
+      <tr><th>概念</th><th>JS / TS</th><th>Python</th></tr>
+      <tr><td>装饰器本质</td><td>高阶函数 <code>fn => newFn</code></td><td>完全一样，<code>def timer(func): return wrapper</code></td></tr>
+      <tr><td>应用装饰器</td><td><code>const g = timer(f)</code> 手动调用</td><td><code>@timer</code> 自动调用（语法糖）</td></tr>
+      <tr><td>透传所有参数</td><td><code>(...args) =&gt; fn(...args)</code></td><td><code>*args, **kwargs</code>（第 8 期讲过）</td></tr>
+      <tr><td>带参数的装饰器</td><td><code>repeat(3)(fn)</code> 柯里化两层</td><td><code>@repeat(3)</code> 也是三层函数嵌套</td></tr>
+      <tr><td>保住原函数名</td><td>JS 里不需要（闭包返回新函数，名字本来就可以随便起）</td><td><code>@functools.wraps(func)</code>，不写名字会变成 <code>wrapper</code></td></tr>
+      <tr><td>常见实例</td><td>Express 中间件、<code>mobx autorun</code>、NestJS <code>@Injectable()</code></td><td><code>@property</code>、<code>@lru_cache</code>、<code>@dataclass</code>、Flask <code>@app.route</code></td></tr>
+    </table>
+
+    <div class="tip"><b>一句话记住：</b><code>@xxx</code> 下面的函数会被拿出来，当作参数传给 <code>xxx</code>，<code>xxx</code> 的返回值再赋回给原来的函数名。<b>装饰器执行发生在「定义时」，不是「调用时」</b>——模块一被 import，所有 <code>@</code> 就已经跑完了。</div>
+
+    <h4>关键点 1：最简装饰器——函数包函数</h4>
+<pre><code><span class="c-key">import</span> time
+<span class="c-key">import</span> functools
+
+
+<span class="c-key">def</span> <span class="c-fn">timer</span>(func):                                   <span class="c-com"># 装饰器：接收函数</span>
+    <span class="c-key">@functools.wraps</span>(func)                            <span class="c-com"># 把原函数的 __name__/__doc__ 复制过来</span>
+    <span class="c-key">def</span> <span class="c-fn">wrapper</span>(*args, **kwargs):                    <span class="c-com"># 新函数：透传所有参数</span>
+        start = time.<span class="c-fn">perf_counter</span>()
+        result = <span class="c-fn">func</span>(*args, **kwargs)                    <span class="c-com"># 调用原函数</span>
+        cost = (time.<span class="c-fn">perf_counter</span>() - start) * <span class="c-num">1000</span>
+        <span class="c-fn">print</span>(<span class="c-str">f'[timer] {func.__name__} 耗时 {cost:.3f}ms'</span>)
+        <span class="c-key">return</span> result                                <span class="c-com"># 别忘了把返回值交出去</span>
+    <span class="c-key">return</span> wrapper                                   <span class="c-com"># 返回新函数</span>
+
+
+<span class="c-key">@timer</span>                                             <span class="c-com"># 等价于 slow_sum = timer(slow_sum)</span>
+<span class="c-key">def</span> <span class="c-fn">slow_sum</span>(n):
+    <span class="c-str">"""求 1..n 的和"""</span>
+    time.<span class="c-fn">sleep</span>(<span class="c-num">0.01</span>)
+    <span class="c-key">return</span> <span class="c-fn">sum</span>(<span class="c-fn">range</span>(n + <span class="c-num">1</span>))
+
+
+<span class="c-fn">print</span>(<span class="c-fn">slow_sum</span>(<span class="c-num">100</span>))                               <span class="c-com"># [timer] slow_sum 耗时 10.455ms → 5050</span>
+<span class="c-fn">print</span>(slow_sum.__name__, <span class="c-str">'|'</span>, slow_sum.__doc__)          <span class="c-com"># slow_sum | 求 1..n 的和</span></code></pre>
+    <p>结构就是三层：<b>外层接 func → 中层定义 wrapper → 返回 wrapper</b>。调用 <code>slow_sum(100)</code> 时，实际跑的是 <code>wrapper(100)</code>，wrapper 里再调真正的 <code>func</code>。</p>
+
+    <div class="warn"><b>不加 <code>@functools.wraps(func)</code> 会怎样？</b><code>slow_sum.__name__</code> 会变成 <code>'wrapper'</code>，文档字符串也会丢。更要命的是调试时报错栈里全是 <code>wrapper</code>，分不清是谁——<b>写装饰器必加 wraps</b>，当成肌肉记忆。实测对比：</div>
+<pre><code><span class="c-key">def</span> <span class="c-fn">naive_deco</span>(func):
+    <span class="c-key">def</span> <span class="c-fn">wrapper</span>(*args, **kwargs):          <span class="c-com"># 没加 wraps</span>
+        <span class="c-key">return</span> <span class="c-fn">func</span>(*args, **kwargs)
+    <span class="c-key">return</span> wrapper
+
+<span class="c-key">@naive_deco</span>
+<span class="c-key">def</span> <span class="c-fn">greet</span>(name):
+    <span class="c-key">return</span> <span class="c-str">f'hi {name}'</span>
+
+<span class="c-fn">print</span>(greet.__name__)                     <span class="c-com"># wrapper   ← 名字被偷了</span></code></pre>
+
+    <h4>关键点 2：带参数的装饰器——三层嵌套</h4>
+    <p><code>@repeat(times=3)</code> 这种「装饰器后面带括号」的写法，其实分两步：<code>repeat(times=3)</code> 先被调用返回一个<b>真正的装饰器</b>，再用它去装饰函数。所以要多套一层：</p>
+<pre><code><span class="c-key">def</span> <span class="c-fn">repeat</span>(times):                                   <span class="c-com"># 第 1 层：接收参数，返回装饰器</span>
+    <span class="c-key">def</span> <span class="c-fn">decorator</span>(func):                          <span class="c-com"># 第 2 层：标准装饰器</span>
+        <span class="c-key">@functools.wraps</span>(func)
+        <span class="c-key">def</span> <span class="c-fn">wrapper</span>(*args, **kwargs):                <span class="c-com"># 第 3 层：实际干活的</span>
+            results = []
+            <span class="c-key">for</span> _ <span class="c-key">in</span> <span class="c-fn">range</span>(times):
+                results.<span class="c-fn">append</span>(<span class="c-fn">func</span>(*args, **kwargs))
+            <span class="c-key">return</span> results
+        <span class="c-key">return</span> wrapper
+    <span class="c-key">return</span> decorator
+
+
+<span class="c-key">@repeat</span>(times=<span class="c-num">3</span>)                                     <span class="c-com"># 等价于 roll = repeat(times=3)(roll)</span>
+<span class="c-key">def</span> <span class="c-fn">roll</span>():
+    <span class="c-key">import</span> random
+    <span class="c-key">return</span> random.<span class="c-fn">randint</span>(<span class="c-num">1</span>, <span class="c-num">6</span>)
+
+
+<span class="c-fn">print</span>(<span class="c-fn">roll</span>())                                     <span class="c-com"># 例如 [1, 1, 1]（每次随机）</span></code></pre>
+    <p>对照 JS：<code>const repeat = times => fn => () =&gt; Array.from({length: times}, () =&gt; fn())</code>——完全一样的柯里化，只是 JS 用箭头函数一行写完，Python 用三个 <code>def</code>。<b>记忆口诀：看到 <code>@xxx(...)</code> 有括号，就多一层。</b></p>
+
+    <h4>关键点 3：标准库里到处是装饰器</h4>
+    <p>你不需要天天自己写装饰器，但一定要<b>认得</b>它们。三个最常见：</p>
+<pre><code><span class="c-key">@functools.lru_cache</span>(maxsize=<span class="c-key">None</span>)                     <span class="c-com"># 自动缓存返回值：fib(30) 从 166 万次递归变成 61 次</span>
+<span class="c-key">def</span> <span class="c-fn">fib</span>(n):
+    <span class="c-key">return</span> n <span class="c-key">if</span> n &lt; <span class="c-num">2</span> <span class="c-key">else</span> <span class="c-fn">fib</span>(n - <span class="c-num">1</span>) + <span class="c-fn">fib</span>(n - <span class="c-num">2</span>)
+
+
+<span class="c-key">start</span> = time.<span class="c-fn">perf_counter</span>()
+<span class="c-fn">print</span>(<span class="c-fn">fib</span>(<span class="c-num">30</span>), <span class="c-str">f'{(time.perf_counter() - start) * 1000:.2f}ms'</span>)   <span class="c-com"># 832040 0.03ms</span>
+
+
+<span class="c-key">class</span> <span class="c-fn">Circle</span>:
+    <span class="c-key">def</span> <span class="c-fn">__init__</span>(self, r):
+        self._r = r                              <span class="c-com"># 约定：单下划线 = 内部变量</span>
+
+    <span class="c-key">@property</span>                                     <span class="c-com"># 把方法变成「只读属性」：c.area 不用加括号</span>
+    <span class="c-key">def</span> <span class="c-fn">area</span>(self):
+        <span class="c-key">return</span> <span class="c-num">3.14159</span> * self._r ** <span class="c-num">2</span>
+
+    <span class="c-key">@property</span>
+    <span class="c-key">def</span> <span class="c-fn">r</span>(self):                                 <span class="c-com"># getter</span>
+        <span class="c-key">return</span> self._r
+
+    <span class="c-key">@r.setter</span>                                     <span class="c-com"># setter：c.r = 2 会走到这里做校验</span>
+    <span class="c-key">def</span> <span class="c-fn">r</span>(self, value):
+        <span class="c-key">if</span> value &lt;= <span class="c-num">0</span>:
+            <span class="c-key">raise</span> <span class="c-fn">ValueError</span>(<span class="c-str">'半径必须为正'</span>)
+        self._r = value
+
+
+c = <span class="c-fn">Circle</span>(<span class="c-num">1</span>)
+<span class="c-fn">print</span>(<span class="c-fn">round</span>(c.area, <span class="c-num">2</span>))                              <span class="c-com"># 3.14</span>
+c.r = <span class="c-num">2</span>
+<span class="c-fn">print</span>(c.r, <span class="c-fn">round</span>(c.area, <span class="c-num">2</span>))                         <span class="c-com"># 2 12.57</span>
+<span class="c-key">try</span>:
+    c.r = -<span class="c-num">1</span>
+<span class="c-key">except</span> <span class="c-fn">ValueError</span> <span class="c-key">as</span> e:
+    <span class="c-fn">print</span>(<span class="c-str">'caught:'</span>, e)                                <span class="c-com"># caught: 半径必须为正</span></code></pre>
+    <ul>
+      <li><code>@lru_cache</code>：带参数的装饰器（有括号），记忆化神器——写递归时加一行就解决重复计算，和 JS 里手写 <code>memo = new Map()</code> 一个意思；</li>
+      <li><code>@property</code>：JS 里用 <code>get area() {}</code> 和 <code>set r(v) {}</code> 实现的东西，Python 用装饰器实现。<b>区别是 Python 没有「getter 里的 this 是属性还是字段」的烦恼</b>，内部字段用 <code>_r</code>、对外暴露 <code>r</code>，分工明确；</li>
+      <li><code>@dataclass</code>、<code>@classmethod</code>、<code>@staticmethod</code>：上期讲过，现在你应该能看出它们全是装饰器了。</li>
+    </ul>
+
+    <h4>关键点 4：多个装饰器叠着用</h4>
+<pre><code><span class="c-key">def</span> <span class="c-fn">bold</span>(func):
+    <span class="c-key">@functools.wraps</span>(func)
+    <span class="c-key">def</span> <span class="c-fn">wrapper</span>(*args, **kwargs):
+        <span class="c-key">return</span> <span class="c-str">'&lt;b&gt;'</span> + <span class="c-fn">func</span>(*args, **kwargs) + <span class="c-str">'&lt;/b&gt;'</span>
+    <span class="c-key">return</span> wrapper
+
+<span class="c-key">def</span> <span class="c-fn">italic</span>(func):
+    <span class="c-key">@functools.wraps</span>(func)
+    <span class="c-key">def</span> <span class="c-fn">wrapper</span>(*args, **kwargs):
+        <span class="c-key">return</span> <span class="c-str">'&lt;i&gt;'</span> + <span class="c-fn">func</span>(*args, **kwargs) + <span class="c-str">'&lt;/i&gt;'</span>
+    <span class="c-key">return</span> wrapper
+
+
+<span class="c-key">@bold</span>
+<span class="c-key">@italic</span>
+<span class="c-key">def</span> <span class="c-fn">title</span>():
+    <span class="c-key">return</span> <span class="c-str">'hello'</span>
+
+
+<span class="c-fn">print</span>(<span class="c-fn">title</span>())                                     <span class="c-com"># &lt;b&gt;&lt;i&gt;hello&lt;/i&gt;&lt;/b&gt;</span></code></pre>
+    <p>规则：<b>离函数近的先装饰</b>（<code>italic</code> 先包），<b>调用时外层的先执行</b>（<code>bold</code> 的 wrapper 先跑）。等价于 <code>title = bold(italic(title))</code>——和 Express 中间件 <code>app.use(cors()); app.use(auth()); app.use(handler)</code> 的「洋葱模型」一模一样。</p>
+
+    <h3>可运行示例：给接口调用加自动重试</h3>
+    <p>写脚本调第三方 API 最常见的需求：<b>网络抖一下就失败，能不能自动重试几次？</b>用装饰器做，业务函数一行不改。</p>
+<pre><code><span class="c-key">import</span> time
+<span class="c-key">import</span> functools
+<span class="c-key">import</span> random
+
+
+<span class="c-key">def</span> <span class="c-fn">retry</span>(max_retries=<span class="c-num">3</span>, delay=<span class="c-num">0.1</span>):                      <span class="c-com"># 带参数的装饰器</span>
+    <span class="c-key">def</span> <span class="c-fn">decorator</span>(func):
+        <span class="c-key">@functools.wraps</span>(func)
+        <span class="c-key">def</span> <span class="c-fn">wrapper</span>(*args, **kwargs):
+            last_err = <span class="c-key">None</span>
+            <span class="c-key">for</span> attempt <span class="c-key">in</span> <span class="c-fn">range</span>(<span class="c-num">1</span>, max_retries + <span class="c-num">1</span>):
+                <span class="c-key">try</span>:
+                    <span class="c-key">return</span> <span class="c-fn">func</span>(*args, **kwargs)          <span class="c-com"># 成功就直接返回</span>
+                <span class="c-key">except</span> <span class="c-fn">Exception</span> <span class="c-key">as</span> e:                      <span class="c-com"># 网络类脚本通常只捕 (Timeout, ConnectionError)</span>
+                    last_err = e
+                    <span class="c-fn">print</span>(<span class="c-str">f'[retry] 第 {attempt} 次失败: {e}'</span>)
+                    <span class="c-key">if</span> attempt &lt; max_retries:
+                        time.<span class="c-fn">sleep</span>(delay)                        <span class="c-com"># 最后一次失败就不用等了</span>
+            <span class="c-key">raise</span> <span class="c-fn">RuntimeError</span>(<span class="c-str">f'重试 {max_retries} 次仍失败'</span>) <span class="c-key">from</span> last_err   <span class="c-com"># from 保留原始异常链</span>
+        <span class="c-key">return</span> wrapper
+    <span class="c-key">return</span> decorator
+
+
+random.<span class="c-fn">seed</span>(<span class="c-num">42</span>)                                      <span class="c-com"># 固定随机种子，方便复现</span>
+
+
+<span class="c-key">@retry</span>(max_retries=<span class="c-num">4</span>, delay=<span class="c-num">0.01</span>)
+<span class="c-key">def</span> <span class="c-fn">fetch_price</span>(symbol):
+    <span class="c-key">if</span> random.<span class="c-fn">random</span>() &lt; <span class="c-num">0.6</span>:                            <span class="c-com"># 模拟 60% 概率超时</span>
+        <span class="c-key">raise</span> <span class="c-fn">ConnectionError</span>(<span class="c-str">f'{symbol} 超时'</span>)
+    <span class="c-key">return</span> {<span class="c-str">'symbol'</span>: symbol, <span class="c-str">'price'</span>: <span class="c-fn">round</span>(random.<span class="c-fn">uniform</span>(<span class="c-num">1.0</span>, <span class="c-num">2.0</span>), <span class="c-num">4</span>)}
+
+
+<span class="c-fn">print</span>(<span class="c-fn">fetch_price</span>(<span class="c-str">'EURUSD'</span>))
+<span class="c-fn">print</span>(<span class="c-fn">fetch_price</span>(<span class="c-str">'GBPUSD'</span>))
+
+random.<span class="c-fn">seed</span>(<span class="c-num">1</span>)                                       <span class="c-com"># 让接下来必然连续失败</span>
+
+
+<span class="c-key">@retry</span>(max_retries=<span class="c-num">2</span>, delay=<span class="c-num">0.01</span>)
+<span class="c-key">def</span> <span class="c-fn">always_fail</span>():
+    <span class="c-key">raise</span> <span class="c-fn">ConnectionError</span>(<span class="c-str">'服务挂了'</span>)
+
+
+<span class="c-key">try</span>:
+    <span class="c-fn">always_fail</span>()
+<span class="c-key">except</span> <span class="c-fn">RuntimeError</span> <span class="c-key">as</span> e:
+    <span class="c-fn">print</span>(<span class="c-str">'caught:'</span>, e)
+    <span class="c-fn">print</span>(<span class="c-str">'原因:'</span>, e.__cause__)                        <span class="c-com"># raise ... from 保留原始异常</span></code></pre>
+    <p>运行结果：</p>
+<pre><code>{'symbol': 'EURUSD', 'price': 1.025}
+[retry] 第 1 次失败: GBPUSD 超时
+[retry] 第 2 次失败: GBPUSD 超时
+{'symbol': 'GBPUSD', 'price': 1.6767}
+[retry] 第 1 次失败: 服务挂了
+[retry] 第 2 次失败: 服务挂了
+caught: 重试 2 次仍失败
+原因: 服务挂了</code></pre>
+    <p>几个细节：① <code>random.seed(42)</code> 是为了演示可复现，真实脚本不要写；② <code>raise ... from last_err</code> 会把原始异常挂到 <code>e.__cause__</code> 上，报错时打印 <strong>The above exception was the direct cause of...</strong> 链——比 JS 的 <code>new Error('...', { cause })</code> 还早；③ 对照 JS：你之前要给 fetch 加重试得用 <code>async-retry</code> / <code>axios-retry</code> 这类库，Python 这边 20 行装饰器就搞定了，而且<b>对同步/异步函数都通用</b>（异步版把 <code>func()</code> 换成 <code>await func()</code>、wrapper 加 <code>async</code> 即可）。</p>
+
+    <h3>动手小练习</h3>
+    <p>写一个带参数的装饰器 <code>@validate(schema)</code>（文件名 <code>validate.py</code>），要求：</p>
+    <ol>
+      <li><code>schema</code> 是一个 dict，<b>key 是参数名，value 是类型</b>，例如 <code>{'name': str, 'age': int}</code>；</li>
+      <li>装饰后的函数被调用时，检查<b>关键字参数</b>（<code>**kwargs</code>）：<b>缺少必填参数</b>或<b>类型不对</b>就 <code>raise TypeError</code>，信息格式自定（如 <code>"age 必须是 int，收到 str"</code>）；</li>
+      <li>校验通过就调用原函数并返回结果；</li>
+      <li>用 <code>functools.wraps</code> 保住函数名。</li>
+    </ol>
+    <p>测试代码：</p>
+<pre><code><span class="c-key">@validate</span>({<span class="c-str">'name'</span>: <span class="c-fn">str</span>, <span class="c-str">'age'</span>: <span class="c-fn">int</span>})
+<span class="c-key">def</span> <span class="c-fn">create_user</span>(**kwargs):
+    <span class="c-key">return</span> <span class="c-str">f"创建用户 {kwargs['name']}，{kwargs['age']} 岁"</span>
+
+<span class="c-fn">print</span>(<span class="c-fn">create_user</span>(name=<span class="c-str">'lychee'</span>, age=<span class="c-num">25</span>))
+<span class="c-key">try</span>:
+    <span class="c-fn">create_user</span>(name=<span class="c-str">'lychee'</span>)
+<span class="c-key">except</span> <span class="c-fn">TypeError</span> <span class="c-key">as</span> e:
+    <span class="c-fn">print</span>(e)
+<span class="c-key">try</span>:
+    <span class="c-fn">create_user</span>(name=<span class="c-str">'lychee'</span>, age=<span class="c-str">'25'</span>)
+<span class="c-key">except</span> <span class="c-fn">TypeError</span> <span class="c-key">as</span> e:
+    <span class="c-fn">print</span>(e)</code></pre>
+    <p>提示：三层嵌套；类型检查用 <code>isinstance(value, 类型)</code>（注意 <code>bool</code> 是 <code>int</code> 的子类，<code>isinstance(True, int)</code> 是 True，这里不用管这个坑）；遍历 schema 用 <code>for key, typ in schema.items()</code>。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看）</b>
+<pre><code><span class="c-key">import</span> functools
+
+
+<span class="c-key">def</span> <span class="c-fn">validate</span>(schema):                                  <span class="c-com"># 第 1 层：接参数</span>
+    <span class="c-key">def</span> <span class="c-fn">decorator</span>(func):                             <span class="c-com"># 第 2 层：标准装饰器</span>
+        <span class="c-key">@functools.wraps</span>(func)
+        <span class="c-key">def</span> <span class="c-fn">wrapper</span>(*args, **kwargs):
+            <span class="c-key">for</span> key, typ <span class="c-key">in</span> schema.<span class="c-fn">items</span>():
+                <span class="c-key">if</span> key <span class="c-key">not</span> <span class="c-key">in</span> kwargs:
+                    <span class="c-key">raise</span> <span class="c-fn">TypeError</span>(<span class="c-str">f'缺少必填参数 {key}'</span>)
+                <span class="c-key">if</span> <span class="c-key">not</span> <span class="c-fn">isinstance</span>(kwargs[key], typ):
+                    got = <span class="c-fn">type</span>(kwargs[key]).__name__     <span class="c-com"># type(x).__name__ 拿到类型的名字</span>
+                    <span class="c-key">raise</span> <span class="c-fn">TypeError</span>(<span class="c-str">f'{key} 必须是 {typ.__name__}，收到 {got}'</span>)
+            <span class="c-key">return</span> <span class="c-fn">func</span>(*args, **kwargs)
+        <span class="c-key">return</span> wrapper
+    <span class="c-key">return</span> decorator
+
+
+<span class="c-key">@validate</span>({<span class="c-str">'name'</span>: <span class="c-fn">str</span>, <span class="c-str">'age'</span>: <span class="c-fn">int</span>})
+<span class="c-key">def</span> <span class="c-fn">create_user</span>(**kwargs):
+    <span class="c-key">return</span> <span class="c-str">f"创建用户 {kwargs['name']}，{kwargs['age']} 岁"</span>
+
+
+<span class="c-fn">print</span>(<span class="c-fn">create_user</span>(name=<span class="c-str">'lychee'</span>, age=<span class="c-num">25</span>))          <span class="c-com"># 创建用户 lychee，25 岁</span>
+<span class="c-fn">print</span>(create_user.__name__)                                <span class="c-com"># create_user   ← wraps 保住了名字</span>
+<span class="c-key">try</span>:
+    <span class="c-fn">create_user</span>(name=<span class="c-str">'lychee'</span>)
+<span class="c-key">except</span> <span class="c-fn">TypeError</span> <span class="c-key">as</span> e:
+    <span class="c-fn">print</span>(e)                                               <span class="c-com"># 缺少必填参数 age</span>
+<span class="c-key">try</span>:
+    <span class="c-fn">create_user</span>(name=<span class="c-str">'lychee'</span>, age=<span class="c-str">'25'</span>)
+<span class="c-key">except</span> <span class="c-fn">TypeError</span> <span class="c-key">as</span> e:
+    <span class="c-fn">print</span>(e)                                               <span class="c-com"># age 必须是 int，收到 str</span></code></pre>
+      <p>运行结果：</p>
+<pre><code>创建用户 lychee，25 岁
+create_user
+缺少必填参数 age
+age 必须是 int，收到 str</code></pre>
+      <p>这个练习的几个要点：① <b>三层嵌套缺一不可</b>——少一层，<code>@validate({...})</code> 的括号就对不上；② <code>type(x).__name__</code> 是拿类型名字的常用手法（对照 JS 的 <code>typeof x</code>，但 Python 能拿到具体类型而不是只有 <code>'object'</code>）；③ 装饰器里<b>只校验、不改返回值</b>，<code>return func(*args, **kwargs)</code> 原样透传——这就是「横切关注点」：校验逻辑和业务逻辑彻底分开，改规则不用碰业务函数。你在 TS 里用 <code>zod</code> 做的 <code>z.object({...}).parse(data)</code>，在 Python 里没有运行时类型，就得靠这种装饰器（或 <code>pydantic</code> 库）来做。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+      <li>本期题目直达：<b>LeetCode 994 腐烂的橘子</b>（可在 LeetCode 搜索验证；做完可以顺手做 LC 542 01 矩阵，体会「多源 BFS」换个源点而已）</li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 17 期 · 每天 15 分钟，积水成渊 ｜ 上一期：跳跃游戏 II（贪心分层边界）· 面向对象基础（class / 继承 / dataclass）</div>
+</div>
+</body>
+</html>
