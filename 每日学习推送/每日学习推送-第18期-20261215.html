@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日学习推送 · 第 18 期 · 2026-12-15</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #24292f; line-height: 1.75; padding: 24px 12px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff;
+    border-radius: 12px; padding: 28px 32px; margin-bottom: 20px;
+  }
+  .header .tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 999px; padding: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+  .header h1 { font-size: 24px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: .92; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px;
+    border: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  }
+  .part-title { font-size: 19px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .part-title .num {
+    background: #2563eb; color: #fff; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex: none;
+  }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: #1f2937; border-left: 4px solid #2563eb; padding-left: 10px; }
+  h4 { font-size: 14.5px; margin: 14px 0 6px; color: #374151; }
+  p { margin: 8px 0; font-size: 14.5px; }
+  ul, ol { margin: 8px 0 8px 22px; font-size: 14.5px; }
+  li { margin: 4px 0; }
+  pre {
+    background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "JetBrains Mono", Consolas, "Courier New", monospace; margin: 10px 0;
+  }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13.5px; background: #f3f4f6; border-radius: 4px; padding: 1px 5px; }
+  pre code { background: none; padding: 0; }
+  .c-key { color: #cf222e; } .c-str { color: #0a3069; } .c-com { color: #6e7781; } .c-num { color: #0550ae; } .c-fn { color: #8250df; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #e5e7eb; padding: 7px 12px; text-align: left; }
+  th { background: #f3f4f6; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; margin-left: 8px; vertical-align: 2px; }
+  .badge-mid { background: #dbeafe; color: #1e40af; }
+  .tip {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .tip b { color: #1d4ed8; }
+  .warn {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .warn b { color: #b45309; }
+  .io {
+    background: #fafaf9; border: 1px dashed #d6d3d1; border-radius: 8px; padding: 12px 16px;
+    font-size: 13.5px; margin: 10px 0;
+  }
+  .io .lab { font-weight: 700; color: #57534e; font-size: 12.5px; }
+  .footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 12px 0 4px; }
+  .answer { border-top: 1px dashed #d1d5db; margin-top: 16px; padding-top: 12px; }
+  .grid { display: inline-grid; gap: 3px; margin: 6px 0; vertical-align: middle; }
+  .grid span { width: 30px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 12.5px; font-family: Consolas, monospace; font-weight: 600; }
+  .g0 { background: #f3f4f6; color: #9ca3af; }
+  .g1 { background: #dcfce7; color: #166534; }
+  .g2 { background: #dbeafe; color: #1e40af; }
+  .g-src { background: #fee2e2; color: #991b1b; }
+  .grid-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <span class="tag">第 18 期 · 2026-12-15</span>
+    <h1>每日学习推送</h1>
+    <p>华为 OD 机考前端笔试题 × Python 知识点 ｜ 今日主题：01 矩阵（多源 BFS 巩固）· 虚拟环境与 pip</p>
+  </div>
+
+  <!-- ==================== 第一部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">1</span>华为 OD 高频题：01 矩阵 <span class="badge badge-mid">⭐⭐⭐ 中等</span></div>
+    <div class="sub">类型：BFS / 矩阵 ｜ LeetCode 542 同款，OD 高频；承接第 17 期「腐烂的橘子」，本期把多源 BFS 的思路反过来用：从所有 0 出发，求每个格子到最近 0 的距离</div>
+
+    <h3>题目描述</h3>
+    <p>给定一个 <code>m × n</code> 的矩阵 <code>mat</code>，元素只可能是 <code>0</code> 或 <code>1</code>。请返回一个<b>同样大小</b>的矩阵 <code>dist</code>，其中 <code>dist[i][j]</code> 表示格子 <code>(i, j)</code> 到<b>最近的 0</b> 的距离（距离 = 上下左右相邻走一步算 1，即曼哈顿距离）。</p>
+    <ul>
+      <li>如果格子本身就是 0，距离就是 <code>0</code>；</li>
+      <li>数据保证矩阵中至少有一个 0。</li>
+    </ul>
+
+    <div class="io">
+      <div class="lab">输入描述</div>
+      第一行两个整数 <code>m n</code>（1 ≤ m, n ≤ 100），接下来 <code>m</code> 行，每行 <code>n</code> 个整数（0 或 1），空格分隔。<br><br>
+      <div class="lab">输出描述</div>
+      <code>m</code> 行，每行 <code>n</code> 个整数：每个格子到最近 0 的距离，空格分隔。
+    </div>
+
+    <h4>输入输出示例</h4>
+    <div class="io">
+      <div class="lab">示例 1</div>
+      输入：<code>3 3</code><br><code>0 0 0</code><br><code>0 1 0</code><br><code>0 0 0</code> ｜ 输出：<br><code>0 0 0</code><br><code>0 1 0</code><br><code>0 0 0</code><br>
+      <div class="grid-row">
+        <div class="grid" style="grid-template-columns: repeat(3, 30px);"><span class="g-src">0</span><span class="g-src">0</span><span class="g-src">0</span><span class="g-src">0</span><span class="g1">1</span><span class="g-src">0</span><span class="g-src">0</span><span class="g-src">0</span><span class="g-src">0</span></div>
+        <span>→ 中间的 1 四周全是 0，距离为 1</span>
+      </div><br>
+      <div class="lab">示例 2</div>
+      输入：<code>3 3</code><br><code>0 0 0</code><br><code>0 1 1</code><br><code>0 1 1</code> ｜ 输出：<br><code>0 0 0</code><br><code>0 1 1</code><br><code>0 1 2</code>
+      <div class="grid-row">
+        <div class="grid" style="grid-template-columns: repeat(3, 30px);"><span class="g-src">0</span><span class="g-src">0</span><span class="g-src">0</span><span class="g-src">0</span><span class="g1">1</span><span class="g1">1</span><span class="g-src">0</span><span class="g1">1</span><span class="g2">1</span></div>
+        <span>→ 右下角到最近 0 需要走 2 步（向左或向上都行）</span>
+      </div>
+    </div>
+
+    <h3>解题思路</h3>
+    <h4>① 为什么不能对每个 1 单独做一次 BFS</h4>
+    <p>最朴素的想法：遍历每个为 1 的格子，从它出发 BFS 找最近的 0。单个 BFS 是 O(mn)，<code>k</code> 个 1 就是 O(k·mn)，最坏全是 1 时退化为 <b>O((mn)²)</b>，n=100 时约 10⁸ 次操作，会超时。问题在于大量格子重复搜索了同一片区域。</p>
+    <h4>② 反向思考：让 0 作为「源头」向外扩散</h4>
+    <p>第 17 期腐烂的橘子的关键技巧是<b>把所有烂橘子先入队</b>，多源同时扩散，扩散到哪一格，那一格拿到的就是「最近源头」的步数。本题一模一样：</p>
+    <ol>
+      <li>第一遍扫描，把<b>所有 0</b> 的坐标入队，<code>dist</code> 对应位置设为 0；1 的位置初始化为 -1（表示「尚未被任何 0 扩散到」，兼作 visited 标记）；</li>
+      <li>队列非空时取队头，向四个方向扩散：只有目标是「未访问的 1」（dist 为 -1）才更新 <code>dist[nr][nc] = dist[r][c] + 1</code> 并入队；</li>
+      <li>由于 BFS 按层推进，<b>每个格子第一次被访问到时的层数，就是它到最近 0 的距离</b>，之后再被别的 0 触达可以直接忽略（因为一定不会更近）。</li>
+    </ol>
+    <p>这样每个格子只入队一次，整体 <b>O(mn)</b>。</p>
+    <div class="tip"><b>和「腐烂的橘子」对照一下：</b>橘子是「1 是目标、2 是源，求多久全部感染」；本题是「1 是目标、0 是源，求每个目标到最近源的距离」。源是谁、目标是谁换了，但骨架完全一样：<b>所有源先入队 → 按层 BFS → 只访问未访问过的格子</b>。另外本题不需要分层计数（不需要 len(queue) 控层），因为距离直接存在 dist 里一层层累加。</div>
+    <h4>③ 入队时机：为什么用 dist == -1 而不用「出队时标记」</h4>
+    <p>BFS 一个经典坑：<b>标记要在入队时做，不要等出队</b>。如果出队时才标记，同一个格子可能被两个相邻的源同时推进队列两次，造成重复计算（橘子那题同样如此，只是那题标记和赋值合并成了「改成 2」）。本题入队时直接写 dist，天然完成标记。</p>
+    <h3>参考代码</h3>
+    <h4>JavaScript（Node.js，ACM 模式，需自行处理输入输出）</h4>
+<pre><code><span class="c-key">const</span> readline = <span class="c-fn">require</span>(<span class="c-str">'readline'</span>);
+<span class="c-key">const</span> rl = readline.<span class="c-fn">createInterface</span>({ input: process.stdin });
+<span class="c-key">const</span> lines = [];
+rl.<span class="c-fn">on</span>(<span class="c-str">'line'</span>, (line) =&gt; lines.<span class="c-fn">push</span>(line.<span class="c-fn">trim</span>()));
+rl.<span class="c-fn">on</span>(<span class="c-str">'close'</span>, () =&gt; {
+  <span class="c-key">const</span> [m, n] = lines[<span class="c-num">0</span>].<span class="c-fn">split</span>(<span class="c-str">' '</span>).<span class="c-fn">map</span>(Number);
+  <span class="c-key">const</span> mat = [];
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">0</span>; i &lt; m; i++) mat.<span class="c-fn">push</span>(lines[i + <span class="c-num">1</span>].<span class="c-fn">split</span>(<span class="c-str">' '</span>).<span class="c-fn">map</span>(Number));
+
+  <span class="c-key">const</span> dist = Array.<span class="c-fn">from</span>({ length: m }, () =&gt; <span class="c-key">new</span> <span class="c-fn">Array</span>(n).<span class="c-fn">fill</span>(-<span class="c-num">1</span>));
+  <span class="c-key">const</span> queue = [];                                  <span class="c-com">// 用数组模拟队列，head 指针代替 shift()（shift 是 O(n)）</span>
+  <span class="c-key">for</span> (<span class="c-key">let</span> i = <span class="c-num">0</span>; i &lt; m; i++) {
+    <span class="c-key">for</span> (<span class="c-key">let</span> j = <span class="c-num">0</span>; j &lt; n; j++) {
+      <span class="c-key">if</span> (mat[i][j] === <span class="c-num">0</span>) {
+        dist[i][j] = <span class="c-num">0</span>;                                <span class="c-com">// 所有 0 是源点，距离 0</span>
+        queue.<span class="c-fn">push</span>([i, j]);                                 <span class="c-com">// 源点先全部入队 = 多源 BFS</span>
+      }
+    }
+  }
+
+  <span class="c-key">const</span> dirs = [[-<span class="c-num">1</span>, <span class="c-num">0</span>], [<span class="c-num">1</span>, <span class="c-num">0</span>], [<span class="c-num">0</span>, -<span class="c-num">1</span>], [<span class="c-num">0</span>, <span class="c-num">1</span>]];
+  <span class="c-key">let</span> head = <span class="c-num">0</span>;
+  <span class="c-key">while</span> (head &lt; queue.length) {
+    <span class="c-key">const</span> [r, c] = queue[head++];
+    <span class="c-key">for</span> (<span class="c-key">const</span> [dr, dc] <span class="c-key">of</span> dirs) {
+      <span class="c-key">const</span> nr = r + dr, nc = c + dc;
+      <span class="c-key">if</span> (nr &lt; <span class="c-num">0</span> || nr &gt;= m || nc &lt; <span class="c-num">0</span> || nc &gt;= n) <span class="c-key">continue</span>;
+      <span class="c-key">if</span> (dist[nr][nc] !== -<span class="c-num">1</span>) <span class="c-key">continue</span>;              <span class="c-com">// 已被更近的 0 扩散到，跳过（也是 visited）</span>
+      dist[nr][nc] = dist[r][c] + <span class="c-num">1</span>;                          <span class="c-com">// 入队时立刻赋值 = 立刻标记，防止重复入队</span>
+      queue.<span class="c-fn">push</span>([nr, nc]);
+    }
+  }
+
+  <span class="c-key">for</span> (<span class="c-key">const</span> row <span class="c-key">of</span> dist) console.<span class="c-fn">log</span>(row.<span class="c-fn">join</span>(<span class="c-str">' '</span>));
+});</code></pre>
+
+    <h4>Python（ACM 模式）</h4>
+<pre><code><span class="c-key">import</span> sys
+<span class="c-key">from</span> collections <span class="c-key">import</span> deque
+
+data = sys.stdin.read().<span class="c-fn">split</span>()
+m, n = <span class="c-fn">int</span>(data[<span class="c-num">0</span>]), <span class="c-fn">int</span>(data[<span class="c-num">1</span>])
+idx = <span class="c-num">2</span>
+mat = []
+<span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(m):
+    mat.<span class="c-fn">append</span>([<span class="c-fn">int</span>(data[idx + j]) <span class="c-key">for</span> j <span class="c-key">in</span> <span class="c-fn">range</span>(n)])
+    idx += n
+
+dist = [[-<span class="c-num">1</span>] * n <span class="c-key">for</span> _ <span class="c-key">in</span> <span class="c-fn">range</span>(m)]          <span class="c-com"># -1 表示尚未访问；注意必须用推导式，[[-1]*n]*m 是同一行的引用！</span>
+q = <span class="c-fn">deque</span>()
+<span class="c-key">for</span> i <span class="c-key">in</span> <span class="c-fn">range</span>(m):
+    <span class="c-key">for</span> j <span class="c-key">in</span> <span class="c-fn">range</span>(n):
+        <span class="c-key">if</span> mat[i][j] == <span class="c-num">0</span>:
+            dist[i][j] = <span class="c-num">0</span>                                   <span class="c-com"># 所有 0 是源点，距离 0</span>
+            q.<span class="c-fn">append</span>((i, j))                                  <span class="c-com"># 源点先全部入队 = 多源 BFS</span>
+
+<span class="c-key">while</span> q:                                           <span class="c-com"># 经典写法：队列非空就继续；不要写 for x in q——deque 迭代中 append 会抛 RuntimeError</span>
+    r, c = q.<span class="c-fn">popleft</span>()                                     <span class="c-com"># 队头出队 O(1)；list.pop(0) 是 O(n)，别用</span>
+    <span class="c-key">for</span> nr, nc <span class="c-key">in</span> ((r - <span class="c-num">1</span>, c), (r + <span class="c-num">1</span>, c), (r, c - <span class="c-num">1</span>), (r, c + <span class="c-num">1</span>)):
+        <span class="c-key">if</span> <span class="c-num">0</span> &lt;= nr &lt; m <span class="c-key">and</span> <span class="c-num">0</span> &lt;= nc &lt; n <span class="c-key">and</span> dist[nr][nc] == -<span class="c-num">1</span>:
+            dist[nr][nc] = dist[r][c] + <span class="c-num">1</span>                     <span class="c-com"># 入队时立刻赋值 = 立刻标记，防止重复入队</span>
+            q.<span class="c-fn">append</span>((nr, nc))
+
+<span class="c-key">for</span> row <span class="c-key">in</span> dist:
+    <span class="c-fn">print</span>(<span class="c-str">' '</span>.<span class="c-fn">join</span>(<span class="c-fn">map</span>(<span class="c-fn">str</span>, row)))</code></pre>
+    <div class="tip"><b>Python 小技巧：BFS 为什么必须用 <code>deque</code> 而不是 list</b>：<code>list.pop(0)</code> 要把后面所有元素往前挪，是 O(n)，BFS 出队 O(mn) 次总代价就成了 O((mn)²)；<code>deque.popleft()</code> 是 O(1)。JS 没有内置 deque，所以上面用「数组 + head 指针」模拟，<code>queue[head++]</code> 代替 <code>shift()</code>，道理一样。顺带一提：deque 迭代中往里 append 会抛 <code>RuntimeError: deque mutated during iteration</code>，老实写 <code>while q:</code> 即可。</div>
+
+    <h3>复杂度分析</h3>
+    <table>
+      <tr><th>维度</th><th>复杂度</th><th>说明</th></tr>
+      <tr><td>时间</td><td><b>O(m × n)</b></td><td>每个格子最多入队一次、出队一次，每次出队看 4 个方向；比逐个 1 做 BFS 的 O((mn)²) 快了一个量级</td></tr>
+      <tr><td>空间</td><td><b>O(m × n)</b></td><td>dist 矩阵 + 队列最多装 m × n 个坐标</td></tr>
+    </table>
+
+    <h3>同类题延伸</h3>
+    <ul>
+      <li><b>LC 994 腐烂的橘子</b>（第 17 期）：同一套路，源是烂橘子、目标是新鲜橘子，求全部感染的时间；</li>
+      <li><b>LC 1162 地图分析</b>：01 矩阵变形，求「离所有 0 最远的 1」到最近 0（或离所有陆地最远的海），就是在 dist 里取 max；</li>
+      <li><b>LC 1091 阻塞网格最短路径</b>：8 方向多源 BFS 的最短路径版，下期候选。</li>
+    </ul>
+  </div>
+
+  <!-- ==================== 第二部分 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">2</span>Python 知识点：虚拟环境与 pip <span class="badge badge-mid">实用工具</span></div>
+    <div class="sub">对照 JS：node_modules + package.json + npm install —— Python 的「项目级依赖隔离」是怎么做的；学完这期你就能把前面所有知识点装进一个干净的项目里</div>
+
+    <h3>一、为什么需要虚拟环境</h3>
+    <p>写 JS 的时候你可能没意识到：<code>node_modules</code> 本身就是 Node 的「项目级虚拟环境」——每个项目自己的依赖装在自己目录下，互不干扰。Python 默认<b>没有</b>这个机制：<code>pip install xxx</code> 会把包装到<b>全局解释器</b>的 <code>site-packages</code> 里，于是会出现：</p>
+    <ul>
+      <li>项目 A 要 <code>requests==2.28</code>，项目 B 要 <code>requests==2.31</code>，全局只能装一个版本；</li>
+      <li>系统工具可能依赖全局的某个包，你随手 <code>pip install -U</code> 一下就把系统工具搞坏了；</li>
+      <li>换电脑部署时，根本说不清「这个项目到底用了哪些包、什么版本」。</li>
+    </ul>
+    <p><b>虚拟环境（virtual environment）</b>就是一个独立的目录，里面有一套私有的 <code>site-packages</code> 和一个指向真实 Python 解释器的副本。激活后 <code>pip install</code> 只装进这个目录，删掉目录就等于卸载干净。</p>
+
+    <table>
+      <tr><th>概念</th><th>JS / Node</th><th>Python</th></tr>
+      <tr><td>项目依赖清单</td><td><code>package.json</code></td><td><code>requirements.txt</code>（或 <code>pyproject.toml</code>）</td></tr>
+      <tr><td>按清单安装</td><td><code>npm install</code></td><td><code>pip install -r requirements.txt</code></td></tr>
+      <tr><td>装一个包</td><td><code>npm install axios</code></td><td><code>pip install requests</code></td></tr>
+      <tr><td>装到哪</td><td><code>node_modules/</code>（自动项目级）</td><td>全局 <code>site-packages</code>（默认）；<br>虚拟环境的 <code>.venv/</code>（推荐）</td></tr>
+      <tr><td>锁文件</td><td><code>package-lock.json</code></td><td><code>pip freeze &gt; requirements.txt</code> 导出的精确版本</td></tr>
+      <tr><td>运行项目脚本</td><td><code>npm run dev</code></td><td><code>python main.py</code>（激活 venv 后）或 <code>.venv/Scripts/python main.py</code></td></tr>
+      <tr><td>不要提交到 git</td><td><code>node_modules/</code></td><td><code>.venv/</code>（或旧名 <code>venv/</code>）</td></tr>
+    </table>
+
+    <h3>二、创建、激活、退出</h3>
+    <p>Python 3.3+ 自带 <code>venv</code> 模块，不用额外安装（<b>不要</b>再用老的 <code>virtualenv</code> 和 Python 2 时代的教程）。</p>
+<pre><code><span class="c-com"># 1. 在项目根目录创建（只需一次）</span>
+python -m venv .venv
+
+<span class="c-com"># 2. 激活（每开一个新终端都要做一次）</span>
+<span class="c-com"># Windows PowerShell（Git Bash 下用 bin/activate）</span>
+.venv\Scripts\Activate.ps1
+<span class="c-com"># Windows cmd</span>
+.venv\Scripts\activate.bat
+<span class="c-com"># macOS / Linux</span>
+source .venv/bin/activate
+
+<span class="c-com"># 3. 激活后命令行前面会出现 (.venv) 标识，此时 pip/python 都指向虚拟环境里的那套</span>
+<span class="c-com"># 4. 退出：deactivate（关闭终端也会自动退出）</span></code></pre>
+    <div class="warn"><b>Windows 常见坑：</b>PowerShell 执行 <code>Activate.ps1</code> 报「禁止运行脚本」（UnauthorizedAccess），这是执行策略挡的，执行一次 <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> 即可；或者干脆用 cmd 的 <code>activate.bat</code> / Git Bash 的 <code>source .venv/Scripts/activate</code>。</div>
+
+    <h3>三、pip 常用命令</h3>
+<pre><code>pip install requests              <span class="c-com"># 装最新版</span>
+pip install "requests==2.31.0"   <span class="c-com"># 装指定版本</span>
+pip install "pandas&gt;=2.0"        <span class="c-com"># 版本范围</span>
+pip install -r requirements.txt  <span class="c-com"># 按清单安装（= npm install）</span>
+pip uninstall requests           <span class="c-com"># 卸载</span>
+pip list                         <span class="c-com"># 看当前环境装了哪些包（= npm list）</span>
+pip show requests                <span class="c-com"># 看包详情（版本、依赖、安装位置）</span>
+pip freeze &gt; requirements.txt     <span class="c-com"># 导出精确版本清单（= 生成 package-lock.json）</span>
+pip config list                  <span class="c-com"># 看镜像源配置</span></code></pre>
+    <p><b>国内加速：</b>pip 默认从 pypi.org 下载，经常很慢。临时用镜像：</p>
+<pre><code>pip install requests -i https://mirrors.aliyun.com/pypi/simple/</code></pre>
+    <p>永久配置（推荐，配一次就行）：</p>
+<pre><code>pip config set global.index-url https://mirrors.aliyun.com/pypi/simple/</code></pre>
+    <div class="warn"><b>镜像 403 坑（本机实测）：</b>清华 tuna 镜像（<code>pypi.tuna.tsinghua.edu.cn</code>）在这台机器上对 pip 返回 <b>403 Forbidden</b>——浏览器 curl 能打开，但 pip 的请求被拒，报错信息是莫名其妙的 <code>Could not find a version ... (from versions: none)</code>。遇到「from versions: none」别怀疑包名，先加 <code>-vv</code> 看详细日志，看到 403 就换镜像（阿里云亲测可用）。常用备选：<code>https://mirrors.aliyun.com/pypi/simple/</code>、<code>https://pypi.org/simple</code>（官方，偶尔慢但稳）。</div>
+
+    <h3>四、一个完整的工作流（对照 npm 项目）</h3>
+    <p>假设你要写一个调 API 的小脚本 <code>main.py</code>，需要 <code>requests</code>：</p>
+<pre><code><span class="c-com"># 新建项目目录</span>
+mkdir fx-tool &amp; cd fx-tool
+
+<span class="c-com"># 1. 创建虚拟环境（= npm init 的一步，但不用回答问题）</span>
+python -m venv .venv
+
+<span class="c-com"># 2. 激活</span>
+.venv\Scripts\activate            <span class="c-com"># 或 source .venv/bin/activate</span>
+
+<span class="c-com"># 3. 装依赖（= npm install axios）</span>
+pip install requests
+
+<span class="c-com"># 4. 写代码 main.py，然后运行</span>
+python main.py
+
+<span class="c-com"># 5. 项目做完，导出依赖清单（= 提交 package-lock.json）</span>
+pip freeze &gt; requirements.txt</code></pre>
+    <p>这样新同事拿到代码后只需 <code>python -m venv .venv</code> → 激活 → <code>pip install -r requirements.txt</code>，就能复现完全一样的环境。</p>
+
+    <h3>五、不激活也能用：直接调 .venv 里的 python</h3>
+    <p>很多新手被「激活」劝退，其实激活只是修改 PATH 让 <code>python</code>/<code>pip</code> 指向虚拟环境。<b>直接用绝对路径调用虚拟环境里的解释器</b>效果完全一样，而且适合写脚本/定时任务/编辑器配置（VS Code 的 Python 插件选解释器时选的就是 <code>.venv/Scripts/python.exe</code>）：</p>
+<pre><code><span class="c-com"># 不激活，直接用 .venv 里的 python 跑脚本 —— pip 装的包照样能 import</span>
+.venv\Scripts\python.exe main.py         <span class="c-com"># Windows</span>
+.venv/bin/python main.py                 <span class="c-com"># macOS / Linux</span>
+
+<span class="c-com"># 不激活，用 .venv 里的 pip 装包</span>
+.venv\Scripts\pip.exe install requests
+<span class="c-com"># 或者更通用（Windows/macOS 通用写法，推荐记住这个）</span>
+python -m pip install requests          <span class="c-com"># 前提是当前 python 已指向 .venv</span></code></pre>
+    <div class="tip"><b>判断当前 pip 装到哪了：</b><code>pip -V</code>（大写 V）会打印 pip 的版本和路径，看路径里有没有 <code>.venv</code> 就知道是不是在虚拟环境里。<code>which pip</code>（Git Bash）/ <code>Get-Command pip</code>（PowerShell）同理。</div>
+
+    <h3>六、进阶一眼：pip vs poetry vs uv</h3>
+    <ul>
+      <li><b>pip + requirements.txt</b>：最经典、最通用，OD 机考和大多数公司都用它，本期掌握这个足够；</li>
+      <li><b>poetry</b>：类似 npm，带 lock 文件和打包发布，配置在 <code>pyproject.toml</code>；</li>
+      <li><b>uv</b>：2024 年起的「 Rust 写的超快 pip」，一条 <code>uv add requests</code> 自动创建 venv + 写 pyproject + 装包，正在快速普及，知道名字即可。</li>
+    </ul>
+
+    <h3>动手小练习</h3>
+    <p>在 <code>C:\D\applogs\download\02_代码仓库\python_venv_demo\</code> 下（目录不存在就创建）完成一个小项目，要求：</p>
+    <ol>
+      <li>创建虚拟环境 <code>.venv</code>；</li>
+      <li>用 <b>虚拟环境里的 pip</b> 安装 <code>requests</code>（用阿里云镜像）；</li>
+      <li>写 <code>main.py</code>：请求 <code>https://httpbin.org/get</code>（请求头带 <code>User-Agent</code>），打印状态码和响应 JSON 里的 <code>origin</code> 字段（即你的出口 IP）；</li>
+      <li>用 <code>pip freeze &gt; requirements.txt</code> 导出依赖清单，确认里面有 <code>requests</code> 及其依赖（certifi、charset-normalizer、idna、urllib3）；</li>
+      <li>执行 <code>pip list</code>，确认环境里只有这几个包；再用<b>全局</b> <code>python -c "import requests"</code> 验证全局根本看不到它。</li>
+    </ol>
+    <p>提示：Windows 下不激活的话，直接 <code>.venv\Scripts\pip.exe install ...</code> 和 <code>.venv\Scripts\python.exe main.py</code>。</p>
+
+    <div class="answer">
+      <b>参考答案（先自己写再看，本机已实测通过）</b>
+<pre><code><span class="c-com"># 1. 创建虚拟环境</span>
+mkdir C:\D\applogs\download\02_代码仓库\python_venv_demo
+cd C:\D\applogs\download\02_代码仓库\python_venv_demo
+python -m venv .venv
+
+<span class="c-com"># 2. 用虚拟环境的 pip 装 requests（阿里云镜像）</span>
+.venv\Scripts\pip.exe install requests -i https://mirrors.aliyun.com/pypi/simple/
+
+<span class="c-com"># 3. main.py</span>
+<span class="c-key">import</span> requests
+
+resp = requests.<span class="c-fn">get</span>(<span class="c-str">'https://httpbin.org/get'</span>, headers={<span class="c-str">'User-Agent'</span>: <span class="c-str">'lychee-demo/1.0'</span>}, timeout=<span class="c-num">10</span>)
+<span class="c-fn">print</span>(<span class="c-str">'status:'</span>, resp.status_code)          <span class="c-com"># 对照 JS：fetch().then(r =&gt; r.status)</span>
+<span class="c-fn">print</span>(<span class="c-str">'origin:'</span>, resp.json()[<span class="c-str">'origin'</span>])          <span class="c-com"># 对照 JS：await r.json()</span>
+
+<span class="c-com"># 4. 导出依赖清单</span>
+.venv\Scripts\pip.exe freeze &gt; requirements.txt
+
+<span class="c-com"># 5. 查看已安装的包 + 验证全局隔离</span>
+.venv\Scripts\pip.exe list
+python -c "import requests"               <span class="c-com"># 全局 python：ModuleNotFoundError ← 隔离成功</span></code></pre>
+      <p>运行结果（<code>main.py</code>，origin 是当时的出口 IP，每次可能不同）：</p>
+<pre><code>status: 200
+origin: 103.147.200.11</code></pre>
+      <p><code>pip list</code> / <code>requirements.txt</code>（2026-12-15 实测版本）：</p>
+<pre><code>certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+requests==2.34.2
+urllib3==2.8.0</code></pre>
+      <p>要点：① <b>虚拟环境的本质就是「目录级隔离」</b>，和 node_modules 一个思想，只是 Python 需要你显式创建——最后一步全局 <code>import requests</code> 报 ModuleNotFoundError 就是最直观的证据；② 激活不是必须的，<b>直接调 <code>.venv</code> 里的 python/pip</b> 在脚本和定时任务里更稳；③ <code>pip freeze &gt; requirements.txt</code> 相当于提交 package-lock.json，让别人能复现环境；④ 清华镜像在这台机器上 403，用阿里云；⑤ 下期讲 <code>requests</code> 调 API 的实战（GET/POST、参数、JSON、超时、重试），会把本期建的 venv 直接拿来用。</p>
+    </div>
+  </div>
+
+  <!-- ==================== 练习地址 ==================== -->
+  <div class="card">
+    <div class="part-title"><span class="num">🔗</span>模拟笔试 / 在线练习</div>
+    <ul>
+      <li>牛客网华为机考练习题库（华为 OD 机考同款输入输出模式，需自行处理输入输出）：<br><code>https://www.nowcoder.com/ta/huawei</code></li>
+      <li>牛客网华为 OD 机试真题题库专栏：<br><code>https://www.nowcoder.com/discuss/636867606359621632</code></li>
+      <li>本期题目直达：<b>LeetCode 542 01 矩阵</b>（可在 LeetCode 搜索验证；做完可以顺手做 LC 1162 地图分析，就是在 dist 里取最大值）</li>
+    </ul>
+  </div>
+
+  <div class="footer">每日学习推送 · 第 18 期 · 每天 15 分钟，积水成渊 ｜ 上一期：腐烂的橘子（多源 BFS）· 装饰器入门（@decorator）</div>
+</div>
+</body>
+</html>
